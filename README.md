@@ -4,6 +4,7 @@
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Hook: Apache-2.0](https://img.shields.io/badge/Hook-Apache--2.0-blue.svg)](hook/LICENSE)
 [![App Store](https://img.shields.io/badge/App%20Store-Download-0D96F6?logo=apple&logoColor=white)](https://apps.apple.com/app/id6774558021)
+[![Android APK](https://img.shields.io/badge/Android%20APK-GitHub%20Releases-3DDC84?logo=android&logoColor=white)](https://github.com/potafree/shinphony/releases/latest)
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/chux0519)
 
 **Native mobile SSH, Mosh, Files, Git, Remote Screen, and coding-agent workspace for iOS, iPadOS, and Android — with the open-source Shinphony Hook host companion.**
@@ -133,5 +134,5 @@ go test -short -race -timeout 300s -skip 'TestGeneratedScenarios|TestGeneratedLe
 
 Shinphony is developed independently by **Potafree LLC**. If Shinphony saves you time, you can support ongoing development by:
 
-- Downloading the official signed builds on the [Apple App Store](https://apps.apple.com/app/id6774558021) or Google Play (see <https://shinphony.app/download/>)
+- Downloading the official signed builds on the [Apple App Store](https://apps.apple.com/app/id6774558021) or [Android FOSS APK (GitHub Releases)](https://github.com/potafree/shinphony/releases/latest) (see <https://shinphony.app/download/>)
 - Sponsoring the project on [GitHub Sponsors](https://github.com/sponsors/chux0519)
