@@ -1,13 +1,16 @@
-# Shinphony
-
-[![CI](https://github.com/potafree/shinphony/actions/workflows/ci.yml/badge.svg)](https://github.com/potafree/shinphony/actions/workflows/ci.yml)
-[![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
-[![Hook: Apache-2.0](https://img.shields.io/badge/Hook-Apache--2.0-blue.svg)](hook/LICENSE)
-[![App Store](https://img.shields.io/badge/App%20Store-Download-0D96F6?logo=apple&logoColor=white)](https://apps.apple.com/app/id6774558021)
-[![Android APK](https://img.shields.io/badge/Android%20APK-GitHub%20Releases-3DDC84?logo=android&logoColor=white)](https://github.com/potafree/shinphony/releases/latest)
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/chux0519)
-
-**Native mobile SSH, Mosh, Files, Git, Remote Screen, and coding-agent workspace for iOS, iPadOS, and Android — with the open-source Shinphony Hook host companion.**
+<div align="center">
+  <img src="assets/app-icon.png" width="112" height="112" alt="Shinphony App Icon" />
+  <h1>Shinphony</h1>
+  <p><strong>Native mobile SSH, Mosh, Files, Git, Remote Screen, and coding-agent workspace for iOS, iPadOS, and Android — with the open-source Shinphony Hook host companion.</strong></p>
+  <p>
+    <a href="https://github.com/potafree/shinphony/actions/workflows/ci.yml"><img src="https://github.com/potafree/shinphony/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg" alt="License: AGPL-3.0-or-later" /></a>
+    <a href="hook/LICENSE"><img src="https://img.shields.io/badge/Hook-Apache--2.0-blue.svg" alt="Hook: Apache-2.0" /></a>
+    <a href="https://apps.apple.com/app/id6774558021"><img src="https://img.shields.io/badge/App%20Store-Download-0D96F6?logo=apple&logoColor=white" alt="App Store" /></a>
+    <a href="https://github.com/potafree/shinphony/releases/latest"><img src="https://img.shields.io/badge/Android%20APK-GitHub%20Releases-3DDC84?logo=android&logoColor=white" alt="Android APK" /></a>
+    <a href="https://github.com/sponsors/chux0519"><img src="https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors" alt="GitHub Sponsors" /></a>
+  </p>
+</div>
 
 Shinphony is built for developers working with remote servers and terminal-based coding agents (Claude Code, Codex, pi, and standard tmux / shell sessions) away from their desk. It connects directly over SSH/Mosh with GPU-accelerated terminal rendering (`libghostty-vt`), native Markdown & Mermaid previews, visual Git, Remote Screen streaming, and end-to-end encrypted task notifications.
 
