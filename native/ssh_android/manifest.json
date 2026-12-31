@@ -1,0 +1,56 @@
+{
+  "schema": "shinssh.android.v1",
+  "api": 30,
+  "ndk": "Pkg.Desc = Android NDK\nPkg.Revision = 28.2.13676358\nPkg.BaseRevision = 28.2.13676358\nPkg.ReleaseName = r28c\n",
+  "source_date_epoch": "1796083200",
+  "sources": [
+    {
+      "name": "openssl",
+      "version": "3.5.10",
+      "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+      "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "libssh2",
+      "version": "1.11.1",
+      "url": "https://github.com/libssh2/libssh2/releases/download/libssh2-1.11.1/libssh2-1.11.1.tar.gz",
+      "sha256": "d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7",
+      "license": "BSD-3-Clause"
+    }
+  ],
+  "openssl_options": [
+    "no-shared",
+    "no-tests",
+    "no-apps",
+    "no-docs",
+    "no-dso",
+    "no-engine",
+    "no-module",
+    "no-ui-console",
+    "no-comp",
+    "no-async",
+    "no-legacy"
+  ],
+  "libssh2_cmake": {
+    "ANDROID_PLATFORM": "android-30",
+    "BUILD_SHARED_LIBS": "OFF",
+    "BUILD_TESTING": "OFF",
+    "BUILD_EXAMPLES": "OFF",
+    "CRYPTO_BACKEND": "OpenSSL",
+    "ENABLE_ZLIB_COMPRESSION": "OFF",
+    "CMAKE_C_VISIBILITY_PRESET": "hidden",
+    "CMAKE_POSITION_INDEPENDENT_CODE": "ON"
+  },
+  "files": {
+    "native/ssh_android/arm64-v8a/libcrypto.a": "1ecfb6347e4787c6ae9c02a47a539bd4a8551a55403213b4e998fcfa0a8f1e76",
+    "native/ssh_android/arm64-v8a/libssh2.a": "69825cb9e7811e02fa4dd1bf8ed17fb7913d21551e1623011074b62611d39337",
+    "native/ssh_android/include/libssh2.h": "86cc9fcfd0daa10ba25442e5ecea23db618027362bc85fdc591ec7f5d9d39a91",
+    "native/ssh_android/include/libssh2_publickey.h": "f1cd086f3950e65635827ee3332c1c6ca62887c0f84369ec58e31974debb36e9",
+    "native/ssh_android/include/libssh2_sftp.h": "b5d864f19af69521278ed953b20b76a32cfdc08014da81d38f59964e7e2e2575",
+    "native/ssh_android/licenses/OpenSSL-LICENSE.txt": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+    "native/ssh_android/licenses/libssh2-COPYING": "f7f9633cf9ff2f1333f3d7ce46973a8716a4d2a2815ad56f30d437d5fea7bafe",
+    "native/ssh_android/x86_64/libcrypto.a": "1a4a812eff62c1a65430f74feecbae806c16aee475540556aef9a26fa9e473d5",
+    "native/ssh_android/x86_64/libssh2.a": "6065422ee58b4af5b08b9748d4f691e1f7412e5fd03c25a0de2e4597ce7ca251"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "shinssh.vendor.v2",
+  "sources": [
+    {
+      "name": "libssh2",
+      "version": "1.11.1",
+      "url": "https://github.com/libssh2/libssh2/releases/download/libssh2-1.11.1/libssh2-1.11.1.tar.gz",
+      "sha256": "d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "openssl",
+      "version": "3.5.10",
+      "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+      "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+      "license": "Apache-2.0"
+    }
+  ],
+  "openssl_options": [
+    "no-shared",
+    "no-tests",
+    "no-apps",
+    "no-docs",
+    "no-dso",
+    "no-engine",
+    "no-module",
+    "no-ui-console",
+    "no-comp",
+    "no-async",
+    "no-legacy"
+  ],
+  "libssh2_cmake": {
+    "CRYPTO_BACKEND": "OpenSSL",
+    "ENABLE_ZLIB_COMPRESSION": "OFF",
+    "BUILD_TYPE": "MinSizeRel"
+  },
+  "min_versions": {
+    "ios": "17.0",
+    "macos": "14.0"
+  },
+  "slices": {
+    "ios-arm64": [
+      "arm64"
+    ],
+    "ios-arm64_x86_64-simulator": [
+      "arm64",
+      "x86_64"
+    ],
+    "macos-arm64_x86_64": [
+      "arm64",
+      "x86_64"
+    ]
+  },
+  "source_date_epoch": "1796083200",
+  "work_dir": "/private/tmp/shinssh-vendor-build",
+  "xcode": [
+    "Xcode 27.2",
+    "Build version 27B52"
+  ],
+  "smoke": "libssh2 1.11.1 backend=1"
+}

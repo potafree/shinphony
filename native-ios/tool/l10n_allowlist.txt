@@ -1,0 +1,21 @@
+# Literals that tool/l10n_coverage.py accepts in UIKit text sinks of the migrated packages (#906 PR 2).
+# One exact Swift literal body per line. Only proper nouns, protocol names and key caps that read the same in
+# every language belong here (DESIGN.md / i18n spec §4.1); everything else goes through L10n.
+Shinphony
+Shinphony Pro
+CPU
+PRO
+Pro
+Hook App
+shinphony://ssh-pair#…
+Bash
+Zsh
+-----BEGIN OPENSSH PRIVATE KEY-----
+# #952 App / AppWiring (tool/l10n_coverage.py check d): proper nouns, units, and output text matched, never shown.
+Hook
+\(Int(range.preferred)) fps
+is not recognized as
+is not a valid statement separator
+no PEM block
+# #967 Markdown preview: the diagram language name, a proper noun.
+Mermaid

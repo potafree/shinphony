@@ -1,0 +1,9 @@
+// NR-66 identifier set for the spike bundle (TF-alpha..gamma). The spike must not read the Flutter app's data
+// (data_migration §7), so its shared Keychain group differs. The group keeps the suffix
+// `.net.potafree.shinphony.shared` that PrivateNotificationShared.keychainAccessGroup and ShinStore's
+// KeychainAccessGroups validate, so the extensions' shared code runs unchanged.
+SHIN_APP_BUNDLE_ID = net.potafree.shinphony.spike
+SHIN_KEYCHAIN_GROUP_PREFIX = spike.
+SHIN_SHARED_KEYCHAIN_GROUP = $(SHIN_KEYCHAIN_GROUP_PREFIX)net.potafree.shinphony.shared
+// No App Group: the extensions share only through the Keychain group, as the Flutter build does.
+SHIN_APP_GROUP =

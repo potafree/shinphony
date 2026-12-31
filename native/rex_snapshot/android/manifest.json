@@ -1,0 +1,16 @@
+{
+  "schema": "rex_snapshot.android.v1",
+  "api": 30,
+  "soname": "librex_snapshot.so",
+  "ndk": "Pkg.Desc = Android NDK\nPkg.Revision = 28.2.13676358\nPkg.BaseRevision = 28.2.13676358\nPkg.ReleaseName = r28c\n",
+  "bridge_source": "native/rex_snapshot/RexSnapshotBridge.c",
+  "bridge_sha256": "66a3bc3cbc6a64e30dec37b5e1ce126e697bf122fafa29f5130fb6f7ef9c6045",
+  "linked_libghostty_vt_sha256": {
+    "arm64-v8a": "5f4425838c693399ac14447844afea30e81ce402a60ec751bf28b2ea67783adf",
+    "x86_64": "f97bf069cc358f93045c1de3453e8e1fc91fe3b81621feddd9edccae4a4aa8d0"
+  },
+  "files": {
+    "native/rex_snapshot/android/arm64-v8a/librex_snapshot.so": "4b184aa8dde1c79ce467c1fc4a05b30876c6938f27131f5ff1608c2212e366b6",
+    "native/rex_snapshot/android/x86_64/librex_snapshot.so": "40da50ded9107c0215ece416f7fbfa3a10631a8fc0ba5ddf943295aacdc0fb94"
+  }
+}

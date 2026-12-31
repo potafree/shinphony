@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="shin_widget_bg">#212121</color>
+    <color name="shin_widget_border">#2BFFFFFF</color>
+    <color name="shin_widget_text">#ECECEC</color>
+    <color name="shin_widget_secondary">#B4B4B4</color>
+    <color name="shin_widget_badge_bg">#FFFFFF</color>
+    <color name="shin_widget_badge_text">#0D0D0D</color>
+</resources>

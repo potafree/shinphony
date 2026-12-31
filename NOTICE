@@ -1,0 +1,158 @@
+Shinphony
+Copyright 2026 Potafree LLC
+
+This repository contains software developed by Potafree LLC and contributors.
+The contents of this NOTICE file are for informational purposes only and do
+not modify any applicable license.
+
+========================================================================
+Repository License Summary
+========================================================================
+
+1. Root Monorepo (iOS, iPadOS, Android, shared engines, tooling, docs)
+   License: GNU Affero General Public License, Version 3 or later
+            (SPDX: AGPL-3.0-or-later)
+   Full text: LICENSE
+
+2. Shinphony Hook (`hook/` directory subtree)
+   License: Apache License, Version 2.0 (SPDX: Apache-2.0)
+   Full text and third-party notices: hook/LICENSE, hook/NOTICE
+   The `hook/` subtree (Go CLI/daemon, desktop Hook App, Cloudflare Worker
+   push relay, and TUF release verification tools) is licensed under the
+   Apache License 2.0, separate from the root AGPL-3.0-or-later license.
+
+3. Android Pure-FOSS Build Default vs Optional FCM Push
+   By default, `native-android/` builds in pure-FOSS AGPL-3.0-or-later mode
+   (`shinphony.enableFcm=false`) with zero Firebase (`com.google.firebase:*`)
+   and zero Google Play Services (`com.google.android.gms:play-services-*`)
+   dependencies. Potafree LLC's official Google Play release opts into
+   Firebase Cloud Messaging (`-Pshinphony.enableFcm=true` /
+   `SHINPHONY_FIREBASE_CONFIG`) under Potafree LLC's copyright & CLA rights
+   for optional encrypted push delivery.
+
+4. Trademarks and Brand Assets
+   "Potafree", "Shinphony", "Shinphony Hook", app icons, logos, marketing
+   screenshots, and `net.potafree.*` identifiers are reserved trademarks and
+   brand assets of Potafree LLC and are NOT licensed under AGPL-3.0 or
+   Apache-2.0. See TRADEMARKS.md.
+
+========================================================================
+Carved-Out Font Assets (Separate Works — NOT under AGPL-3.0)
+========================================================================
+
+The bundled font files under `assets/fonts/*.ttf` (referenced via symlinks
+from `native-ios/Packages/TerminalRenderer/`) are separate third-party works
+distributed solely under their respective upstream font licenses. They are
+NOT covered by the GNU AGPLv3.
+
+The base font license notices live in `assets/fonts/LICENSES/*`:
+
+- FiraCode Nerd Font
+  Base Font License: SIL Open Font License 1.1 (OFL-1.1)
+  Copyright: The Fira Code Project Authors; Fira Mono is a trademark of
+             The Mozilla Corporation
+  Notice: assets/fonts/LICENSES/FiraCode-OFL-1.1.txt
+
+- Hack Nerd Font
+  Base Font License: MIT License and Bitstream Vera Fonts Copyright
+                     (DejaVu public domain)
+  Copyright: Source Foundry Authors; Bitstream, Inc.
+  Notice: assets/fonts/LICENSES/Hack-MIT-BitstreamVera.txt
+
+- JetBrains Mono Nerd Font
+  Base Font License: SIL Open Font License 1.1 (OFL-1.1)
+  Copyright: The JetBrains Mono Project Authors; JetBrains Mono is a
+             trademark of JetBrains s.r.o.
+  Notice: assets/fonts/LICENSES/JetBrainsMono-OFL-1.1.txt
+
+- MesloLGS Nerd Font
+  Base Font License: Apache License 2.0 (Meslo LG), Bitstream Vera, and
+                     DejaVu
+  Copyright: André Berg (Meslo LG); Apple Inc. (Menlo trademark);
+             Tavmjong Bah; Bitstream, Inc.
+  Notice: assets/fonts/LICENSES/MesloLGS-BitstreamVera-DejaVu-MIT.txt
+
+Nerd Fonts Patched Icon Glyphs (separate attribution):
+Each Nerd Font binary above also includes Nerd Fonts patched icon glyphs
+provided under the Nerd Fonts MIT License and their respective upstream
+icon set licenses (including Font Awesome, Material Design Icons, Devicons,
+Octicons, and Powerline; see <https://github.com/ryanoasis/nerd-fonts>).
+
+========================================================================
+Third-Party Software Notices
+========================================================================
+
+------------------------------------------------------------------------
+CMermaid (pure C99 layout engine, vendored from potafree/cmermaid)
+License: Mozilla Public License Version 2.0 (MPL-2.0)
+Path: native-ios/Packages/ShinMarkdown/Sources/CMermaid/
+Upstream: https://github.com/potafree/cmermaid
+------------------------------------------------------------------------
+Copyright (c) 2026 Potafree LLC.
+Vendored source files are pinned in
+native-ios/Packages/ShinMarkdown/Sources/CMermaid/UPSTREAM.json and
+licensed under MPL-2.0 (full text in
+native-ios/Packages/ShinMarkdown/Sources/CMermaid/LICENSE).
+
+------------------------------------------------------------------------
+MD4C (Markdown for C)
+License: MIT License
+Path: native-ios/Packages/ShinMarkdown/Sources/CMarkdown/
+------------------------------------------------------------------------
+Copyright (c) 2016-2024 Martin Mitas
+Full license text: native-ios/Packages/ShinMarkdown/Sources/CMarkdown/LICENSE.md
+
+------------------------------------------------------------------------
+libghostty-vt 1.0.0 (Ghostty) and Bundled Dependencies
+License: MIT License (and linked dependency licenses below)
+Paths: native/ghostty_vt/
+Full bundled notices:
+  - native/ghostty_vt/LICENSE.txt
+  - native/ghostty_vt/android/licenses/libghostty-vt-LICENSE.txt
+------------------------------------------------------------------------
+- libghostty-vt 1.0.0: MIT License (Copyright (c) 2024 Mitchell Hashimoto,
+  Ghostty contributors)
+- highway 1.2.0: Apache-2.0 OR BSD-3-Clause (The Highway Project Authors)
+- simdutf 9.0.0: Apache-2.0 OR MIT (The simdutf authors)
+- translate_c 2.0.0: MIT (Zig contributors)
+- uucode 0.2.0: MIT AND Unicode-3.0 (Jacob Sandlund)
+- wuffs 0.4.0-alpha.10: Apache-2.0 OR MIT (The Wuffs Authors)
+- Zig 0.17.0 runtime and standard library: MIT (Zig contributors)
+
+------------------------------------------------------------------------
+libssh2
+License: BSD-3-Clause
+Paths:
+  - native/ssh_android/licenses/libssh2-COPYING
+  - native-ios/Packages/ShinSSH/Vendor/LICENSE.txt
+------------------------------------------------------------------------
+Copyright (c) 2004-2007 Sara Golemon
+Copyright (c) 2005, 2006 Mikhail Gusarov
+Copyright (c) 2006-2007 The Written Word, Inc.
+Copyright (c) 2007 Eli Fant
+Copyright (c) 2009-2024 Daniel Stenberg
+Copyright (c) 2008, 2009 Simon Josefsson
+All rights reserved. Full BSD-3-Clause notice in the paths listed above.
+
+------------------------------------------------------------------------
+OpenSSL 3.x
+License: Apache License, Version 2.0 (Apache-2.0)
+Path: native/ssh_android/licenses/OpenSSL-LICENSE.txt
+------------------------------------------------------------------------
+Copyright (c) 1998-2025 The OpenSSL Project Authors.
+Licensed under the Apache License 2.0. Full text in
+native/ssh_android/licenses/OpenSSL-LICENSE.txt.
+
+------------------------------------------------------------------------
+Shinphony Hook (`hook/`) Apache-2.0 Dependencies
+License: Apache License, Version 2.0 (Apache-2.0)
+Full details: hook/NOTICE
+------------------------------------------------------------------------
+- github.com/theupdateframework/go-tuf/v2 v2.4.2 (Copyright 2024 The Update
+  Framework Authors / Apache Software Foundation)
+- github.com/google/go-containerregistry v0.20.7
+- github.com/opencontainers/go-digest v1.0.0
+- github.com/sigstore/protobuf-specs v0.5.0
+- github.com/sigstore/sigstore v1.10.6
+- google.golang.org/genproto/googleapis/api v0.0.0-20250825161204-c5933d9347a5
+- ecdsa-sig-formatter 1.0.11 (Copyright 2015 D2L Corporation)

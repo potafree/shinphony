@@ -1,0 +1,349 @@
+# Verification and reproducibility only: this workflow never signs or publishes
+# TestFlight, App Store, Google Play, or Hook releases. Maintainers build and
+# sign official releases outside GitHub Actions.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_ios:
+        description: Verify iOS
+        type: boolean
+        required: false
+        default: true
+      run_android:
+        description: Verify Android
+        type: boolean
+        required: false
+        default: true
+      run_hook:
+        description: Verify Hook and screen hosts
+        type: boolean
+        required: false
+        default: true
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+env:
+  HOOK_SLOW_TESTS: TestGeneratedScenarios|TestGeneratedLessons|TestGeneratedResolved$|TestLabReplayRecorded
+
+jobs:
+  changes:
+    name: Select verification targets
+    runs-on: ubuntu-latest
+    outputs:
+      ios: ${{ steps.paths.outputs.ios }}
+      android: ${{ steps.paths.outputs.android }}
+      hook: ${{ steps.paths.outputs.hook }}
+    steps:
+      - uses: actions/checkout@v5
+        if: github.event_name != 'workflow_dispatch'
+        with:
+          fetch-depth: 2
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Select platforms
+        id: paths
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          RUN_IOS: ${{ inputs.run_ios }}
+          RUN_ANDROID: ${{ inputs.run_android }}
+          RUN_HOOK: ${{ inputs.run_hook }}
+        run: |
+          set -euo pipefail
+          ios=false
+          android=false
+          hook=false
+          all_platforms() {
+            ios=true
+            android=true
+            hook=true
+          }
+
+          if [[ "$EVENT_NAME" == workflow_dispatch ]]; then
+            ios="${RUN_IOS:-true}"
+            android="${RUN_ANDROID:-true}"
+            hook="${RUN_HOOK:-true}"
+          elif [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]] ||
+               ! git rev-parse --verify "$HEAD_SHA^" >/dev/null 2>&1; then
+            # A new branch or orphan initial export needs every platform checked.
+            all_platforms
+          elif ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null &&
+               ! git fetch --no-tags --depth=1 origin "$BASE_SHA"; then
+            # A force push or unavailable base must never silently skip verification.
+            all_platforms
+          else
+            paths="$RUNNER_TEMP/ci-changed-paths"
+            trap 'rm -f "$paths"' EXIT
+            if git diff --name-only -z --no-renames "$BASE_SHA" "$HEAD_SHA" -- > "$paths"; then
+              while IFS= read -r -d '' path; do
+                if [[ "$path" =~ ^(native-ios/|apple/RemoteScreen/|native/ghostty_vt/|native/rex_snapshot/|assets/fonts/|fixtures/|tool/|\.github/workflows/ci\.yml$) ]]; then
+                  ios=true
+                fi
+                if [[ "$path" =~ ^(native-android/|native/ghostty_vt/|native/rex_snapshot/|native/ssh_android/|native-ios/Packages/ShinMarkdown/Sources/C|native-ios/Packages/ShinHcFormat/Sources/CHcMessage/|assets/fonts/|fixtures/|tool/|\.github/workflows/ci\.yml$) ]]; then
+                  android=true
+                fi
+                if [[ "$path" =~ ^(hook/|\.github/workflows/ci\.yml$) ]]; then
+                  hook=true
+                fi
+              done < "$paths"
+            else
+              all_platforms
+            fi
+          fi
+
+          printf 'ios=%s\nandroid=%s\nhook=%s\n' "$ios" "$android" "$hook" >> "$GITHUB_OUTPUT"
+
+  checks:
+    name: Maps, Lint, CMermaid & Scrub
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate cross-platform maps
+        run: python3 tool/check_maps.py
+      - name: Run review lint
+        run: python3 tool/review_lint.py
+      - name: Verify vendored CMermaid manifest
+        run: python3 tool/sync_cmermaid.py --check
+      - name: Run 6-layer scrub gate & binary scan
+        run: |
+          python3 tool/scrub_public.py . --commits HEAD --scan-binaries
+          python3 tool/test_scrub_public.py
+          python3 tool/test_export_oss_staging.py
+
+  android:
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    name: Android Guardrails, FOSS/FCM Unit Tests & Debug APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install Android SDK packages and NDK r28
+        run: |
+          set -euo pipefail
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$sdkmanager" ]]; then
+            shopt -s nullglob
+            managers=("$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager)
+            [[ ${#managers[@]} -gt 0 ]] || { echo "SDK manager not found" >&2; exit 1; }
+            sdkmanager="${managers[0]}"
+          fi
+          # yes receives SIGPIPE when sdkmanager finishes reading; check sdkmanager itself.
+          set +o pipefail
+          yes | "$sdkmanager" --licenses
+          set -o pipefail
+          "$sdkmanager" --install "ndk;28.2.13676358" "platforms;android-36" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run Android guardrails
+        run: bash native-android/tool/check.sh
+      - name: Run default pure-FOSS unit tests and assemble debug APK
+        working-directory: native-android
+        run: ./gradlew --no-daemon :platform:push:testDebugUnitTest :feature:settings:testDebugUnitTest :app:testDebugUnitTest :core:screen-proto:test :app:assembleDebug
+      - name: Run native Markdown and Mermaid tests without concurrent app compilation
+        working-directory: native-android
+        run: ./gradlew --no-daemon --info :native:markdown:testDebugUnitTest
+      - name: Verify zero proprietary Firebase/GMS dependencies in default FOSS releaseRuntimeClasspath
+        working-directory: native-android
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon :app:dependencies --configuration releaseRuntimeClasspath > /tmp/foss-deps.txt
+          grep -q "releaseRuntimeClasspath" /tmp/foss-deps.txt
+          if grep -Eq '(^|[[:space:]])FAILED([[:space:]]|$)' /tmp/foss-deps.txt; then
+            echo "ERROR: unresolved Gradle dependency (FAILED) in releaseRuntimeClasspath" >&2
+            grep -En '(^|[[:space:]])FAILED([[:space:]]|$)' /tmp/foss-deps.txt >&2
+            exit 1
+          fi
+          if grep -E "com\.google\.(firebase|android\.gms)" /tmp/foss-deps.txt; then
+            echo "ERROR: proprietary Firebase/GMS dependency leaked into default FOSS build" >&2
+            exit 1
+          fi
+      - name: Run opt-in FCM push unit tests
+        working-directory: native-android
+        run: ./gradlew --no-daemon -Pshinphony.enableFcm=true :platform:push:testDebugUnitTest :app:testDebugUnitTest
+
+  ios:
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
+    name: iOS Checks & Unsigned Simulator Build (Xcode 26.3 on macos-15)
+    runs-on: macos-15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - name: Select Xcode 26.3 (iOS 26 SDK)
+        run: sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
+      - uses: actions/checkout@v5
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Run iOS static, asset, extension, and l10n checks
+        run: |
+          bash native-ios/tool/checks.d/10-package-graph.sh
+          bash native-ios/tool/checks.d/31-app-assets-parity.sh
+          bash native-ios/tool/checks.d/66-extension-ids.sh
+          bash native-ios/tool/checks.d/66-extensions-kit.sh
+          bash native-ios/tool/checks.d/79-l10n-coverage.sh
+      - name: Generate Xcode project and build unsigned for iOS Simulator
+        # Xcode 26.3+ provides iOS 26 SDK APIs; iOS 27 SDK-only UIKit APIs are guarded with
+        # #if compiler(>=6.4) so Xcode 26.3 on macos-15 builds unsigned Simulator targets cleanly
+        # while Xcode 27.2+ enables full iOS 27 SDK APIs.
+        working-directory: native-ios
+        run: |
+          xcodegen generate
+          xcodebuild \
+            -project Shinphony.xcodeproj \
+            -scheme Shinphony \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+  hook:
+    needs: changes
+    if: needs.changes.outputs.hook == 'true'
+    name: Shinphony Hook (Go vet, short race tests, installer, site & 6-target cross-build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: hook
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: hook/go.mod
+          cache-dependency-path: hook/go.sum
+      # The relay oracle (hook/tool/relay_replay.mjs) needs node:sqlite.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Toolchain matches hook/go.mod
+        run: |
+          want=go$(sed -n 's/^go //p' go.mod)
+          got=$(go env GOVERSION)
+          [[ "$got" == "$want" ]] || { echo "::error::CI Go $got, hook/go.mod pins $want"; exit 1; }
+      - name: go vet
+        run: go vet ./...
+      - name: go test (short, race)
+        run: go test -short -race -timeout 900s -skip "$HOOK_SLOW_TESTS" ./...
+      - name: Hook installer bootstrap tests
+        run: python3 tool/test_install_bootstrap.py
+      - name: Hook site web tests
+        run: node --test site/test/hook-page.test.mjs
+      - name: Cross-build all six Hook release targets
+        run: |
+          bash tool/bundle.sh "$RUNNER_TEMP/hook-bundle"
+          cat "$RUNNER_TEMP/hook-bundle/manifest.json"
+
+  hook-screen-core-linux:
+    needs: changes
+    if: needs.changes.outputs.hook == 'true'
+    name: Shinphony Hook Screen Core (Linux GCC C++20)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: hook
+    env:
+      BUILD: build/core
+    steps:
+      - uses: actions/checkout@v5
+      - name: Configure (GCC, C++20, warnings are errors)
+        run: >-
+          cmake -S native/screen-host-core -B "$BUILD"
+          -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++
+          -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+      - name: Build
+        run: cmake --build "$BUILD" --parallel
+      - name: Run screen_host_core_tests
+        run: ctest --test-dir "$BUILD" --output-on-failure
+      - name: Probe check with nothing listening
+        run: |
+          set +e
+          out=$(echo token | "$BUILD/screen_e2e_probe" --port 47399 --token-stdin --seconds 1)
+          code=$?
+          set -e
+          echo "$out"
+          [[ $code == 1 && "$out" == '{"ok":false,"step":"connect"'* ]]
+
+  hook-screen-host-linux:
+    needs: changes
+    if: needs.changes.outputs.hook == 'true'
+    name: Shinphony Hook Screen Host (Linux GCC C++20)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: hook
+    env:
+      BUILD: build/linux
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Linux screen-host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ninja-build pkg-config \
+            libpipewire-0.3-dev libva-dev libdrm-dev libopenh264-dev libglib2.0-dev \
+            libei-dev libeis-dev libxkbcommon-dev xkb-data libpng-dev libgtk-3-dev dbus-daemon
+      - name: Configure (GCC, C++20, warnings are errors)
+        run: >-
+          cmake -S native/screen-host-linux -B "$BUILD" -GNinja
+          -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++
+          -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+      - name: Build
+        run: cmake --build "$BUILD" --parallel
+      - name: Run screen_host_linux_tests
+        run: ctest --test-dir "$BUILD" --output-on-failure
+      - name: Verify no GPL codec library is linked
+        run: |
+          status=0
+          for b in screen_host_run screen_host_bench screen_host_linux_tests e2e_target; do
+            ldd "$BUILD/$b"
+            if ldd "$BUILD/$b" | grep -iE 'x264|x265|avcodec|avformat|swscale|gpl'; then
+              echo "::error::$b links a GPL codec library"
+              status=1
+            fi
+          done
+          exit $status
+
+  hook-screen-host-windows:
+    needs: changes
+    if: needs.changes.outputs.hook == 'true'
+    name: Shinphony Hook Screen Host (Windows MSVC C++20)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: hook
+    env:
+      CORE_BUILD: build/core
+      HOST_BUILD: build/host
+    steps:
+      - uses: actions/checkout@v5
+      - name: Configure & build core (MSVC, C++20, warnings are errors)
+        run: |
+          cmake -S native/screen-host-core -B "$CORE_BUILD" -A x64 -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+          cmake --build "$CORE_BUILD" --config Release --parallel
+          ctest --test-dir "$CORE_BUILD" -C Release --output-on-failure
+      - name: Configure, build & test Windows screen host
+        run: |
+          cmake -S native/screen-host-windows -B "$HOST_BUILD" -A x64
+          cmake --build "$HOST_BUILD" --config Release --parallel
+          ctest --test-dir "$HOST_BUILD" -C Release --output-on-failure

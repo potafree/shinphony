@@ -1,0 +1,5 @@
+# NR-22: cursor blink tick (<=0.2 ms CPU p95, 0 rows rebuilt) and scrollback memory (8 x 10k lines x 120 cols <= 200 MB).
+swift terminalui-cursor-blink-tick-120x40 TerminalUI release CursorBlinkPerfTests/testBlinkTickAt120x40CostsAtMost200MicrosecondsAndRebuildsNoRows 1
+swift terminalui-scrollback-8x10k-120 TerminalUI release ScrollbackMemoryTests/testEightTerminalsWithTenThousandLinesOf120ColumnsStayWithin200MB 1
+# Font switch cold <=16 ms is the gated Catalyst test AppearanceApplyTests/testPerfFontChangeAt120x40PresentsWithin16ms
+# (TEST_RUNNER_NR69B_APPLY=1 tool/host_ui_test.sh TerminalUI); a swift row cannot run UIKitTests, as in NR-69b.txt.

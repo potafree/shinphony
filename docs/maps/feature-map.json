@@ -1,0 +1,3434 @@
+{
+  "version": 1,
+  "generatedFrom": {
+    "iosPageMap": "docs/ui-atlas/page-map.json",
+    "iosExtensionsMap": "docs/ui-atlas/extensions-map.json",
+    "androidModules": 36,
+    "androidPowerLedger": "native-android/tool/power_ledger.json",
+    "androidPortLedger": "native-android/tool/port_ledger_android.csv",
+    "androidModuleGraphNodes": 37
+  },
+  "domains": [
+    "home",
+    "terminal",
+    "files",
+    "git",
+    "screen",
+    "settings",
+    "server",
+    "onboarding",
+    "notify",
+    "extensions"
+  ],
+  "statusLegend": {
+    "parity": "Implemented with matching UX/layout semantics on this form factor",
+    "platform-native": "Implemented with idiomatic OS-native equivalent (e.g. Keystore vs Secure Enclave, FCM vs APNs, GLES3 vs Metal)",
+    "gap": "Missing, unadapted, or stretched on this form factor (e.g. no 2-pane split, no widthIn cap, ignores Foldable hinge, or missing shortcut/sheet)",
+    "ios-only": "Present only in native-ios / ios/ extensions",
+    "android-only": "Present only in native-android"
+  },
+  "features": [
+    {
+      "id": "home.continue-working-grid",
+      "domain": "home",
+      "title": "Continue Working Card Grid",
+      "summary": "2-column grid of recent/active session thumbnail cards with phone cap and expand footer.",
+      "ios": {
+        "packages": [
+          "HomeUI"
+        ],
+        "files": [
+          "native-ios/Packages/HomeUI/Sources/HomeUI/List/HomeListViewController.swift",
+          "native-ios/Packages/HomeUI/Sources/HomeUI/List/HomeCards.swift",
+          "native-ios/Packages/HomeUI/Sources/HomeUI/List/HomeCardCells.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:home",
+          ":core:inventory"
+        ],
+        "files": [
+          "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/HomeScreen.kt",
+          "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/HomeSnapshotCard.kt",
+          "native-android/core/inventory/src/main/kotlin/net/potafree/shinphony/core/inventory/HomeInventoryBuilder.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "HomeRoborazziRenderTest",
+          "HomeVisualParityTest",
+          "HomeUiInteractionTest"
+        ]
+      },
+      "notes": "Wave 9A: 2 columns on portrait, 4 on landscape, one inside Book dashboard pane; host renders at all three widths."
+    },
+    {
+      "id": "home.needs-you-carousel",
+      "domain": "home",
+      "title": "Needs You Priority Section",
+      "summary": "Horizontal carousel on phone and 2-column grid on wide screens highlighting blocked or waiting agent sessions.",
+      "ios": {
+        "packages": [
+          "HomeUI"
+        ],
+        "files": [
+          "native-ios/Packages/HomeUI/Sources/HomeUI/List/HomeListViewController.swift",
+          "native-ios/Packages/HomeUI/Sources/HomeUI/List/HomeCards.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:home",
+          ":core:inventory"
+        ],
+        "files": [
+          "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/HomeScreen.kt",
+          "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/HomeSnapshotCard.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "HomeRoborazziRenderTest",
+          "HomeUiInteractionTest"
+        ]
+      },
+      "notes": "Wave 9A: persistent wide sidebar and Needs You grid, with exact Book hinge clearance and shared mouse context actions."
+    },
+    {
+      "id": "home.computers-sidebar-groups",
+      "domain": "home",
+      "title": "Computers & Conversation Tree",
+      "summary": "Collapsible host group cards showing online status, quick actions, and nested agent/shell conversations.",
+      "ios": {
+        "packages": [
+          "HomeUI",
+          "Sessions"
+        ],
+        "files": [
+          "native-ios/Packages/HomeUI/Sources/HomeUI/List/HomeListViewController.swift",
+          "native-ios/Packages/HomeUI/Sources/HomeUI/List/HomeListCell.swift",
+          "native-ios/Packages/HomeUI/Sources/HomeUI/List/HomeListModel.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:home",
+          ":core:inventory"
+        ],
+        "files": [
+          "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/HomeScreen.kt",
+          "native-android/core/inventory/src/main/kotlin/net/potafree/shinphony/core/inventory/ConversationTree.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "ConversationTreeAndInventoryTest",
+          "HomeUiInteractionTest",
+          "HomeRemoteScreenEntryTest",
+          "HomeRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9A: persistent wide sidebar and Needs You grid, with exact Book hinge clearance and shared mouse context actions."
+    },
+    {
+      "id": "home.empty-welcome-hero",
+      "domain": "home",
+      "title": "Empty Home Welcome Hero",
+      "summary": "First-run hero state with Pair Computer and Connect Manually CTAs when zero servers exist.",
+      "ios": {
+        "packages": [
+          "HomeUI",
+          "OnboardingUI"
+        ],
+        "files": [
+          "native-ios/Packages/HomeUI/Sources/HomeUI/List/HomeListViewController.swift",
+          "native-ios/Packages/OnboardingUI/Sources/OnboardingUI/Start/OnboardingStartModel.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:home",
+          ":platform:design-compose",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/HomeScreen.kt",
+          "native-android/platform/design-compose/src/main/kotlin/net/potafree/shinphony/design/compose/ShinChrome.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "HomeRoborazziRenderTest",
+          "HomeVisualParityTest",
+          "M9AppAdaptiveWiringTest"
+        ]
+      },
+      "notes": "Wave 9A/9W: readable hero or capped modal centered in widest unobstructed Book pane; horizontal Tabletop-specific placement remains pending device acceptance."
+    },
+    {
+      "id": "home.quick-switcher-overlay",
+      "domain": "home",
+      "title": "Quick Switcher & Scrub Rail",
+      "summary": "Anchored session switcher card / sheet with thumbnails, peer actions (rename/close), and long-press scrub gesture.",
+      "ios": {
+        "packages": [
+          "HomeUI",
+          "TerminalScreen"
+        ],
+        "files": [
+          "native-ios/Packages/HomeUI/Sources/HomeUI/Switcher/QuickSwitcherRailOverlayController.swift",
+          "native-ios/Packages/HomeUI/Sources/HomeUI/Switcher/SessionSwitcherViewController.swift",
+          "native-ios/Packages/HomeUI/Sources/HomeUI/Switcher/SwitcherModel.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:home",
+          ":core:routing",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/QuickSwitcherOverlay.kt",
+          "native-android/core/routing/src/main/kotlin/net/potafree/shinphony/core/routing/QuickSwitcherModel.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "HomeRoborazziRenderTest",
+          "TerminalKeyBarSwitcherGestureTest",
+          "M9AppAdaptiveWiringTest"
+        ]
+      },
+      "notes": "Wave 9A/9W: readable hero or capped modal centered in widest unobstructed Book pane; horizontal Tabletop-specific placement remains pending device acceptance."
+    },
+    {
+      "id": "home.session-rename",
+      "domain": "home",
+      "title": "Session Rename Overlay",
+      "summary": "Inline rename overlay for custom session titles with live draft validation.",
+      "ios": {
+        "packages": [
+          "HomeUI",
+          "ShinStore"
+        ],
+        "files": [
+          "native-ios/Packages/HomeUI/Sources/HomeUI/Switcher/SessionSwitcherViewController.swift",
+          "native-ios/Packages/ShinStore/Sources/ShinStore/Defaults/SessionCustomTitleStore.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:home",
+          ":core:routing",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/SessionRenameOverlay.kt",
+          "native-android/core/routing/src/main/kotlin/net/potafree/shinphony/core/routing/HomeRenameResolver.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "HomeRenameResolverTest",
+          "HomeUiInteractionTest",
+          "HomeRoborazziRenderTest",
+          "M9AppAdaptiveWiringTest"
+        ]
+      },
+      "notes": "Wave 9A/9W: readable hero or capped modal centered in widest unobstructed Book pane; horizontal Tabletop-specific placement remains pending device acceptance."
+    },
+    {
+      "id": "home.new-session-sheet",
+      "domain": "home",
+      "title": "New Session Sheet",
+      "summary": "Dedicated sheet for launching a new shell, tmux window, or agent session with host/directory selection.",
+      "ios": {
+        "packages": [
+          "HomeUI"
+        ],
+        "files": [
+          "native-ios/Packages/HomeUI/Sources/HomeUI/NewSession/NewSessionViewController.swift",
+          "native-ios/Packages/HomeUI/Sources/HomeUI/NewSession/NewSessionModel.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:home",
+          ":core:models",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/NewSessionSheet.kt",
+          "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/HomeScreen.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/app/ShinphonyAppCoordinator.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "HomeUiInteractionTest",
+          "NewSessionSheetTest",
+          "NewSessionSheetRenderTest",
+          "M11AppWiringTest"
+        ]
+      },
+      "notes": "Wave 11A/11W: dedicated NewSessionSheet with server/directory/tool preset selector, buildNewSessionCommand routing, tablet 560dp modal and Book hinge clearance."
+    },
+    {
+      "id": "home.adaptive-two-pane-shell",
+      "domain": "home",
+      "title": "Adaptive 2-Pane Split Shell",
+      "summary": "Sidebar + dashboard split view on tablets/unfolded foldables with vertical hinge crease clearance.",
+      "ios": {
+        "packages": [
+          "AppShell",
+          "HomeUI"
+        ],
+        "files": [
+          "native-ios/Packages/AppShell/Sources/AppShell/ShellRootViewController.swift",
+          "native-ios/Packages/AppShell/Sources/AppShell/ShellLayout.swift",
+          "native-ios/Packages/AppShell/Sources/AppShell/ShellFold.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":app",
+          ":feature:home"
+        ],
+        "files": [
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/m4b/FoldablePosture.kt",
+          "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/HomeScreen.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "HomeRoborazziRenderTest",
+          "M4bAppWiringTest",
+          "M9AppAdaptiveWiringTest"
+        ]
+      },
+      "notes": "Wave 9: Home uses measured two panes, Files/Git and Settings have their own adaptive master/detail containers; the app supplies live hinge bounds."
+    },
+    {
+      "id": "terminal.ghostty-vt-core",
+      "domain": "terminal",
+      "title": "Ghostty VT Emulation & DSR",
+      "summary": "libghostty-vt backed terminal parser, alternate screen, scrollback, and DSR/CPR replies.",
+      "ios": {
+        "packages": [
+          "TerminalCore",
+          "GhosttyVT"
+        ],
+        "files": [
+          "native-ios/Packages/TerminalCore/Sources/TerminalCore/Terminal.swift",
+          "native-ios/Packages/TerminalCore/Sources/TerminalCore/RenderState.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":native:ghostty-vt",
+          ":app"
+        ],
+        "files": [
+          "native-android/native/ghostty-vt/src/main/cpp/ghostty_jni.c",
+          "native-android/native/ghostty-vt/src/main/kotlin/net/potafree/shinphony/native/ghostty/GhosttyTerminalSession.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/terminal/NativeTerminalHostBridge.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "GhosttyDsrResponseTest",
+          "GhosttyTerminalSessionContractTest",
+          "GhosttyDsrInstrumentedTest"
+        ]
+      },
+      "notes": "Shared libghostty-vt core; JNI bridge handles DSR/CPR queries deterministically."
+    },
+    {
+      "id": "terminal.demand-driven-renderer",
+      "domain": "terminal",
+      "title": "Demand-Driven 120Hz GPU Renderer",
+      "summary": "Metal (iOS) / OpenGL ES 3 (Android) demand-driven glyph atlas renderer with 15s cursor blink settle and power-save steady cursor.",
+      "ios": {
+        "packages": [
+          "TerminalRenderer",
+          "TerminalUI"
+        ],
+        "files": [
+          "native-ios/Packages/TerminalRenderer/Sources/TerminalRenderer/RenderLoop.swift",
+          "native-ios/Packages/TerminalRenderer/Sources/TerminalRenderer/GlyphAtlas.swift",
+          "native-ios/Packages/TerminalUI/Sources/TerminalUI/CursorBlinker.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":native:terminal-gl"
+        ],
+        "files": [
+          "native-android/native/terminal-gl/src/main/cpp/render_thread.cpp",
+          "native-android/native/terminal-gl/src/main/cpp/gl_renderer.cpp",
+          "native-android/native/terminal-gl/src/main/kotlin/net/potafree/shinphony/native/terminalgl/CursorBlinkSettleController.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "platform-native"
+      },
+      "tests": {
+        "android": [
+          "AtlasPackerTest",
+          "CursorBlinkSettleControllerTest",
+          "TerminalGlInstrumentedTest"
+        ]
+      },
+      "notes": "Power ledger PL-A01: AChoreographer demand-driven VSYNC, 530ms blink inside 15s window, 0 draws when idle or power-save."
+    },
+    {
+      "id": "terminal.ime-and-direct-input",
+      "domain": "terminal",
+      "title": "Composing & Direct IME Input",
+      "summary": "Dual composing/direct soft-keyboard input modes, marked text handling, and physical modifier encoding.",
+      "ios": {
+        "packages": [
+          "TerminalUI"
+        ],
+        "files": [
+          "native-ios/Packages/TerminalUI/Sources/TerminalUI/InputComposer.swift",
+          "native-ios/Packages/TerminalUI/Sources/TerminalUI/TerminalView+TextInput.swift",
+          "native-ios/Packages/TerminalUI/Sources/TerminalUI/Wiring/TerminalView+MarkedText.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:terminal",
+          ":core:models"
+        ],
+        "files": [
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/input/TerminalInputConnection.kt",
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/input/TerminalInputView.kt",
+          "native-android/core/models/src/main/kotlin/net/potafree/shinphony/core/models/terminal/TerminalInput.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "TerminalInputConnectionTest",
+          "TerminalInputTest",
+          "TerminalImeInsetsControllerTest"
+        ]
+      },
+      "notes": "Hardware Ctrl/Alt/Shift/Meta terminal sequences encoded via TerminalKeyEncoder."
+    },
+    {
+      "id": "terminal.hardware-app-shortcuts",
+      "domain": "terminal",
+      "title": "Hardware Keyboard App Shortcuts",
+      "summary": "System-registered app command chords (Cmd/Ctrl+K switcher, Cmd+[ prev, Cmd+N new, Cmd+1..5 tools, Cmd+W close, copy/paste/select all).",
+      "ios": {
+        "packages": [
+          "TerminalUI"
+        ],
+        "files": [
+          "native-ios/Packages/TerminalUI/Sources/TerminalUI/Keyboard/TerminalCommand.swift",
+          "native-ios/Packages/TerminalUI/Sources/TerminalUI/Keyboard/TerminalKeyboard.swift",
+          "native-ios/Packages/TerminalUI/Sources/TerminalUI/Keyboard/TerminalView+HardwareKeyboard.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:terminal",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/input/TerminalInputConnection.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "platform-native"
+      },
+      "tests": {
+        "android": [
+          "TerminalInputConnectionTest",
+          "TerminalShortcutRouterTest",
+          "M9AppAdaptiveWiringTest"
+        ]
+      },
+      "notes": "Wave 9B/9W: app keyboard router preserves raw shell chords, uses PasteSafety, and routes local actions by destination. Find and Select All operate on visible terminal rows; full scrollback search and selection remain pending."
+    },
+    {
+      "id": "terminal.keybar-and-locks",
+      "domain": "terminal",
+      "title": "Focus-Preserving Key Bar & Modifier Locks",
+      "summary": "Single-row accessory bar with keyboard toggle, hold-to-lock Ctrl/Alt/Shift/Tmux modifiers, pinned actions, and long-press scrub switcher.",
+      "ios": {
+        "packages": [
+          "TerminalScreen"
+        ],
+        "files": [
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/Page/Keys/TerminalKeyBarView.swift",
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/Page/Keys/ModifierLock.swift",
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/Page/Keys/KeyBarSwitcherButton.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:terminal",
+          ":core:models",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/TerminalKeyBar.kt",
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/TerminalKeyBarHostView.kt",
+          "native-android/core/models/src/main/kotlin/net/potafree/shinphony/core/models/terminal/KeyBar.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "TerminalKeyBarHostViewTest",
+          "TerminalKeyBarSwitcherGestureTest",
+          "TerminalWave8BParityTest",
+          "TerminalKeyBarHardwareModeTest",
+          "TerminalWave9BAdaptiveRoborazziTest",
+          "M9AppAdaptiveWiringTest"
+        ]
+      },
+      "notes": "Wave 9B/9W: centered wide key groups, event-driven physical-keyboard slim rail and expanded Tabletop deck; modifier locks and paste/attachment actions preserved."
+    },
+    {
+      "id": "terminal.keybar-reorder-settings",
+      "domain": "terminal",
+      "title": "Key Bar Customization & Reorder",
+      "summary": "Reorder, toggle, and cap up to 3 pinned actions in the Key Bar.",
+      "ios": {
+        "packages": [
+          "TerminalScreen"
+        ],
+        "files": [
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/KeyBar/KeyBarSettingsViewController.swift",
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/KeyBar/KeyBarSettingsModel.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:terminal",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/KeyBarReorderSheet.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "TerminalM7VisualParityRoborazziTest",
+          "TerminalWave8BParityTest",
+          "TerminalAdaptivePointerModalTest",
+          "TerminalWave9BAdaptiveRoborazziTest",
+          "M9AppAdaptiveWiringTest"
+        ]
+      },
+      "notes": "Wave 9B/9W: wide modal caps at 560dp; app supplies Book geometry for pane-relative sheet and selection placement."
+    },
+    {
+      "id": "terminal.custom-keybar-action-editor",
+      "domain": "terminal",
+      "title": "Custom Key Bar Action Editor",
+      "summary": "Create and edit user-defined snippet/keystroke custom actions for the Key Bar.",
+      "ios": {
+        "packages": [
+          "TerminalScreen"
+        ],
+        "files": [
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/KeyBar/CustomActionEditorViewController.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:terminal",
+          ":core:models",
+          ":core:store",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/CustomActionEditorSheet.kt",
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/KeyBarReorderSheet.kt",
+          "native-android/core/models/src/main/kotlin/net/potafree/shinphony/core/models/terminal/KeyBar.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/app/ShinphonyAppCoordinator.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "KeyBarTest",
+          "Wave11TerminalProductivityTest",
+          "Wave11TerminalProductivityRoborazziTest",
+          "M11AppWiringTest"
+        ]
+      },
+      "notes": "Wave 11B/11W: promoted from ios-only; CustomActionEditorSheet embedded in KeyBarReorderSheet with live chip preview, send-return toggle, Book hinge clearance, and persisted KeyBarConfig storage."
+    },
+    {
+      "id": "terminal.appearance-sheet",
+      "domain": "terminal",
+      "title": "Terminal Appearance Sheet",
+      "summary": "In-session picker for color palette, font family, and font size stepper.",
+      "ios": {
+        "packages": [
+          "TerminalScreen",
+          "SettingsUI"
+        ],
+        "files": [
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Terminal/TerminalSettingsViewControllers.swift",
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Terminal/TerminalPalettePickerViewController.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:terminal",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/TerminalAppearanceSheet.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "TerminalRoborazziRenderTest",
+          "TerminalWave8BParityTest",
+          "M51TerminalSettingsUxTest",
+          "TerminalAdaptivePointerModalTest",
+          "TerminalWave9BAdaptiveRoborazziTest",
+          "M9AppAdaptiveWiringTest"
+        ]
+      },
+      "notes": "Wave 9B/9W: wide modal caps at 560dp; app supplies Book geometry for pane-relative sheet and selection placement."
+    },
+    {
+      "id": "terminal.selection-and-cleanup-copy",
+      "domain": "terminal",
+      "title": "Selection, Paste Guard & Clean Up Copy",
+      "summary": "Long-press drag selection, bracketed/multiline paste confirmation, and Clean Up & Copy reflow sheet stripping prompts/line-breaks.",
+      "ios": {
+        "packages": [
+          "TerminalUI"
+        ],
+        "files": [
+          "native-ios/Packages/TerminalUI/Sources/TerminalUI/Selection/CleanUpCopyPanel.swift",
+          "native-ios/Packages/TerminalUI/Sources/TerminalUI/Selection/CopyTextCleanup.swift",
+          "native-ios/Packages/TerminalUI/Sources/TerminalUI/Paste/PasteSafety.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:terminal",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/selection/CopyTextCleanup.kt",
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/SelectionActionOverlay.kt",
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/PasteConfirmationOverlay.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "CopyTextCleanupParityTest",
+          "TerminalRoborazziRenderTest",
+          "TerminalWave8BParityTest",
+          "TerminalAdaptivePointerModalTest",
+          "TerminalWave9BAdaptiveRoborazziTest",
+          "M9AppAdaptiveWiringTest"
+        ]
+      },
+      "notes": "Wave 9B/9W: wide modal caps at 560dp; app supplies Book geometry for pane-relative sheet and selection placement."
+    },
+    {
+      "id": "terminal.buffer-links",
+      "domain": "terminal",
+      "title": "Interactive URL & File Link Overlay",
+      "summary": "Detect URLs and remote file:line links inside the terminal buffer with safe external open or in-app file preview jump.",
+      "ios": {
+        "packages": [
+          "TerminalUI"
+        ],
+        "files": [
+          "native-ios/Packages/TerminalUI/Sources/TerminalUI/Links/TerminalBufferLinks.swift",
+          "native-ios/Packages/TerminalUI/Sources/TerminalUI/Links/TerminalLinkActions.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:terminal",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/links/TerminalBufferLinks.kt",
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/TerminalLinkActionOverlay.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "TerminalBufferLinksTest",
+          "TerminalM6RoborazziRenderTest",
+          "TerminalWave8BParityTest",
+          "TerminalAdaptivePointerModalTest",
+          "TerminalWave9BAdaptiveRoborazziTest",
+          "M9AppAdaptiveWiringTest"
+        ]
+      },
+      "notes": "Wave 9B/9W: wide modal caps at 560dp; app supplies Book geometry for pane-relative sheet and selection placement."
+    },
+    {
+      "id": "terminal.needs-you-capsule",
+      "domain": "terminal",
+      "title": "Needs You Floating Capsule",
+      "summary": "Floating banner inside Terminal when another agent session awaits approval; whole-capsule tap jumps, swipe-up dismisses.",
+      "ios": {
+        "packages": [
+          "HomeUI",
+          "TerminalScreen"
+        ],
+        "files": [
+          "native-ios/Packages/HomeUI/Sources/HomeUI/Capsule/NeedsYouCapsuleViewController.swift",
+          "native-ios/Packages/HomeUI/Sources/HomeUI/Capsule/NeedsYouCapsuleView.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:terminal",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/NeedsYouCapsuleOverlay.kt",
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/TerminalWorkspaceOverlay.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "NeedsYouCapsuleAndAccessibilityTest",
+          "TerminalM6RoborazziRenderTest",
+          "TerminalWave8BParityTest",
+          "Wave11TerminalProductivityRoborazziTest"
+        ]
+      },
+      "notes": "Wave 11B/11W: capped at 360dp on tablet and anchored inside widest unobstructed Book pane with zero vertical hinge overlap."
+    },
+    {
+      "id": "terminal.read-hc-message-sheet",
+      "domain": "terminal",
+      "title": "Read <hc> Message Sheet",
+      "summary": "Clean reader sheet formatting <hc> inter-agent messages with copy/inspect actions.",
+      "ios": {
+        "packages": [
+          "TerminalScreen",
+          "ShinHcFormat"
+        ],
+        "files": [
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/Helpers/HcMessageInspectSheet.swift",
+          "native-ios/Packages/ShinHcFormat/Sources/ShinHcFormat/HcMessageFormatter.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:terminal",
+          ":core:hc-format",
+          ":app",
+          ":native:markdown"
+        ],
+        "files": [
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/ReadMessageSheet.kt",
+          "native-android/core/hc-format/src/main/kotlin/net/potafree/shinphony/core/hcformat/HcMessageFormatter.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt",
+          "native-android/native/markdown/src/main/kotlin/net/potafree/shinphony/native/markdown/NativeHcMessageBackend.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "HcMessageFormatterTest",
+          "TerminalM7VisualParityRoborazziTest",
+          "TerminalWave8BParityTest",
+          "TerminalAdaptivePointerModalTest",
+          "TerminalWave9BAdaptiveRoborazziTest",
+          "M9AppAdaptiveWiringTest"
+        ]
+      },
+      "notes": "Wave 9B/9W: wide modal caps at 560dp; app supplies Book geometry for pane-relative sheet and selection placement. Wave 10: shared iOS CHcMessage C99 engine via :native:markdown."
+    },
+    {
+      "id": "terminal.herdr-helper-tree",
+      "domain": "terminal",
+      "title": "Herdr Helper Tree & Lineage Peek",
+      "summary": "Collapsible helper strip showing parent/leaf lineage and direct switching between spawned agent helpers.",
+      "ios": {
+        "packages": [
+          "TerminalScreen",
+          "Sessions"
+        ],
+        "files": [
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/Helpers/HerdrHelpersViewController.swift",
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/Helpers/HerdrOrientationPopoverController.swift",
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/Helpers/HerdrHelperStripView.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:files-git",
+          ":core:inventory",
+          ":core:models",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/HelperTreePeek.kt",
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/HerdrHelpersSheet.kt",
+          "native-android/core/inventory/src/main/kotlin/net/potafree/shinphony/core/inventory/ConversationTree.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "FilesGitUiInteractionTest",
+          "M4aAppWiringTest",
+          "Wave11HelpersAndHistoryTest",
+          "Wave11HelpersAndHistoryRenderTest",
+          "M11AppWiringTest"
+        ]
+      },
+      "notes": "Wave 11C/11W: inline HelperTreePeekBar plus adaptive 2-pane HerdrHelpersSheet with lineage tree, transcript preview, jump/send actions, and exact Book hinge split."
+    },
+    {
+      "id": "terminal.tabletop-foldable-frame",
+      "domain": "terminal",
+      "title": "Foldable Tabletop Split Frame",
+      "summary": "Horizontal half-opened hinge places live terminal strictly above the crease and KeyBar/voice deck strictly below with 0px upper resize on lower IME.",
+      "ios": {
+        "packages": [
+          "AppShell",
+          "TerminalScreen"
+        ],
+        "files": [
+          "native-ios/Packages/AppShell/Sources/AppShell/ShellFold.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":app",
+          ":feature:terminal"
+        ],
+        "files": [
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/m4b/FoldablePosture.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "FoldableTabletopRoborazziTest",
+          "M4bAppWiringTest",
+          "TerminalImeInsetsControllerTest",
+          "TerminalWave9BAdaptiveRoborazziTest",
+          "M9AppAdaptiveWiringTest"
+        ]
+      },
+      "notes": "Wave 9B/9W: event-driven WindowInfoTracker feeds the upper viewport and lower TerminalTabletopDeck; movable terminal composition preserves state during posture changes."
+    },
+    {
+      "id": "terminal.mosh-udp-roaming",
+      "domain": "terminal",
+      "title": "Mosh UDP Roaming Transport",
+      "summary": "Pure Swift / Kotlin Mosh wire protocol, SSP crypto, zlib compression, and UDP roaming across Wi-Fi/cellular switches.",
+      "ios": {
+        "packages": [
+          "ShinMosh",
+          "Sessions"
+        ],
+        "files": [
+          "native-ios/Packages/ShinMosh/Sources/ShinMosh/Session/MoshSession.swift",
+          "native-ios/Packages/ShinMosh/Sources/ShinMosh/Wire/MoshCrypto.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":core:mosh",
+          ":app"
+        ],
+        "files": [
+          "native-android/core/mosh/src/main/kotlin/net/potafree/shinphony/core/mosh/MoshSession.kt",
+          "native-android/core/mosh/src/main/kotlin/net/potafree/shinphony/core/mosh/MoshCrypto.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/m4b/MoshTerminalBridge.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "MoshTransportAndSessionTest",
+          "MoshCryptoTest",
+          "MoshWireTest",
+          "M4bAppWiringTest"
+        ]
+      },
+      "notes": "Full pure-Kotlin Mosh wire/crypto/transport parity."
+    },
+    {
+      "id": "terminal.voice-dictation",
+      "domain": "terminal",
+      "title": "Voice Dictation & Cloud Rewrite",
+      "summary": "Push-to-talk dictation pill with optional cloud transcription/rewrite; Android stops immediately on nav/tab switch.",
+      "ios": {
+        "packages": [
+          "ShinVoice",
+          "TerminalScreen"
+        ],
+        "files": [
+          "native-ios/Packages/ShinVoice/Sources/ShinVoice/Controller/VoiceInputController.swift",
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/Voice/VoiceMicButton.swift",
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/Voice/VoicePreviewSheetViewController.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":app",
+          ":feature:terminal",
+          ":feature:settings",
+          ":core:models"
+        ],
+        "files": [
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/m4b/VoiceDictationBridge.kt",
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/VoicePreviewSheet.kt",
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/VoiceCloudClient.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "VoiceCloudClientTest",
+          "M4bAppWiringTest",
+          "Wave11TerminalProductivityTest",
+          "Wave11TerminalProductivityRoborazziTest",
+          "M11AppWiringTest"
+        ]
+      },
+      "notes": "Wave 11B/11W: VoiceDictationBridge routes completed transcripts through in-window VoicePreviewSheet with raw/rewritten toggle, editable draft, rerecord, Book hinge clearance, and optional cloud rewrite."
+    },
+    {
+      "id": "terminal.composer-and-image-editor",
+      "domain": "terminal",
+      "title": "Rich Composer, Attachment Picker & Image Editor",
+      "summary": "Multi-line prompt composer with staged photo/file chips, quality picker, crop/annotation editor, and command output setup.",
+      "ios": {
+        "packages": [
+          "TerminalScreen"
+        ],
+        "files": [
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/Composer/ComposerView.swift",
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/Composer/CommandOutputSetupViewController.swift",
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/Attachments/AttachmentPickerSheetViewController.swift",
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/Attachments/ImageEdit/ImageEditorViewController.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:terminal",
+          ":core:files",
+          ":core:models",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/ImageAnnotatorAndQualitySheet.kt",
+          "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/ImageAnnotationRenderer.kt",
+          "native-android/core/files/src/main/kotlin/net/potafree/shinphony/core/files/AttachmentUpload.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "AttachmentUploadAndTransferSpecTest",
+          "Wave11TerminalProductivityTest",
+          "Wave11TerminalProductivityRoborazziTest",
+          "M11AppWiringTest"
+        ]
+      },
+      "notes": "Wave 11B/11W: promoted from ios-only; SAF image picker routes to ImageAnnotatorAndQualitySheet (box/arrow/crop + Original/Balanced/Compact presets), renders via ImageAnnotationRenderer, and uploads via SftpAttachmentUploadBackend + UploadCapsuleView."
+    },
+    {
+      "id": "terminal.hc-lazy-history",
+      "domain": "terminal",
+      "title": "hc Lazy History Overlay",
+      "summary": "Dedicated scroll-back history overlay for Herdr/<hc> agent conversations.",
+      "ios": {
+        "packages": [
+          "TerminalScreen"
+        ],
+        "files": [
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/History/HcHistoryViewController.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:files-git",
+          ":core:hc-format",
+          ":core:models",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/HcHistorySheet.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/app/ShinphonyAppCoordinator.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "TerminalWave8BParityTest",
+          "Wave11HelpersAndHistoryTest",
+          "Wave11HelpersAndHistoryRenderTest",
+          "M11AppWiringTest"
+        ]
+      },
+      "notes": "Wave 11C/11W: promoted from ios-only; HcHistorySheet parses <hc> logs with sender filters, clean copy, lazy Load Older pagination, and Book hinge clearance."
+    },
+    {
+      "id": "terminal.local-sandbox",
+      "domain": "terminal",
+      "title": "Local Offline Terminal Sandbox",
+      "summary": "Built-in zero-network local shell sandbox for smoke verification, onboarding, and offline terminal testing.",
+      "ios": {
+        "packages": [],
+        "files": []
+      },
+      "android": {
+        "modules": [
+          ":app"
+        ],
+        "files": [
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/terminal/LocalTerminalSandbox.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "android-only",
+        "tablet": "android-only",
+        "foldable": "android-only"
+      },
+      "tests": {
+        "android": [
+          "LocalTerminalSandboxTest"
+        ]
+      },
+      "notes": "Android-only utility launched via EXTRA_START_SANDBOX intent for offline verification."
+    },
+    {
+      "id": "files.sftp-browser",
+      "domain": "files",
+      "title": "SFTP Remote File Browser",
+      "summary": "Breadcrumb navigation, sort/hidden/refresh DropdownMenu, + create/upload menu, inline search, and long-press file context actions.",
+      "ios": {
+        "packages": [
+          "FilesUI",
+          "ShinFiles"
+        ],
+        "files": [
+          "native-ios/Packages/FilesUI/Sources/FilesUI/Browser/FileBrowserViewController.swift",
+          "native-ios/Packages/FilesUI/Sources/FilesUI/Browser/FileBrowserModel.swift",
+          "native-ios/Packages/ShinFiles/Sources/ShinFiles/RemotePath.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:files-git",
+          ":core:files",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/FilesBrowserSheet.kt",
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/FilesBrowserController.kt",
+          "native-android/core/files/src/main/kotlin/net/potafree/shinphony/core/files/SftpFileBrowser.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "FilesBrowserControllerTest",
+          "M8FilesGitInteractionParityTest",
+          "M8FilesGitRoborazziRenderTest",
+          "Wave9FilesGitAdaptiveTest",
+          "Wave9FilesGitRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9C/9W: persistent browser + detail at >=700dp with large-font collapse; exact Book hinge split with controller state retained."
+    },
+    {
+      "id": "files.create-rename-delete",
+      "domain": "files",
+      "title": "Create, Rename & Delete Entries",
+      "summary": "Inline create file/folder, rename, and inline delete confirmation (no system AlertDialog).",
+      "ios": {
+        "packages": [
+          "FilesUI",
+          "ShinFiles"
+        ],
+        "files": [
+          "native-ios/Packages/FilesUI/Sources/FilesUI/Browser/FileBrowserViewController.swift",
+          "native-ios/Packages/ShinFiles/Sources/ShinFiles/RemoteEntryCreator.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:files-git",
+          ":core:files",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/FilesBrowserSheet.kt",
+          "native-android/core/files/src/main/kotlin/net/potafree/shinphony/core/files/EntryName.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "FilesGitUiInteractionTest",
+          "M8FilesGitRoborazziRenderTest",
+          "RemotePathAndEntryNameTest",
+          "Wave9FilesGitAdaptiveTest"
+        ]
+      },
+      "notes": "Wave 9C/9W: capped action cards and directory picker in adaptive file browser; Book pane geometry is supplied by app."
+    },
+    {
+      "id": "files.directory-picker",
+      "domain": "files",
+      "title": "Remote Directory Picker",
+      "summary": "Modal remote directory chooser used for Git repo handoff and remote paths.",
+      "ios": {
+        "packages": [
+          "FilesUI"
+        ],
+        "files": [
+          "native-ios/Packages/FilesUI/Sources/FilesUI/DirectoryPickerViewController.swift",
+          "native-ios/Packages/FilesUI/Sources/FilesUI/DirectoryPickerModel.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:files-git",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/DirectoryPickerSheet.kt",
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/DirectoryPickerController.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "M7FilesGitRoborazziRenderTest",
+          "M8FilesGitRoborazziRenderTest",
+          "Wave9FilesGitAdaptiveTest"
+        ]
+      },
+      "notes": "Wave 9C/9W: capped action cards and directory picker in adaptive file browser; Book pane geometry is supplied by app."
+    },
+    {
+      "id": "files.code-preview-and-editor",
+      "domain": "files",
+      "title": "Code Preview, Line Highlight & Editor",
+      "summary": "Syntax-highlighted code preview with target line highlighting (file:line jumps) and atomic SFTP editor save.",
+      "ios": {
+        "packages": [
+          "FilesUI",
+          "ShinFiles"
+        ],
+        "files": [
+          "native-ios/Packages/FilesUI/Sources/FilesUI/Preview/FilePreviewViewController.swift",
+          "native-ios/Packages/FilesUI/Sources/FilesUI/Preview/FilePreviewEditorViewController.swift",
+          "native-ios/Packages/FilesUI/Sources/FilesUI/Preview/CodePreviewFormatter.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:files-git",
+          ":core:markdown",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/FilePreviewEditorSheet.kt",
+          "native-android/core/markdown/src/main/kotlin/net/potafree/shinphony/core/markdown/CodeSyntaxHighlighter.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "FilePreviewClassifierAndEditorIoTest",
+          "M6FilesGitRoborazziRenderTest",
+          "M8FilesGitRoborazziRenderTest",
+          "Wave9FilesGitAdaptiveTest",
+          "Wave9FilesGitRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9C/9W: persistent browser + detail at >=700dp with large-font collapse; exact Book hinge split with controller state retained."
+    },
+    {
+      "id": "files.markdown-native-renderer",
+      "domain": "files",
+      "title": "Offline Markdown Viewer",
+      "summary": "Rich Markdown renderer with GFM tables, callouts, code blocks, and safe external link handling (zero remote JS execution).",
+      "ios": {
+        "packages": [
+          "FilesUI",
+          "ShinMarkdown"
+        ],
+        "files": [
+          "native-ios/Packages/FilesUI/Sources/FilesUI/Preview/Markdown/MarkdownDocumentView.swift",
+          "native-ios/Packages/ShinMarkdown/Sources/ShinMarkdown/MarkdownParser.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:files-git",
+          ":core:markdown",
+          ":app",
+          ":native:markdown"
+        ],
+        "files": [
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/MarkdownViewerSheet.kt",
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/NativeMarkdownView.kt",
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/OfflineMarkdownWebView.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt",
+          "native-android/native/markdown/src/main/kotlin/net/potafree/shinphony/native/markdown/NativeMarkdownBackend.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "MarkdownParserAndRendererTest",
+          "OfflineMarkdownWebViewSecurityTest",
+          "M8FilesGitRoborazziRenderTest",
+          "Wave9FilesGitAdaptiveTest"
+        ]
+      },
+      "notes": "Wave 9C/9W: Markdown has a 640dp readable column and Book detail-pane placement; standalone Markdown Book placement is handled by app. Wave 10: shared iOS md4c C99 engine via :native:markdown."
+    },
+    {
+      "id": "files.mermaid-diagram-fullscreen",
+      "domain": "files",
+      "title": "Mermaid Diagram Engine & Fullscreen",
+      "summary": "Native offline Mermaid parser/layout/renderer with malformed fallback and fullscreen pan/zoom viewer.",
+      "ios": {
+        "packages": [
+          "FilesUI",
+          "ShinMarkdown"
+        ],
+        "files": [
+          "native-ios/Packages/FilesUI/Sources/FilesUI/Preview/Markdown/MermaidDiagramView.swift",
+          "native-ios/Packages/FilesUI/Sources/FilesUI/Preview/Markdown/MermaidFullscreenViewController.swift",
+          "native-ios/Packages/ShinMarkdown/Sources/ShinMarkdown/MermaidLayout.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:files-git",
+          ":core:markdown",
+          ":app",
+          ":native:markdown"
+        ],
+        "files": [
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/MermaidDiagramCanvas.kt",
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/MermaidFullscreenSheet.kt",
+          "native-android/core/markdown/src/main/kotlin/net/potafree/shinphony/core/markdown/MermaidLayout.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt",
+          "native-android/native/markdown/src/main/kotlin/net/potafree/shinphony/native/markdown/NativeMermaidBackend.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "MermaidEngineAndSyntaxTest",
+          "M7FilesGitRoborazziRenderTest",
+          "M8FilesGitRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9C/9W: Mermaid fullscreen remains within the preview pane in Book and within standalone Markdown Book pane; tablet canvas scales to available space. Wave 10: shared iOS CMermaid C99 engine via :native:markdown."
+    },
+    {
+      "id": "files.image-and-pdf-preview",
+      "domain": "files",
+      "title": "Image & PDF Local Preview",
+      "summary": "Inline raster image preview and PDF preview card (Android uses native PdfRenderer).",
+      "ios": {
+        "packages": [
+          "FilesUI"
+        ],
+        "files": [
+          "native-ios/Packages/FilesUI/Sources/FilesUI/Preview/FilePreviewViewController.swift",
+          "native-ios/Packages/FilesUI/Sources/FilesUI/Preview/FilePreviewType.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:files-git",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/NativeImagePreview.kt",
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/NativePdfPreview.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "platform-native"
+      },
+      "tests": {
+        "android": [
+          "FilePreviewClassifierAndEditorIoTest",
+          "Wave9FilesGitAdaptiveTest"
+        ]
+      },
+      "notes": "Wave 9C/9W: native image/PdfRenderer previews share the persistent wide/Book detail pane."
+    },
+    {
+      "id": "files.atomic-upload-capsule",
+      "domain": "files",
+      "title": "Atomic SFTP Transfers & Upload Capsule",
+      "summary": "User-initiated SFTP upload/download jobs with atomic temp-rename writes and floating progress capsule.",
+      "ios": {
+        "packages": [
+          "ShinFiles",
+          "TerminalScreen"
+        ],
+        "files": [
+          "native-ios/Packages/ShinFiles/Sources/ShinFiles/AtomicWriter.swift",
+          "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/Attachments/AttachmentUploadCapsuleView.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:files-git",
+          ":core:files",
+          ":platform:network",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/UploadCapsuleView.kt",
+          "native-android/core/files/src/main/kotlin/net/potafree/shinphony/core/files/TransferJobSpec.kt",
+          "native-android/platform/network/src/main/kotlin/net/potafree/shinphony/platform/network/UserInitiatedTransferScheduler.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "AttachmentUploadAndTransferSpecTest",
+          "UserInitiatedTransferTest",
+          "Wave11HelpersAndHistoryTest",
+          "Wave11HelpersAndHistoryRenderTest"
+        ]
+      },
+      "notes": "Wave 11C/11W: atomic SFTP upload capsule capped at 360dp with UIDT background transfers and live Book hinge clearance."
+    },
+    {
+      "id": "git.workspace-changes-and-staging",
+      "domain": "git",
+      "title": "Git Changes, Repo Switcher & Stage/Unstage",
+      "summary": "Repo capsule DropdownMenu, read-only branch capsule, More (Refresh/Fetch/Pull/Push) menu, and staged/unstaged file groups.",
+      "ios": {
+        "packages": [
+          "GitUI",
+          "ShinGit"
+        ],
+        "files": [
+          "native-ios/Packages/GitUI/Sources/GitUI/GitWorkspaceViewController.swift",
+          "native-ios/Packages/GitUI/Sources/GitUI/GitWorkspaceModel.swift",
+          "native-ios/Packages/ShinGit/Sources/ShinGit/GitCommands.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:files-git",
+          ":core:git",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/GitWorkspaceSheet.kt",
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/GitWorkspaceController.kt",
+          "native-android/core/git/src/main/kotlin/net/potafree/shinphony/core/git/GitClient.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "GitWorkspaceControllerTest",
+          "M8FilesGitInteractionParityTest",
+          "M8FilesGitRoborazziRenderTest",
+          "Wave9FilesGitAdaptiveTest",
+          "Wave9FilesGitRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9C/9W: persistent Changes/History + Diff/Commit Detail panes with selected-row fill, actions and exact Book hinge split."
+    },
+    {
+      "id": "git.diff-viewer",
+      "domain": "git",
+      "title": "Multi-Hunk Unified Diff Viewer",
+      "summary": "Syntax-aware added/removed/context unified diff view with clean working tree state.",
+      "ios": {
+        "packages": [
+          "GitUI",
+          "ShinGit"
+        ],
+        "files": [
+          "native-ios/Packages/GitUI/Sources/GitUI/GitWorkspaceViewController.swift",
+          "native-ios/Packages/ShinGit/Sources/ShinGit/DiffModels.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:files-git",
+          ":core:git",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/GitWorkspaceSheet.kt",
+          "native-android/core/git/src/main/kotlin/net/potafree/shinphony/core/git/DiffModels.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "GitModelsAndDiffParserTest",
+          "M8FilesGitRoborazziRenderTest",
+          "Wave9FilesGitAdaptiveTest",
+          "Wave9FilesGitRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9C/9W: persistent Changes/History + Diff/Commit Detail panes with selected-row fill, actions and exact Book hinge split."
+    },
+    {
+      "id": "git.commit-history-and-detail",
+      "domain": "git",
+      "title": "Commit History & Commit Detail",
+      "summary": "Scrollable commit log switching into detailed commit diff sheet with file jump menu.",
+      "ios": {
+        "packages": [
+          "GitUI",
+          "ShinGit"
+        ],
+        "files": [
+          "native-ios/Packages/GitUI/Sources/GitUI/GitWorkspaceViewController.swift",
+          "native-ios/Packages/ShinGit/Sources/ShinGit/GitCommitDetail.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:files-git",
+          ":core:git",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/GitCommitDetailSheet.kt",
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/GitWorkspaceSheet.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "M6FilesGitRoborazziRenderTest",
+          "M7FilesGitRoborazziRenderTest",
+          "M8FilesGitRoborazziRenderTest",
+          "Wave9FilesGitAdaptiveTest",
+          "Wave9FilesGitRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9C/9W: persistent Changes/History + Diff/Commit Detail panes with selected-row fill, actions and exact Book hinge split."
+    },
+    {
+      "id": "git.posix-and-windows-channel",
+      "domain": "git",
+      "title": "POSIX & Windows Remote Git Channel",
+      "summary": "Safe shell quoting and remote channel abstraction supporting macOS, Linux, and Windows hosts.",
+      "ios": {
+        "packages": [
+          "ShinGit"
+        ],
+        "files": [
+          "native-ios/Packages/ShinGit/Sources/ShinGit/GitChannel.swift",
+          "native-ios/Packages/ShinGit/Sources/ShinGit/GitPath.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":core:git"
+        ],
+        "files": [
+          "native-android/core/git/src/main/kotlin/net/potafree/shinphony/core/git/PlatformGitChannel.kt",
+          "native-android/core/git/src/main/kotlin/net/potafree/shinphony/core/git/GitQuoting.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "PlatformGitChannelAndClientTest"
+        ]
+      },
+      "notes": "Cross-platform protocol layer parity."
+    },
+    {
+      "id": "screen.hevc-udp-handoff",
+      "domain": "screen",
+      "title": "HEVC Video Decoder & TCP→UDP Handoff",
+      "summary": "Hardware H.265/HEVC decoder lifecycle (VideoToolbox / MediaCodec) with authenticated UDP fast-path FEC sharding and replay protection.",
+      "ios": {
+        "packages": [
+          "ScreenUI"
+        ],
+        "files": [
+          "native-ios/Packages/ScreenUI/Sources/ScreenUI/Video/ScreenMetalRenderer.swift",
+          "native-ios/Packages/ScreenUI/Sources/ScreenUI/Session/ScreenUDPPathDriver.swift",
+          "native-ios/Packages/ScreenUI/Sources/ScreenUI/Session/ScreenSessionController.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":native:screen-codec",
+          ":core:screen-proto",
+          ":feature:screen"
+        ],
+        "files": [
+          "native-android/native/screen-codec/src/main/kotlin/net/potafree/shinphony/native/screencodec/ScreenVideoDecoder.kt",
+          "native-android/core/screen-proto/src/main/kotlin/net/potafree/shinphony/core/screenproto/ScreenHostHandoff.kt",
+          "native-android/core/screen-proto/src/main/kotlin/net/potafree/shinphony/core/screenproto/ScreenUDPCrypto.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "platform-native"
+      },
+      "tests": {
+        "android": [
+          "ScreenHostHandoffTest",
+          "ScreenUDPGoldenVectorTest",
+          "ScreenUDPCryptoReplayAndSharderTest",
+          "ScreenCodecInstrumentedTest"
+        ]
+      },
+      "notes": "Golden vector verified cross-platform UDP crypto/FEC/handoff."
+    },
+    {
+      "id": "screen.viewer-hud-and-toolbar",
+      "domain": "screen",
+      "title": "Remote Screen HUD & Floating Toolbar",
+      "summary": "Full-bleed viewer with top HUD capsule, desktop-locked notice banner, and collapsible floating toolbar (fit/trackpad/keys/quality/status).",
+      "ios": {
+        "packages": [
+          "ScreenUI"
+        ],
+        "files": [
+          "native-ios/Packages/ScreenUI/Sources/ScreenUI/UI/ScreenViewController.swift",
+          "native-ios/Packages/ScreenUI/Sources/ScreenUI/Controls/ScreenControlsToolbarView.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:screen",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/screen/src/main/kotlin/net/potafree/shinphony/feature/screen/ui/ScreenViewerOverlay.kt",
+          "native-android/feature/screen/src/main/kotlin/net/potafree/shinphony/feature/screen/ScreenSessionController.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "ScreenRoborazziRenderTest",
+          "ScreenParityUiTest",
+          "ScreenSessionControllerTest",
+          "ScreenHingePlacementTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: wide tablet dock, Book-aware controls, and Tabletop split with video/HUD above the hinge and trackpad, KeyStrip and controls below."
+    },
+    {
+      "id": "screen.touch-gestures-and-magnifier",
+      "domain": "screen",
+      "title": "Trackpad, Direct Touch & HD Region Zoom",
+      "summary": "Pinch-zoom viewport, direct vs relative trackpad modes, click/drag/scroll gestures, and soft keyboard bridge.",
+      "ios": {
+        "packages": [
+          "ScreenUI"
+        ],
+        "files": [
+          "native-ios/Packages/ScreenUI/Sources/ScreenUI/Input/ScreenGestureEngine.swift",
+          "native-ios/Packages/ScreenUI/Sources/ScreenUI/Input/ScreenTrackpadState.swift",
+          "native-ios/Packages/ScreenUI/Sources/ScreenUI/Geometry/ScreenViewport.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:screen",
+          ":core:screen-proto",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/screen/src/main/kotlin/net/potafree/shinphony/feature/screen/ui/ScreenGestureMapper.kt",
+          "native-android/core/screen-proto/src/main/kotlin/net/potafree/shinphony/core/screenproto/ScreenTrackpadState.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/screen/ScreenSoftInputBridge.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "ScreenGestureMapperTest",
+          "ScreenViewportAndTrackpadTest",
+          "ScreenSoftInputBridgeRobolectricTest",
+          "ScreenGestureMapperPointerTest"
+        ]
+      },
+      "notes": "Wave 9D: direct and trackpad gestures plus hover, secondary-click and wheel forwarding."
+    },
+    {
+      "id": "screen.key-strip",
+      "domain": "screen",
+      "title": "Remote Desktop Key Strip",
+      "summary": "Shortcut key strip for Esc/Tab/Ctrl/Alt/Super/arrows during remote desktop control.",
+      "ios": {
+        "packages": [
+          "ScreenUI"
+        ],
+        "files": [
+          "native-ios/Packages/ScreenUI/Sources/ScreenUI/Controls/ScreenKeyStrip.swift",
+          "native-ios/Packages/ScreenUI/Sources/ScreenUI/Controls/ScreenControlsToolbarView.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:screen",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/screen/src/main/kotlin/net/potafree/shinphony/feature/screen/ui/ScreenKeyStrip.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "ScreenRoborazziRenderTest",
+          "ScreenParityUiTest",
+          "ScreenHingePlacementTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: wide tablet dock, Book-aware controls, and Tabletop split with video/HUD above the hinge and trackpad, KeyStrip and controls below."
+    },
+    {
+      "id": "screen.quality-sheet",
+      "domain": "screen",
+      "title": "Quality Presets & UDP Fast Path Sheet",
+      "summary": "Presets (Auto Wi-Fi/Cellular, Sharp, Balanced, Data Saver) and UDP transport toggle.",
+      "ios": {
+        "packages": [
+          "ScreenUI"
+        ],
+        "files": [
+          "native-ios/Packages/ScreenUI/Sources/ScreenUI/Quality/ScreenQuality.swift",
+          "native-ios/Packages/ScreenUI/Sources/ScreenUI/Controls/ScreenControlSettings+Quality.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:screen",
+          ":core:screen-proto",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/screen/src/main/kotlin/net/potafree/shinphony/feature/screen/ui/ScreenQualitySheet.kt",
+          "native-android/core/screen-proto/src/main/kotlin/net/potafree/shinphony/core/screenproto/ScreenQuality.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "ScreenRateAndQualityTest",
+          "ScreenRoborazziRenderTest",
+          "ScreenHingePlacementTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: 560dp wide modal cap and Book hinge-aware placement."
+    },
+    {
+      "id": "screen.host-status-setup-sheet",
+      "domain": "screen",
+      "title": "Hook Host Status & Setup Guide Sheet",
+      "summary": "Displays Linux/macOS/Windows host readiness, capture grants, headless gaps, and guided remediation.",
+      "ios": {
+        "packages": [
+          "ScreenUI"
+        ],
+        "files": [
+          "native-ios/Packages/ScreenUI/Sources/ScreenUI/Controls/ScreenHostStatusViewController.swift",
+          "native-ios/Packages/ScreenUI/Sources/ScreenUI/UI/ScreenSetupCardView.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:screen",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/screen/src/main/kotlin/net/potafree/shinphony/feature/screen/ui/ScreenHostStatusSheet.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "ScreenRoborazziRenderTest",
+          "ScreenParityUiTest",
+          "ScreenHingePlacementTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: 560dp wide modal cap and Book hinge-aware placement."
+    },
+    {
+      "id": "settings.root-hub",
+      "domain": "settings",
+      "title": "Settings Root Hub",
+      "summary": "Grouped monochrome settings hub linking Appearance, Language, Terminal, Voice, Notifications, Security, Support, and Licences.",
+      "ios": {
+        "packages": [
+          "SettingsUI"
+        ],
+        "files": [
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/General/SettingsViewControllers.swift",
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/General/SettingsChrome.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:settings",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SettingsScreen.kt",
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SettingsChrome.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "SettingsRoborazziRenderTest",
+          "SettingsParityUiTest",
+          "SettingsUiInteractionTest",
+          "SettingsTwoPaneSelectionTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: persistent Settings sidebar/detail on expanded or Book widths; readable 640dp content on medium widths and large-font fallback."
+    },
+    {
+      "id": "settings.appearance-and-theme",
+      "domain": "settings",
+      "title": "Appearance & Theme Mode",
+      "summary": "System/Light/Dark monochrome chrome tokens and color math shared across platforms.",
+      "ios": {
+        "packages": [
+          "SettingsUI",
+          "ShinDesign"
+        ],
+        "files": [
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/General/AppearanceModel.swift",
+          "native-ios/Packages/ShinDesign/Sources/ShinDesign/Tokens/ShinTheme.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:settings",
+          ":core:design",
+          ":platform:design-compose",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SettingsScreen.kt",
+          "native-android/core/design/src/main/kotlin/net/potafree/shinphony/design/ShinPalette.kt",
+          "native-android/platform/design-compose/src/main/kotlin/net/potafree/shinphony/design/compose/ShinTheme.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "DesignTest",
+          "ThemeTest",
+          "ShinDesignShowcaseRoborazziTest",
+          "SettingsTwoPaneSelectionTest",
+          "SettingsRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: persistent Settings sidebar/detail on expanded or Book widths; readable 640dp content on medium widths and large-font fallback."
+    },
+    {
+      "id": "settings.language-picker",
+      "domain": "settings",
+      "title": "In-App Language Picker (8 Locales)",
+      "summary": "Instant per-app locale switching across en-US, zh-Hans, zh-Hant, ja, ko, de-DE, fr-FR, es-ES.",
+      "ios": {
+        "packages": [
+          "SettingsUI",
+          "ShinL10n"
+        ],
+        "files": [
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/General/LanguageSettingsViewController.swift",
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/General/LanguageSettingsModel.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:settings",
+          ":app",
+          ":platform:l10n"
+        ],
+        "files": [
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/LanguagePickerSheet.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/m4b/AppLocaleManager.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "platform-native"
+      },
+      "tests": {
+        "android": [
+          "SettingsRoborazziRenderTest",
+          "M4bAppWiringTest",
+          "SettingsTwoPaneSelectionTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: Android-native settings actions in wide or Book master/detail with readable content and nested detail navigation."
+    },
+    {
+      "id": "settings.terminal-prefs",
+      "domain": "settings",
+      "title": "Terminal Font, Palette & Frame Rate",
+      "summary": "Font family/size, palette picker, and refresh/frame-rate settings subpage.",
+      "ios": {
+        "packages": [
+          "SettingsUI"
+        ],
+        "files": [
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Terminal/TerminalSettingsViewControllers.swift",
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Terminal/TerminalPalettePickerViewController.swift",
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Terminal/TerminalFrameRatePickerViewController.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:settings",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SettingsScreen.kt",
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/AppSettingsStore.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "AppSettingsStoreTest",
+          "M51TerminalSettingsUxTest",
+          "SettingsTwoPaneSelectionTest",
+          "SettingsRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: persistent Settings sidebar/detail on expanded or Book widths; readable 640dp content on medium widths and large-font fallback."
+    },
+    {
+      "id": "settings.notifications-and-preview",
+      "domain": "settings",
+      "title": "Notifications & Privacy Preview Mode",
+      "summary": "Push toggle, per-host notification rules, and lock-screen preview picker (Full / Title / None).",
+      "ios": {
+        "packages": [
+          "SettingsUI"
+        ],
+        "files": [
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Notifications/NotificationsViewController.swift",
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Notifications/NotificationPreviewPickerViewController.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:settings",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SettingsScreen.kt",
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/NotificationPreviewPickerSheet.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "SettingsRoborazziRenderTest",
+          "M6SettingsModelsAndStoreTest",
+          "SettingsTwoPaneSelectionTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: persistent Settings sidebar/detail on expanded or Book widths; readable 640dp content on medium widths and large-font fallback."
+    },
+    {
+      "id": "settings.push-relay-setup",
+      "domain": "settings",
+      "title": "Push Relay & Host Registration Sheet",
+      "summary": "Configure relay URL/invite, register host via SSH, sync inventory, and send local test notification.",
+      "ios": {
+        "packages": [
+          "SettingsUI",
+          "ShinNotify"
+        ],
+        "files": [
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Notifications/NotificationHostViewController.swift",
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Security/HookHostViewController.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:settings",
+          ":platform:push",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/PushSetupSheet.kt",
+          "native-android/platform/push/src/main/kotlin/net/potafree/shinphony/platform/push/PushRelayHttpClient.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "platform-native"
+      },
+      "tests": {
+        "android": [
+          "SettingsRoborazziRenderTest",
+          "M6SettingsUiInteractionTest",
+          "PushRelayHttpClientTest",
+          "SettingsTwoPaneSelectionTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: Android-native settings actions in wide or Book master/detail with readable content and nested detail navigation."
+    },
+    {
+      "id": "settings.security-and-biometrics",
+      "domain": "settings",
+      "title": "Security & Biometric Unlock Policy",
+      "summary": "Face ID / Touch ID (iOS) and BiometricPrompt / Keystore (Android) gating for device keys and saved passwords.",
+      "ios": {
+        "packages": [
+          "SettingsUI",
+          "ShinAuth"
+        ],
+        "files": [
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Security/SecurityViewControllers.swift",
+          "native-ios/Packages/ShinAuth/Sources/ShinAuth/Policy/BiometricGate.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:settings",
+          ":core:auth",
+          ":platform:storage",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SettingsScreen.kt",
+          "native-android/core/auth/src/main/kotlin/net/potafree/shinphony/core/auth/CredentialGate.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "platform-native"
+      },
+      "tests": {
+        "android": [
+          "SettingsRoborazziRenderTest",
+          "CredentialGateTest",
+          "SettingsTwoPaneSelectionTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: Android-native settings actions in wide or Book master/detail with readable content and nested detail navigation."
+    },
+    {
+      "id": "settings.voice-cloud",
+      "domain": "settings",
+      "title": "Voice Dictation & Cloud Endpoint Settings",
+      "summary": "Enable/disable voice dictation, configure cloud endpoint and auth key.",
+      "ios": {
+        "packages": [
+          "SettingsUI",
+          "ShinVoice"
+        ],
+        "files": [
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Voice/VoiceSettingsViewController.swift",
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Voice/VoiceSettingsModel.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:settings",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/VoiceSettingsSheet.kt",
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/VoiceCloudClient.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "SettingsRoborazziRenderTest",
+          "VoiceCloudClientTest",
+          "SettingsTwoPaneSelectionTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: persistent Settings sidebar/detail on expanded or Book widths; readable 640dp content on medium widths and large-font fallback."
+    },
+    {
+      "id": "settings.host-monitor",
+      "domain": "settings",
+      "title": "Live Host Monitor & Sparklines",
+      "summary": "Foreground-only live CPU/Memory/Disk/GPU/Network bento cards with sparklines and inline process kill confirmation.",
+      "ios": {
+        "packages": [
+          "SettingsUI"
+        ],
+        "files": [
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Support/HostMonitorViewController.swift",
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Support/HostMonitorCardsView.swift",
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Support/HostMonitorPoller.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:files-git",
+          ":core:git",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/HostMonitorSheet.kt",
+          "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/HostMonitorSparkline.kt",
+          "native-android/core/git/src/main/kotlin/net/potafree/shinphony/core/git/HostMonitorPoller.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "HostMonitorControllerTest",
+          "HostMonitorPollerTest",
+          "HostMonitorTest",
+          "M8FilesGitRoborazziRenderTest",
+          "Wave9FilesGitAdaptiveTest",
+          "Wave9FilesGitRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9C/9W: centered Bento monitor with four columns on landscape and independent Book columns; PL-A02 foreground poller unchanged."
+    },
+    {
+      "id": "settings.support-diagnostics-and-licences",
+      "domain": "settings",
+      "title": "Help, Support Diagnostics, Source Code & Open-Source Licences",
+      "summary": "Help & Privacy links (including neutral GitHub Source Code link), redacted diagnostic bundle builder/copy, and bundled open-source licence viewer.",
+      "ios": {
+        "packages": [
+          "SettingsUI"
+        ],
+        "files": [
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Support/AppInfo.swift",
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Support/SupportDiagnosticsViewController.swift",
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/General/LicenceCatalog.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:settings",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SupportDiagnosticsSheet.kt",
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/LicensesSheet.kt",
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SupportDiagnosticsBuilder.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "SupportDiagnosticsBuilderTest",
+          "SettingsRoborazziRenderTest",
+          "SettingsTwoPaneSelectionTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: persistent Settings sidebar/detail on expanded or Book widths; readable 640dp content on medium widths and large-font fallback. Includes neutral Source Code link (https://github.com/potafree/shinphony) in iOS Help & Privacy (AppInfo.swift) and Android Support & Diagnostics (SupportDiagnosticsSheet.kt)."
+    },
+    {
+      "id": "settings.background-keepalive",
+      "domain": "settings",
+      "title": "Background Keep-Alive Policy",
+      "summary": "User-visible grace window settings for keeping SSH alive across brief app switches.",
+      "ios": {
+        "packages": [
+          "SettingsUI",
+          "ShinConnect"
+        ],
+        "files": [
+          "native-ios/Packages/SettingsUI/Sources/SettingsUI/Background/BackgroundKeepAliveViewController.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":core:connect",
+          ":platform:network"
+        ],
+        "files": [
+          "native-android/core/connect/src/main/kotlin/net/potafree/shinphony/core/connect/BackgroundGraceCoordinator.kt",
+          "native-android/platform/network/src/main/kotlin/net/potafree/shinphony/platform/network/ShortGraceService.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "platform-native"
+      },
+      "tests": {
+        "android": [
+          "BackgroundGraceCoordinatorTest",
+          "ShortGraceServiceTest"
+        ]
+      },
+      "notes": "Android enforces bounded event-driven shortService FGS grace (Android 14+ spec); no separate settings subpage yet."
+    },
+    {
+      "id": "server.ssh-editor-form",
+      "domain": "server",
+      "title": "Add / Edit Computer (SSH Form)",
+      "summary": "Host, port, username, auth method, device key selection, ProxyJump picker, and inline validation.",
+      "ios": {
+        "packages": [
+          "ServerUI",
+          "ShinConnect"
+        ],
+        "files": [
+          "native-ios/Packages/ServerUI/Sources/ServerUI/Editor/ServerEditorViewController.swift",
+          "native-ios/Packages/ServerUI/Sources/ServerUI/Editor/ServerEditorModel.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:onboarding",
+          ":core:connect",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/ServerFormScreen.kt",
+          "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/ServerFormState.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "ServerFormStateTest",
+          "ServerFormKeyboardOptionsTest",
+          "OnboardingRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9A/9W: centered readable server form inside Onboarding Book pane; tablet host evidence available."
+    },
+    {
+      "id": "server.proxy-jump",
+      "domain": "server",
+      "title": "ProxyJump / Jump Host Chaining",
+      "summary": "Multi-hop SSH tunneling through bastion jump hosts.",
+      "ios": {
+        "packages": [
+          "ServerUI",
+          "ShinConnect"
+        ],
+        "files": [
+          "native-ios/Packages/ServerUI/Sources/ServerUI/Editor/JumpHostEditorViewController.swift",
+          "native-ios/Packages/ShinConnect/Sources/ShinConnect/Chain/ChainConnector.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":native:ssh",
+          ":core:connect",
+          ":feature:onboarding",
+          ":app"
+        ],
+        "files": [
+          "native-android/native/ssh/src/main/cpp/ssh_session.c",
+          "native-android/native/ssh/src/main/kotlin/net/potafree/shinphony/native/ssh/Libssh2SshClient.kt",
+          "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/ServerFormScreen.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "platform-native"
+      },
+      "tests": {
+        "android": [
+          "ShinSshContractTest",
+          "ScreenAppWiringTest",
+          "OnboardingRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9A/9W: inline JumpHostGroupedPicker and libssh2 jump tunneling inside the centered adaptive ServerFormScreen."
+    },
+    {
+      "id": "server.delete-confirmation",
+      "domain": "server",
+      "title": "Delete Computer Confirmation",
+      "summary": "In-window confirmation overlay before removing a configured server profile.",
+      "ios": {
+        "packages": [
+          "ServerUI"
+        ],
+        "files": [
+          "native-ios/Packages/ServerUI/Sources/ServerUI/Editor/DeleteComputerViewController.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:onboarding",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/DeleteComputerOverlay.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "ConnectionFailureAndDeleteTest",
+          "OnboardingRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9A/9W: adaptive modal card with Book hinge geometry supplied by app/OnboardingScreen."
+    },
+    {
+      "id": "server.connection-failure-diagnosis",
+      "domain": "server",
+      "title": "Connection Failure Diagnostics Overlay",
+      "summary": "Actionable error classification with Retry, Edit Server, and diagnostics summary.",
+      "ios": {
+        "packages": [
+          "ServerUI",
+          "ShinConnect"
+        ],
+        "files": [
+          "native-ios/Packages/ServerUI/Sources/ServerUI/Failure/ConnectionFailureViewController.swift",
+          "native-ios/Packages/ServerUI/Sources/ServerUI/Failure/FailureModels.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:onboarding",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/ConnectionFailureOverlay.kt",
+          "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/ConnectionFailureModels.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "ConnectionFailureAndDeleteTest",
+          "OnboardingRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9A/9W: adaptive modal card with Book hinge geometry supplied by app/OnboardingScreen."
+    },
+    {
+      "id": "server.device-ssh-keys",
+      "domain": "server",
+      "title": "Device SSH Keys List & Detail",
+      "summary": "Generate hardware-backed/software SSH keys, inspect fingerprints, copy public key, rename, and delete.",
+      "ios": {
+        "packages": [
+          "ServerUI",
+          "ShinAuth"
+        ],
+        "files": [
+          "native-ios/Packages/ServerUI/Sources/ServerUI/Keys/DeviceKeyListViewController.swift",
+          "native-ios/Packages/ServerUI/Sources/ServerUI/Keys/DeviceKeyDetailViewController.swift",
+          "native-ios/Packages/ServerUI/Sources/ServerUI/Keys/PublicKeyViewController.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:settings",
+          ":core:auth",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SshKeysSheet.kt",
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/DeviceKeyDetailSheet.kt",
+          "native-android/core/auth/src/main/kotlin/net/potafree/shinphony/core/auth/DeviceKeyProvider.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "platform-native"
+      },
+      "tests": {
+        "android": [
+          "SettingsRoborazziRenderTest",
+          "SshKeyCodecTest",
+          "SettingsTwoPaneSelectionTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: Android Keystore key management inside Settings master/detail and nested Book detail pane."
+    },
+    {
+      "id": "server.ssh-key-import",
+      "domain": "server",
+      "title": "Import SSH Private Key",
+      "summary": "Validate and import PEM/OpenSSH private keys via document picker or paste with optional passphrase.",
+      "ios": {
+        "packages": [
+          "ServerUI",
+          "ShinAuth"
+        ],
+        "files": [
+          "native-ios/Packages/ServerUI/Sources/ServerUI/Keys/KeyImportViewController.swift",
+          "native-ios/Packages/ServerUI/Sources/ServerUI/Keys/KeyImportModels.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:settings",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/KeyImportSheet.kt",
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SshKeyImportValidator.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "SshKeyImportValidatorTest",
+          "M6SettingsUiInteractionTest",
+          "SettingsTwoPaneSelectionTest",
+          "SettingsRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: nested Settings detail within Book or expanded right pane."
+    },
+    {
+      "id": "server.tofu-host-key-trust",
+      "domain": "server",
+      "title": "TOFU Host Key Confirmation & Changed-Key Refusal",
+      "summary": "First-connect fingerprint prompt and high-severity changed-host-key refusal overlay.",
+      "ios": {
+        "packages": [
+          "ServerUI",
+          "ShinConnect"
+        ],
+        "files": [
+          "native-ios/Packages/ServerUI/Sources/ServerUI/Trust/HostKeyConfirmationViewController.swift",
+          "native-ios/Packages/ShinConnect/Sources/ShinConnect/Trust/HostKeyTrust.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":app",
+          ":core:connect",
+          ":platform:design-compose"
+        ],
+        "files": [
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/app/TofuHostKeyOverlay.kt",
+          "native-android/core/connect/src/main/kotlin/net/potafree/shinphony/core/connect/TofuHostKeyVerifier.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "TofuHostKeyOverlayTest",
+          "TofuHostKeyVerifierTest",
+          "M11AppWiringTest"
+        ]
+      },
+      "notes": "Wave 11W: ShinAdaptiveModalCard wrapper with live Book hinge clearance (zero overlap with vertical fold crease)."
+    },
+    {
+      "id": "server.known-hosts",
+      "domain": "server",
+      "title": "Known Hosts Management",
+      "summary": "View and forget pinned SSH host fingerprints.",
+      "ios": {
+        "packages": [
+          "ServerUI",
+          "ShinConnect"
+        ],
+        "files": [
+          "native-ios/Packages/ServerUI/Sources/ServerUI/Trust/KnownHostsViewController.swift",
+          "native-ios/Packages/ShinConnect/Sources/ShinConnect/Trust/KnownHostBook.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:settings",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/KnownHostsSheet.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "SettingsRoborazziRenderTest",
+          "M6SettingsUiInteractionTest",
+          "SettingsTwoPaneSelectionTest"
+        ]
+      },
+      "notes": "Wave 9D/9W: nested Settings detail within Book or expanded right pane."
+    },
+    {
+      "id": "server.ssh-libssh2-transport",
+      "domain": "server",
+      "title": "SSH Session, Exec, SFTP & Lease Pool",
+      "summary": "Connection pooling, liveness governor, password/keyboard-interactive auth, and SFTP channel reuse.",
+      "ios": {
+        "packages": [
+          "ShinConnect",
+          "ShinSSH"
+        ],
+        "files": [
+          "native-ios/Packages/ShinConnect/Sources/ShinConnect/Ensure/ConnectionPool.swift",
+          "native-ios/Packages/ShinConnect/Sources/ShinConnect/Ensure/ServiceLease.swift",
+          "native-ios/Packages/ShinSSH/Sources/ShinSSH/SSHSession.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":native:ssh",
+          ":core:connect"
+        ],
+        "files": [
+          "native-android/native/ssh/src/main/kotlin/net/potafree/shinphony/native/ssh/Libssh2SshClient.kt",
+          "native-android/core/connect/src/main/kotlin/net/potafree/shinphony/core/connect/ServiceLeasePool.kt",
+          "native-android/core/connect/src/main/kotlin/net/potafree/shinphony/core/connect/SshTransport.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "platform-native"
+      },
+      "tests": {
+        "android": [
+          "ServiceLeasePoolTest",
+          "ShinSshContractTest",
+          "SshAndNetworkInstrumentedTest"
+        ]
+      },
+      "notes": "Android uses libssh2 JNI; iOS uses ShinSSH (Swift)."
+    },
+    {
+      "id": "onboarding.qr-scanner",
+      "domain": "onboarding",
+      "title": "QR Pairing Scanner",
+      "summary": "Live camera QR scanner (VisionKit DataScanner / CameraX + ZXing luminance decoder) with manual setup fallback.",
+      "ios": {
+        "packages": [
+          "OnboardingUI"
+        ],
+        "files": [
+          "native-ios/Packages/OnboardingUI/Sources/OnboardingUI/Pairing/PairingInstallScanPastePages.swift",
+          "native-ios/Packages/OnboardingUI/Sources/OnboardingUI/Pairing/BarcodeImageReader.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:onboarding",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/QrScannerScreen.kt",
+          "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/QrLuminanceDecoder.kt",
+          "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/OnboardingScreen.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "platform-native"
+      },
+      "tests": {
+        "android": [
+          "QrLuminanceDecoderTest",
+          "OnboardingRoborazziRenderTest",
+          "OnboardingVisualParityTest"
+        ]
+      },
+      "notes": "Wave 9A/9W: native CameraX scanner inside 640dp readable container and widest unobstructed Book pane."
+    },
+    {
+      "id": "onboarding.pairing-sas-relay",
+      "domain": "onboarding",
+      "title": "Pairing Relay & SAS Verification Sheet",
+      "summary": "SPAKE2/X25519 encrypted pairing relay exchange with 6-digit SAS verification sheet.",
+      "ios": {
+        "packages": [
+          "OnboardingUI",
+          "ShinPairing"
+        ],
+        "files": [
+          "native-ios/Packages/OnboardingUI/Sources/OnboardingUI/Pairing/PairingConfirmResultPages.swift",
+          "native-ios/Packages/ShinPairing/Sources/ShinPairing/Pairing/SshPairingClient.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:onboarding",
+          ":core:pairing",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/PairingVerificationSheet.kt",
+          "native-android/core/pairing/src/main/kotlin/net/potafree/shinphony/core/pairing/SshPairingCoordinator.kt",
+          "native-android/core/pairing/src/main/kotlin/net/potafree/shinphony/core/pairing/PairCrypto.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "SshPairInvitationAndCryptoTest",
+          "SshPairingCoordinatorTest",
+          "OnboardingRoborazziRenderTest"
+        ]
+      },
+      "notes": "Wave 9A/9W: adaptive modal card with Book hinge geometry supplied by app/OnboardingScreen."
+    },
+    {
+      "id": "onboarding.connected-sheet",
+      "domain": "onboarding",
+      "title": "Post-Pair Connected Summary Sheet",
+      "summary": "One-time celebratory summary after first host pair with notification handoff step.",
+      "ios": {
+        "packages": [
+          "OnboardingUI"
+        ],
+        "files": [
+          "native-ios/Packages/OnboardingUI/Sources/OnboardingUI/Start/StartPages.swift",
+          "native-ios/Packages/OnboardingUI/Sources/OnboardingUI/Pairing/PairingConfirmResultPages.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:onboarding",
+          ":app"
+        ],
+        "files": [
+          "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/ConnectedSummarySheet.kt",
+          "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/OnboardingScreen.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/app/ShinphonyAppCoordinator.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "OnboardingControllerTest",
+          "ConnectedAndOpenSshImportSheetTest",
+          "ConnectedAndOpenSshImportRenderTest",
+          "M11AppWiringTest"
+        ]
+      },
+      "notes": "Wave 11A/11W: post-pair and new-server ConnectedSummarySheet with notification primer handoff, Open Terminal and Done actions, adaptive modal card and Book hinge clearance."
+    },
+    {
+      "id": "onboarding.openssh-import",
+      "domain": "onboarding",
+      "title": "OpenSSH Config Import",
+      "summary": "Import host aliases, ports, users, and ProxyJump rules from ~/.ssh/config.",
+      "ios": {
+        "packages": [
+          "OnboardingUI"
+        ],
+        "files": [
+          "native-ios/Packages/OnboardingUI/Sources/OnboardingUI/Start/OpenSshImport.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":feature:onboarding",
+          ":core:models",
+          ":app"
+        ],
+        "files": [
+          "native-android/core/models/src/main/kotlin/net/potafree/shinphony/core/models/server/OpenSshConfigParser.kt",
+          "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/OpenSshImportSheet.kt",
+          "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/OnboardingScreen.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "OpenSshConfigParserTest",
+          "ConnectedAndOpenSshImportSheetTest",
+          "ConnectedAndOpenSshImportRenderTest",
+          "M11AppWiringTest"
+        ]
+      },
+      "notes": "Wave 11.0/11A/11W: promoted from ios-only; OpenSshConfigParser + OpenSshImportSheet wired into OnboardingScreen and SAF file picker with batch ServerRepository import and Book hinge clearance."
+    },
+    {
+      "id": "onboarding.migration-recovery",
+      "domain": "onboarding",
+      "title": "Legacy Store Migration & Recovery",
+      "summary": "Recovery list and unreadable-store diagnostics for migrating legacy Shinterm data.",
+      "ios": {
+        "packages": [
+          "MigrationUI",
+          "ShinStore"
+        ],
+        "files": [
+          "native-ios/Packages/MigrationUI/Sources/MigrationUI/MigrationRecoveryListViewController.swift",
+          "native-ios/Packages/MigrationUI/Sources/MigrationUI/MigrationUnreadableViewController.swift"
+        ]
+      },
+      "android": {
+        "modules": [],
+        "files": []
+      },
+      "formFactors": {
+        "phone": "ios-only",
+        "tablet": "ios-only",
+        "foldable": "ios-only"
+      },
+      "tests": {
+        "android": []
+      },
+      "notes": "iOS legacy upgrade path only; greenfield Android app has no legacy store to migrate."
+    },
+    {
+      "id": "notify.e2e-encrypted-push",
+      "domain": "notify",
+      "title": "End-to-End Encrypted Push Pipeline",
+      "summary": "X25519 + AEAD push decryption, preview privacy tiers (full/title/none), <hc> cleaning, and delivered ledger.",
+      "ios": {
+        "packages": [
+          "ShinNotify",
+          "ShinShared"
+        ],
+        "files": [
+          "native-ios/Packages/ShinNotify/Sources/ShinNotify/Relay/DeliveredPush.swift",
+          "native-ios/Packages/ShinNotify/Sources/ShinNotify/Relay/TaskNotificationClient.swift",
+          "native-ios/Extensions/NotificationService/NotificationService.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":core:notify",
+          ":platform:push"
+        ],
+        "files": [
+          "native-android/core/notify/src/main/kotlin/net/potafree/shinphony/core/notify/PushPayloadCrypto.kt",
+          "native-android/core/notify/src/main/kotlin/net/potafree/shinphony/core/notify/PushPreviewFormatter.kt",
+          "native-android/platform/push/src/main/kotlin/net/potafree/shinphony/platform/push/PushMessageProcessor.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "platform-native"
+      },
+      "tests": {
+        "android": [
+          "PushPayloadCryptoTest",
+          "PushPreviewFormatterTest",
+          "PushMessageProcessorTest",
+          "PresenceAndLedgerTest"
+        ]
+      },
+      "notes": "APNs NotificationServiceExtension (iOS) vs FCM ShinphonyFirebaseMessagingService (Android) sharing identical crypto/privacy contract."
+    },
+    {
+      "id": "notify.permission-primer",
+      "domain": "notify",
+      "title": "Notification Permission Primer Overlay",
+      "summary": "Pre-prompt rationale overlay before invoking OS POST_NOTIFICATIONS / UNUserNotificationCenter.",
+      "ios": {
+        "packages": [
+          "NotifyUI"
+        ],
+        "files": [
+          "native-ios/Packages/NotifyUI/Sources/NotifyUI/NotificationPermissionPromptViewController.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":app",
+          ":platform:push",
+          ":platform:design-compose"
+        ],
+        "files": [
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/app/NotificationPermissionPromptOverlay.kt",
+          "native-android/platform/push/src/main/kotlin/net/potafree/shinphony/platform/push/NotificationPermissionPrimerModel.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "NotificationPermissionPrimerModelTest",
+          "M11AppWiringTest"
+        ]
+      },
+      "notes": "Wave 11W: ShinAdaptiveModalCard wrapper with live Book hinge clearance and post-pair ConnectedSummarySheet handoff."
+    },
+    {
+      "id": "notify.agent-question-panel",
+      "domain": "notify",
+      "title": "Agent Question Panel Overlay",
+      "summary": "Interactive multi-question prompt sheet triggered from notifications or Needs You capsule with Open Terminal action.",
+      "ios": {
+        "packages": [
+          "NotifyUI"
+        ],
+        "files": [
+          "native-ios/Packages/NotifyUI/Sources/NotifyUI/QuestionPanelViewController.swift",
+          "native-ios/Packages/NotifyUI/Sources/NotifyUI/Question.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":app",
+          ":platform:push",
+          ":core:notify",
+          ":platform:design-compose"
+        ],
+        "files": [
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/app/QuestionPanelOverlay.kt",
+          "native-android/platform/push/src/main/kotlin/net/potafree/shinphony/platform/push/QuestionPanelController.kt",
+          "native-android/core/notify/src/main/kotlin/net/potafree/shinphony/core/notify/QuestionParser.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "QuestionPanelControllerTest",
+          "QuestionParserTest",
+          "M11AppWiringTest"
+        ]
+      },
+      "notes": "Wave 11W: ShinAdaptiveModalCard wrapper with live Book hinge clearance (zero overlap with vertical fold crease)."
+    },
+    {
+      "id": "notify.foreground-presence-dedupe",
+      "domain": "notify",
+      "title": "Foreground Presence & Delivered Sweep",
+      "summary": "Suppresses duplicate notifications while user is actively viewing the matching session; clears delivered banners on focus.",
+      "ios": {
+        "packages": [
+          "NotifyUI",
+          "ShinNotify"
+        ],
+        "files": [
+          "native-ios/Packages/NotifyUI/Sources/NotifyUI/Foreground.swift",
+          "native-ios/Packages/ShinNotify/Sources/ShinNotify/Presence/NotificationPresence.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":core:notify"
+        ],
+        "files": [
+          "native-android/core/notify/src/main/kotlin/net/potafree/shinphony/core/notify/NotificationPresenceTracker.kt",
+          "native-android/core/notify/src/main/kotlin/net/potafree/shinphony/core/notify/DeliveredNotificationLedger.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "PresenceAndLedgerTest"
+        ]
+      },
+      "notes": "Event-driven foreground presence tracker."
+    },
+    {
+      "id": "notify.deep-link-tap-routing",
+      "domain": "notify",
+      "title": "Notification Deep-Link Routing",
+      "summary": "Tapping a notification routes directly to the target host/session terminal or Question Panel.",
+      "ios": {
+        "packages": [
+          "NotifyUI"
+        ],
+        "files": [
+          "native-ios/Packages/NotifyUI/Sources/NotifyUI/TapHandling.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":app",
+          ":platform:push"
+        ],
+        "files": [
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/MainActivity.kt",
+          "native-android/app/src/main/kotlin/net/potafree/shinphony/m4a/AppPushBridge.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "parity",
+        "tablet": "parity",
+        "foldable": "parity"
+      },
+      "tests": {
+        "android": [
+          "M4aAppWiringTest",
+          "PushModelsTest"
+        ]
+      },
+      "notes": "Handled via onNewIntent + ShinphonyAppCoordinator deep-link router."
+    },
+    {
+      "id": "extensions.live-activity-and-updates",
+      "domain": "extensions",
+      "title": "Live Activity / Live Update Notifications",
+      "summary": "Real-time lock-screen & status-chip progress board (ActivityKit on iOS; Live Update notification projection on Android).",
+      "ios": {
+        "packages": [
+          "ShinShared"
+        ],
+        "files": [
+          "native-ios/Extensions/TaskActivity/TaskActivityView.swift",
+          "native-ios/Extensions/TaskActivity/TaskActivityAttributes.swift",
+          "native-ios/Packages/ShinShared/Sources/ShinShared/Shared/TaskActivityShared.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":core:notify",
+          ":platform:push"
+        ],
+        "files": [
+          "native-android/core/notify/src/main/kotlin/net/potafree/shinphony/core/notify/LiveUpdateProjection.kt",
+          "native-android/platform/push/src/main/kotlin/net/potafree/shinphony/platform/push/LiveUpdateNotificationManager.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "platform-native"
+      },
+      "tests": {
+        "android": [
+          "LiveUpdateAndWidgetProjectionTest",
+          "LiveUpdateNotificationManagerTest"
+        ]
+      },
+      "notes": "Privacy-aware board/private modes match extensions-map.json contract."
+    },
+    {
+      "id": "extensions.host-pulse-widget",
+      "domain": "extensions",
+      "title": "Host Pulse Home-Screen Widget",
+      "summary": "At-a-glance active/urgent agent counts with private mode masking.",
+      "ios": {
+        "packages": [
+          "ShinShared"
+        ],
+        "files": [
+          "native-ios/Extensions/TaskActivity/HostPulseWidget.swift",
+          "native-ios/Packages/ShinShared/Sources/ShinShared/Shared/WidgetPulseSnapshot.swift"
+        ]
+      },
+      "android": {
+        "modules": [
+          ":core:notify",
+          ":platform:push"
+        ],
+        "files": [
+          "native-android/core/notify/src/main/kotlin/net/potafree/shinphony/core/notify/WidgetPulseProjection.kt",
+          "native-android/platform/push/src/main/kotlin/net/potafree/shinphony/platform/push/ShinphonyPulseWidgetProvider.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "platform-native",
+        "tablet": "platform-native",
+        "foldable": "platform-native"
+      },
+      "tests": {
+        "android": [
+          "LiveUpdateAndWidgetProjectionTest",
+          "ShinphonyPulseWidgetTest"
+        ]
+      },
+      "notes": "iOS provides 5 WidgetKit families (Small/Medium/Rectangular/Circular/Inline); Android provides AppWidgetProvider."
+    },
+    {
+      "id": "extensions.dynamic-island",
+      "domain": "extensions",
+      "title": "Dynamic Island Compact & Expanded",
+      "summary": "Compact pill, minimal ring, and expanded live task card around the hardware cutout.",
+      "ios": {
+        "packages": [
+          "ShinShared"
+        ],
+        "files": [
+          "native-ios/Extensions/TaskActivity/TaskActivityWidget.swift",
+          "native-ios/Extensions/TaskActivity/TaskActivityView.swift"
+        ]
+      },
+      "android": {
+        "modules": [],
+        "files": []
+      },
+      "formFactors": {
+        "phone": "ios-only",
+        "tablet": "ios-only",
+        "foldable": "ios-only"
+      },
+      "tests": {
+        "android": []
+      },
+      "notes": "Apple Dynamic Island hardware surface; Android equivalent is status-bar Live Update chip (covered by extensions.live-activity-and-updates)."
+    },
+    {
+      "id": "extensions.watch-smart-stack",
+      "domain": "extensions",
+      "title": "Watch Smart Stack Complication",
+      "summary": "Apple Watch Smart Stack small card showing active/private task counts and AOD state.",
+      "ios": {
+        "packages": [
+          "ShinShared"
+        ],
+        "files": [
+          "native-ios/Extensions/TaskActivity/TaskActivityView.swift"
+        ]
+      },
+      "android": {
+        "modules": [],
+        "files": []
+      },
+      "formFactors": {
+        "phone": "ios-only",
+        "tablet": "ios-only",
+        "foldable": "ios-only"
+      },
+      "tests": {
+        "android": []
+      },
+      "notes": "No Wear OS module in native-android."
+    },
+    {
+      "id": "extensions.baseline-profile",
+      "domain": "extensions",
+      "title": "Startup Baseline Profile & Benchmarks",
+      "summary": "Android Macrobenchmark startup benchmarks and baseline profile generation.",
+      "ios": {
+        "packages": [],
+        "files": []
+      },
+      "android": {
+        "modules": [
+          ":baselineprofile"
+        ],
+        "files": [
+          "native-android/baselineprofile/src/main/kotlin/net/potafree/shinphony/baselineprofile/BaselineProfileGenerator.kt",
+          "native-android/baselineprofile/src/main/kotlin/net/potafree/shinphony/baselineprofile/StartupBenchmarks.kt"
+        ]
+      },
+      "formFactors": {
+        "phone": "android-only",
+        "tablet": "android-only",
+        "foldable": "android-only"
+      },
+      "tests": {
+        "android": []
+      },
+      "notes": "Android ART AOT optimization module; no iOS analogue required."
+    }
+  ],
+  "summary": {
+    "totalFeatures": 80,
+    "byDomain": {
+      "home": {
+        "total": 8,
+        "phone": {
+          "parity": 6,
+          "platform-native": 2
+        },
+        "tablet": {
+          "parity": 8
+        },
+        "foldable": {
+          "parity": 8
+        }
+      },
+      "terminal": {
+        "total": 19,
+        "phone": {
+          "parity": 15,
+          "platform-native": 3,
+          "android-only": 1
+        },
+        "tablet": {
+          "parity": 15,
+          "platform-native": 3,
+          "android-only": 1
+        },
+        "foldable": {
+          "parity": 16,
+          "platform-native": 2,
+          "android-only": 1
+        }
+      },
+      "files": {
+        "total": 8,
+        "phone": {
+          "parity": 7,
+          "platform-native": 1
+        },
+        "tablet": {
+          "parity": 7,
+          "platform-native": 1
+        },
+        "foldable": {
+          "parity": 7,
+          "platform-native": 1
+        }
+      },
+      "git": {
+        "total": 4,
+        "phone": {
+          "parity": 4
+        },
+        "tablet": {
+          "parity": 4
+        },
+        "foldable": {
+          "parity": 4
+        }
+      },
+      "screen": {
+        "total": 6,
+        "phone": {
+          "parity": 5,
+          "platform-native": 1
+        },
+        "tablet": {
+          "parity": 5,
+          "platform-native": 1
+        },
+        "foldable": {
+          "parity": 5,
+          "platform-native": 1
+        }
+      },
+      "settings": {
+        "total": 11,
+        "phone": {
+          "parity": 7,
+          "platform-native": 4
+        },
+        "tablet": {
+          "parity": 7,
+          "platform-native": 4
+        },
+        "foldable": {
+          "parity": 7,
+          "platform-native": 4
+        }
+      },
+      "server": {
+        "total": 9,
+        "phone": {
+          "parity": 6,
+          "platform-native": 3
+        },
+        "tablet": {
+          "parity": 6,
+          "platform-native": 3
+        },
+        "foldable": {
+          "parity": 6,
+          "platform-native": 3
+        }
+      },
+      "onboarding": {
+        "total": 5,
+        "phone": {
+          "parity": 3,
+          "platform-native": 1,
+          "ios-only": 1
+        },
+        "tablet": {
+          "parity": 3,
+          "platform-native": 1,
+          "ios-only": 1
+        },
+        "foldable": {
+          "parity": 3,
+          "platform-native": 1,
+          "ios-only": 1
+        }
+      },
+      "notify": {
+        "total": 5,
+        "phone": {
+          "parity": 4,
+          "platform-native": 1
+        },
+        "tablet": {
+          "parity": 4,
+          "platform-native": 1
+        },
+        "foldable": {
+          "parity": 4,
+          "platform-native": 1
+        }
+      },
+      "extensions": {
+        "total": 5,
+        "phone": {
+          "platform-native": 2,
+          "ios-only": 2,
+          "android-only": 1
+        },
+        "tablet": {
+          "platform-native": 2,
+          "ios-only": 2,
+          "android-only": 1
+        },
+        "foldable": {
+          "platform-native": 2,
+          "ios-only": 2,
+          "android-only": 1
+        }
+      }
+    },
+    "byFormFactor": {
+      "phone": {
+        "parity": 57,
+        "platform-native": 18,
+        "ios-only": 3,
+        "android-only": 2
+      },
+      "tablet": {
+        "parity": 59,
+        "platform-native": 16,
+        "ios-only": 3,
+        "android-only": 2
+      },
+      "foldable": {
+        "parity": 60,
+        "platform-native": 15,
+        "ios-only": 3,
+        "android-only": 2
+      }
+    }
+  }
+}

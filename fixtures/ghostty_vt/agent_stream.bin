@@ -1,0 +1,210 @@
+[2K[38;5;114m|[0m thinking[2K[38;5;114m/[0m thinking[2K[38;5;114m-[0m thinking[2K[38;5;114m\[0m thinking[2K[38;5;114m|[0m thinking[2K[38;5;114m/[0m thinking[2K[38;5;114m-[0m thinking[2K[38;5;114m\[0m thinking[2K[38;5;114m|[0m thinking[2K[38;5;114m/[0m thinking[2K[38;5;114m-[0m thinking[2K[38;5;114m\[0m thinking[2K[38;5;114m|[0m thinking[2K[38;5;114m/[0m thinking[2K[38;5;114m-[0m thinking[2K[38;5;114m\[0m thinking[2K[38;5;114m|[0m thinking[2K[38;5;114m/[0m thinking[2K[38;5;114m-[0m thinking[2K[38;5;114m\[0m thinking[2K[38;5;114m|[0m thinking[2K[38;5;114m/[0m thinking[2K[38;5;114m-[0m thinking[2K[38;5;114m\[0m thinking[2K[38;5;114m|[0m thinking[2K[38;5;114m/[0m thinking[2K[38;5;114m-[0m thinking[2K[38;5;114m\[0m thinking[2K[38;5;114m|[0m thinking[2K[38;5;114m/[0m thinking[2K[38;5;114m-[0m thinking[2K[38;5;114m\[0m thinking[2K[38;5;114m|[0m thinking[2K[38;5;114m/[0m thinking[2K[38;5;114m-[0m thinking[2K[38;5;114m\[0m thinking[2K[38;5;114m|[0m thinking[2K[38;5;114m/[0m thinking[2K[38;5;114m-[0m thinking[2K[38;5;114m\[0m thinking[2K[38;5;114m|[0m thinking[2K[38;5;114m/[0m thinking[2K[38;5;114m-[0m thinking[2K[38;5;114m\[0m thinking[2K[38;5;114m|[0m thinking[2K[38;5;114m/[0m thinking[2K[38;5;114m-[0m thinking[2K[38;5;114m\[0m thinking[2K[38;5;114m|[0m thinking[2K[38;5;114m/[0m thinking[2K[38;5;114m-[0m thinking[2K[38;5;114m\[0m thinking[2K[38;5;114m|[0m thinking[2K[38;5;114m/[0m thinking[2K[38;5;114m-[0m thinking[2K[38;5;114m\[0m thinking[2K[38;5;114m|[0m thinking[2K[38;5;114m/[0m thinking[2K[38;5;114m-[0m thinking[2K[38;5;114m\[0m thinking
+[1m[38;5;75m> step 1[0m reading lib/src/ui/terminal_part_00.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+```dart
+  [38;5;114mfinal[0m cell = grid.cell(0, 0);
+  [38;5;114mfinal[0m cell = grid.cell(0, 1);
+  [38;5;114mfinal[0m cell = grid.cell(0, 2);
+  [38;5;114mfinal[0m cell = grid.cell(0, 3);
+```
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 2[0m reading lib/src/ui/terminal_part_01.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 3[0m reading lib/src/ui/terminal_part_02.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 4[0m reading lib/src/ui/terminal_part_03.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 5[0m reading lib/src/ui/terminal_part_04.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 6[0m reading lib/src/ui/terminal_part_05.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+```dart
+  [38;5;114mfinal[0m cell = grid.cell(5, 0);
+  [38;5;114mfinal[0m cell = grid.cell(5, 1);
+  [38;5;114mfinal[0m cell = grid.cell(5, 2);
+  [38;5;114mfinal[0m cell = grid.cell(5, 3);
+```
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 7[0m reading lib/src/ui/terminal_part_06.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 8[0m reading lib/src/ui/terminal_part_07.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 9[0m reading lib/src/ui/terminal_part_08.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 10[0m reading lib/src/ui/terminal_part_09.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 11[0m reading lib/src/ui/terminal_part_10.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+```dart
+  [38;5;114mfinal[0m cell = grid.cell(10, 0);
+  [38;5;114mfinal[0m cell = grid.cell(10, 1);
+  [38;5;114mfinal[0m cell = grid.cell(10, 2);
+  [38;5;114mfinal[0m cell = grid.cell(10, 3);
+```
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 12[0m reading lib/src/ui/terminal_part_11.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 13[0m reading lib/src/ui/terminal_part_12.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 14[0m reading lib/src/ui/terminal_part_13.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 15[0m reading lib/src/ui/terminal_part_14.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 16[0m reading lib/src/ui/terminal_part_15.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+```dart
+  [38;5;114mfinal[0m cell = grid.cell(15, 0);
+  [38;5;114mfinal[0m cell = grid.cell(15, 1);
+  [38;5;114mfinal[0m cell = grid.cell(15, 2);
+  [38;5;114mfinal[0m cell = grid.cell(15, 3);
+```
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 17[0m reading lib/src/ui/terminal_part_16.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 18[0m reading lib/src/ui/terminal_part_17.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 19[0m reading lib/src/ui/terminal_part_18.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 20[0m reading lib/src/ui/terminal_part_19.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 21[0m reading lib/src/ui/terminal_part_20.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+```dart
+  [38;5;114mfinal[0m cell = grid.cell(20, 0);
+  [38;5;114mfinal[0m cell = grid.cell(20, 1);
+  [38;5;114mfinal[0m cell = grid.cell(20, 2);
+  [38;5;114mfinal[0m cell = grid.cell(20, 3);
+```
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 22[0m reading lib/src/ui/terminal_part_21.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 23[0m reading lib/src/ui/terminal_part_22.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 24[0m reading lib/src/ui/terminal_part_23.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 25[0m reading lib/src/ui/terminal_part_24.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 26[0m reading lib/src/ui/terminal_part_25.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+```dart
+  [38;5;114mfinal[0m cell = grid.cell(25, 0);
+  [38;5;114mfinal[0m cell = grid.cell(25, 1);
+  [38;5;114mfinal[0m cell = grid.cell(25, 2);
+  [38;5;114mfinal[0m cell = grid.cell(25, 3);
+```
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 27[0m reading lib/src/ui/terminal_part_26.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 28[0m reading lib/src/ui/terminal_part_27.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 29[0m reading lib/src/ui/terminal_part_28.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 30[0m reading lib/src/ui/terminal_part_29.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 31[0m reading lib/src/ui/terminal_part_30.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+```dart
+  [38;5;114mfinal[0m cell = grid.cell(30, 0);
+  [38;5;114mfinal[0m cell = grid.cell(30, 1);
+  [38;5;114mfinal[0m cell = grid.cell(30, 2);
+  [38;5;114mfinal[0m cell = grid.cell(30, 3);
+```
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 32[0m reading lib/src/ui/terminal_part_31.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 33[0m reading lib/src/ui/terminal_part_32.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 34[0m reading lib/src/ui/terminal_part_33.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 35[0m reading lib/src/ui/terminal_part_34.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 36[0m reading lib/src/ui/terminal_part_35.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+```dart
+  [38;5;114mfinal[0m cell = grid.cell(35, 0);
+  [38;5;114mfinal[0m cell = grid.cell(35, 1);
+  [38;5;114mfinal[0m cell = grid.cell(35, 2);
+  [38;5;114mfinal[0m cell = grid.cell(35, 3);
+```
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 37[0m reading lib/src/ui/terminal_part_36.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 38[0m reading lib/src/ui/terminal_part_37.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 39[0m reading lib/src/ui/terminal_part_38.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1m[38;5;75m> step 40[0m reading lib/src/ui/terminal_part_39.dart
+[38;5;244m  ├─ 128 lines, 4.2 KB[0m
+`grep "kitty" results: 3 matches`
+[38;5;180m! warning: 2 files changed while reading[0m
+[1mDone.[0m 24 files, 1.2 s

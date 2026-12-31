@@ -1,0 +1,1591 @@
+{
+  "version": 1,
+  "iosAtlas": "docs/ui-atlas/page-map.json",
+  "iosExtensionsAtlas": "docs/ui-atlas/extensions-map.json",
+  "breakpoints": {
+    "compact": {
+      "maxWidthDp": 599,
+      "description": "Phone portrait (<600dp), single-pane stack"
+    },
+    "medium": {
+      "minWidthDp": 600,
+      "maxWidthDp": 839,
+      "description": "Tablet portrait / small unfolded foldable (600-839dp)"
+    },
+    "expanded": {
+      "minWidthDp": 840,
+      "description": "Tablet landscape / large desktop window (>=840dp), true 2-pane splits"
+    },
+    "foldablePostures": [
+      "FLAT",
+      "BOOK (vertical separating/half-opened hinge)",
+      "TABLETOP (horizontal half-opened hinge)"
+    ]
+  },
+  "profiles": [
+    {
+      "id": "phone-portrait",
+      "formFactorClass": "compact",
+      "label": "Phone Portrait",
+      "widthDp": 393,
+      "heightDp": 852,
+      "density": "xxhdpi",
+      "robolectricQualifiers": "en-rUS-w393dp-h852dp-notnight-xxhdpi",
+      "foldingFeature": null,
+      "iosReference": "iphone (portrait)",
+      "windowWidthBreakpoint": "<600dp"
+    },
+    {
+      "id": "tablet-portrait",
+      "formFactorClass": "medium",
+      "label": "Tablet Portrait",
+      "widthDp": 820,
+      "heightDp": 1180,
+      "density": "xhdpi",
+      "robolectricQualifiers": "en-rUS-w820dp-h1180dp-notnight-xhdpi",
+      "foldingFeature": null,
+      "iosReference": "ipad (portrait)",
+      "windowWidthBreakpoint": "600-839dp"
+    },
+    {
+      "id": "tablet-landscape",
+      "formFactorClass": "expanded",
+      "label": "Tablet Landscape",
+      "widthDp": 1180,
+      "heightDp": 820,
+      "density": "xhdpi",
+      "robolectricQualifiers": "en-rUS-w1180dp-h820dp-notnight-xhdpi",
+      "foldingFeature": null,
+      "iosReference": "ipad (landscape)",
+      "windowWidthBreakpoint": ">=840dp"
+    },
+    {
+      "id": "foldable-book",
+      "formFactorClass": "foldable-book",
+      "label": "Foldable Book (Vertical Hinge)",
+      "widthDp": 840,
+      "heightDp": 700,
+      "density": "xxhdpi",
+      "robolectricQualifiers": "en-rUS-w840dp-h700dp-notnight-xxhdpi",
+      "foldingFeature": {
+        "orientation": "VERTICAL",
+        "state": "HALF_OPENED",
+        "isSeparating": true,
+        "leftDp": 408,
+        "rightDp": 432,
+        "topDp": 0,
+        "bottomDp": 700,
+        "hingeWidthDp": 24
+      },
+      "iosReference": "duo (book unfolded)",
+      "windowWidthBreakpoint": ">=840dp + vertical hinge"
+    },
+    {
+      "id": "foldable-tabletop",
+      "formFactorClass": "foldable-tabletop",
+      "label": "Foldable Tabletop (Horizontal Hinge)",
+      "widthDp": 700,
+      "heightDp": 840,
+      "density": "xxhdpi",
+      "robolectricQualifiers": "en-rUS-w700dp-h840dp-notnight-xxhdpi",
+      "foldingFeature": {
+        "orientation": "HORIZONTAL",
+        "state": "HALF_OPENED",
+        "isSeparating": true,
+        "leftDp": 0,
+        "rightDp": 700,
+        "topDp": 408,
+        "bottomDp": 432,
+        "hingeHeightDp": 24
+      },
+      "iosReference": "duo (tabletop flex)",
+      "windowWidthBreakpoint": "600-839dp + horizontal hinge"
+    }
+  ],
+  "summary": {
+    "totalProfiles": 5,
+    "totalScenes": 88,
+    "scenesWithExistingRoborazzi": 82,
+    "scenesNeedingNewRoborazzi": 6,
+    "scenesMappedToIosPageMap": 86
+  },
+  "scenes": [
+    {
+      "id": "android-home-dashboard",
+      "domain": "home",
+      "iosSceneId": "home-dashboard",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:home",
+      "composable": "HomeScreen",
+      "entryFile": "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/HomeScreen.kt",
+      "roborazziTest": "HomeRoborazziRenderTest",
+      "currentPngPrefix": "home-dashboard",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book",
+        "foldable-tabletop"
+      ],
+      "notes": "Baseline scene retained; Wave 9 adaptive captures are registered separately by exact PNG prefix and profile."
+    },
+    {
+      "id": "android-home-tablet-2pane",
+      "domain": "home",
+      "iosSceneId": "home-dashboard",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:home",
+      "composable": "HomeScreen",
+      "entryFile": "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/HomeScreen.kt",
+      "roborazziTest": "HomeRoborazziRenderTest",
+      "currentPngPrefix": "home-tablet-2pane",
+      "requiredFormFactors": [
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Baseline scene retained; Wave 9 adaptive captures are registered separately by exact PNG prefix and profile."
+    },
+    {
+      "id": "android-home-empty",
+      "domain": "home",
+      "iosSceneId": "home-empty",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:home",
+      "composable": "HomeScreen",
+      "entryFile": "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/HomeScreen.kt",
+      "roborazziTest": "HomeRoborazziRenderTest",
+      "currentPngPrefix": "home-empty",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Hero empty state must stay readable & centered on tablet and avoid Book hinge."
+    },
+    {
+      "id": "android-home-quick-switcher",
+      "domain": "home",
+      "iosSceneId": "home-session-switcher",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:home",
+      "composable": "QuickSwitcherOverlay",
+      "entryFile": "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/QuickSwitcherOverlay.kt",
+      "roborazziTest": "HomeRoborazziRenderTest",
+      "currentPngPrefix": "home-quick-switcher",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "widthIn(max = 520.dp) in-window Box overlay; verify centering on tablet & hinge avoidance on book."
+    },
+    {
+      "id": "android-home-session-rename",
+      "domain": "home",
+      "iosSceneId": "home-session-switcher",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:home",
+      "composable": "SessionRenameOverlay",
+      "entryFile": "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/SessionRenameOverlay.kt",
+      "roborazziTest": null,
+      "currentPngPrefix": null,
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Needs dedicated Roborazzi capture (currently covered by unit tests only)."
+    },
+    {
+      "id": "android-terminal-active",
+      "domain": "terminal",
+      "iosSceneId": "terminal-active",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "TerminalWorkspaceOverlay",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/TerminalWorkspaceOverlay.kt",
+      "roborazziTest": "TerminalWave8BParityTest",
+      "currentPngPrefix": "terminal-active",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book",
+        "foldable-tabletop"
+      ],
+      "notes": "Baseline scene retained; Wave 9 adaptive captures are registered separately by exact PNG prefix and profile."
+    },
+    {
+      "id": "android-terminal-foldable-tabletop",
+      "domain": "terminal",
+      "iosSceneId": "terminal-active",
+      "iosSource": "page-map.json",
+      "androidModule": ":app",
+      "composable": "FoldableTabletopTerminalFrame",
+      "entryFile": "native-android/app/src/main/kotlin/net/potafree/shinphony/m4b/FoldablePosture.kt",
+      "roborazziTest": "FoldableTabletopRoborazziTest",
+      "currentPngPrefix": "foldable-tabletop",
+      "requiredFormFactors": [
+        "foldable-tabletop"
+      ],
+      "notes": "Baseline scene retained; Wave 9 adaptive captures are registered separately by exact PNG prefix and profile."
+    },
+    {
+      "id": "android-terminal-more-menu",
+      "domain": "terminal",
+      "iosSceneId": "terminal-active",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "TerminalWorkspaceOverlay",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/TerminalWorkspaceOverlay.kt",
+      "roborazziTest": "TerminalWave8BParityTest",
+      "currentPngPrefix": "terminal-more-menu",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Anchored compact DropdownMenu (must stay anchored to trailing More button on tablet/book)."
+    },
+    {
+      "id": "android-terminal-capsule",
+      "domain": "terminal",
+      "iosSceneId": "terminal-capsule",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "NeedsYouCapsuleOverlay",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/NeedsYouCapsuleOverlay.kt",
+      "roborazziTest": "TerminalWave8BParityTest",
+      "currentPngPrefix": "terminal-capsule",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book",
+        "foldable-tabletop"
+      ],
+      "notes": "widthIn(max = 360.dp) floating capsule; verify crease avoidance in Book & Tabletop."
+    },
+    {
+      "id": "android-terminal-appearance-sheet",
+      "domain": "terminal",
+      "iosSceneId": "settings-terminal",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "TerminalAppearanceSheet",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/TerminalAppearanceSheet.kt",
+      "roborazziTest": "TerminalWave8BParityTest",
+      "currentPngPrefix": "terminal-appearance-sheet",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Baseline scene retained; Wave 9 adaptive captures are registered separately by exact PNG prefix and profile."
+    },
+    {
+      "id": "android-terminal-keybar-settings-sheet",
+      "domain": "terminal",
+      "iosSceneId": "terminal-keybar-settings",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "KeyBarReorderSheet",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/KeyBarReorderSheet.kt",
+      "roborazziTest": "TerminalWave8BParityTest",
+      "currentPngPrefix": "terminal-keybar-settings-sheet",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Gap: currently lacks widthIn cap on tablet/foldable."
+    },
+    {
+      "id": "android-terminal-cleanup-copy-sheet",
+      "domain": "terminal",
+      "iosSceneId": "terminal-cleanup-copy",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "SelectionActionOverlay",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/SelectionActionOverlay.kt",
+      "roborazziTest": "TerminalWave8BParityTest",
+      "currentPngPrefix": "terminal-cleanup-copy-sheet",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Covers Clean Up & Copy reflow sheet inside TerminalWorkspaceOverlay; add widthIn cap."
+    },
+    {
+      "id": "android-terminal-read-message-sheet",
+      "domain": "terminal",
+      "iosSceneId": "terminal-hc-inspect-sheet",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "ReadMessageSheet",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/ReadMessageSheet.kt",
+      "roborazziTest": "TerminalWave8BParityTest",
+      "currentPngPrefix": "terminal-read-message-sheet",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Gap: currently lacks widthIn cap on tablet/foldable."
+    },
+    {
+      "id": "android-terminal-link-overlay",
+      "domain": "terminal",
+      "iosSceneId": "terminal-active",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "TerminalLinkActionOverlay",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/TerminalLinkActionOverlay.kt",
+      "roborazziTest": "TerminalWave8BParityTest",
+      "currentPngPrefix": "terminal-link-overlay",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Gap: add widthIn cap / popover presentation on >=600dp."
+    },
+    {
+      "id": "android-terminal-selection-paste-overlay",
+      "domain": "terminal",
+      "iosSceneId": "terminal-active",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "PasteConfirmationOverlay",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/PasteConfirmationOverlay.kt",
+      "roborazziTest": "TerminalRoborazziRenderTest",
+      "currentPngPrefix": "terminal-selection-paste-overlay",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Gap: add widthIn cap on tablet/foldable."
+    },
+    {
+      "id": "android-terminal-helper-tree-peek",
+      "domain": "terminal",
+      "iosSceneId": "terminal-herdr-helpers",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "HelperTreePeekBar",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/HelperTreePeek.kt",
+      "roborazziTest": null,
+      "currentPngPrefix": null,
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Needs dedicated Roborazzi capture (currently covered by FilesGitUiInteractionTest only)."
+    },
+    {
+      "id": "android-files-browser",
+      "domain": "files",
+      "iosSceneId": "files-browser-rich",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "FilesBrowserSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/FilesBrowserSheet.kt",
+      "roborazziTest": "M8FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "files-browser",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Baseline scene retained; Wave 9 adaptive captures are registered separately by exact PNG prefix and profile."
+    },
+    {
+      "id": "android-files-create",
+      "domain": "files",
+      "iosSceneId": "files-create",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "FilesBrowserSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/FilesBrowserSheet.kt",
+      "roborazziTest": "M8FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "files-create",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Inline create card needs centered max-width cap on tablet/book."
+    },
+    {
+      "id": "android-files-directory-picker",
+      "domain": "files",
+      "iosSceneId": "files-directory-picker",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "DirectoryPickerSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/DirectoryPickerSheet.kt",
+      "roborazziTest": "M8FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "files-directory-picker",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Gap: needs centered 520dp dialog width cap on >=600dp."
+    },
+    {
+      "id": "android-files-editor-code",
+      "domain": "files",
+      "iosSceneId": "files-preview-code-line-highlight",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "FilePreviewEditorSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/FilePreviewEditorSheet.kt",
+      "roborazziTest": "M8FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "file-editor-code",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Gap: needs 2-pane detail hosting on >=840dp and Book foldable."
+    },
+    {
+      "id": "android-files-editor-editing",
+      "domain": "files",
+      "iosSceneId": "files-editor",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "FilePreviewEditorSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/FilePreviewEditorSheet.kt",
+      "roborazziTest": "M8FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "file-editor-editing",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Gap: verify keyboard avoidance and line-width readability on tablet/book."
+    },
+    {
+      "id": "android-files-markdown-mermaid",
+      "domain": "files",
+      "iosSceneId": "files-preview-markdown-rich",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "MarkdownViewerSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/MarkdownViewerSheet.kt",
+      "roborazziTest": "M8FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "markdown-mermaid",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Gap: needs readable max-width column (e.g. 760dp) on tablet landscape."
+    },
+    {
+      "id": "android-files-mermaid-fullscreen",
+      "domain": "files",
+      "iosSceneId": "files-mermaid-fullscreen",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "MermaidFullscreenSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/MermaidFullscreenSheet.kt",
+      "roborazziTest": "M8FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "mermaid-fullscreen",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book",
+        "foldable-tabletop"
+      ],
+      "notes": "Fullscreen pan/zoom canvas; verify label clearance across Book hinge."
+    },
+    {
+      "id": "android-git-workspace-changes",
+      "domain": "git",
+      "iosSceneId": "git-workspace",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "GitWorkspaceSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/GitWorkspaceSheet.kt",
+      "roborazziTest": "M8FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "git-workspace-changes",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Gap: should split into Changes list (left) + Live Diff (right) at >=840dp and Book foldable."
+    },
+    {
+      "id": "android-git-workspace-diff",
+      "domain": "git",
+      "iosSceneId": "git-workspace-diff-rich",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "GitWorkspaceSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/GitWorkspaceSheet.kt",
+      "roborazziTest": "M8FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "git-workspace-diff",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Baseline scene retained; Wave 9 adaptive captures are registered separately by exact PNG prefix and profile."
+    },
+    {
+      "id": "android-git-workspace-history",
+      "domain": "git",
+      "iosSceneId": "git-workspace-history",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "GitWorkspaceSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/GitWorkspaceSheet.kt",
+      "roborazziTest": "M8FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "git-workspace-history",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Gap: history list + commit detail 2-pane split on >=840dp and Book foldable."
+    },
+    {
+      "id": "android-git-commit-detail",
+      "domain": "git",
+      "iosSceneId": "git-workspace-history",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "GitCommitDetailSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/GitCommitDetailSheet.kt",
+      "roborazziTest": "M8FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "git-commit-detail",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Gap: opens full-screen instead of right detail pane on tablet/book."
+    },
+    {
+      "id": "android-host-monitor",
+      "domain": "settings",
+      "iosSceneId": "settings-host-monitor",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "HostMonitorSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/HostMonitorSheet.kt",
+      "roborazziTest": "M8FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "host-monitor",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Baseline scene retained; Wave 9 adaptive captures are registered separately by exact PNG prefix and profile."
+    },
+    {
+      "id": "android-screen-setup-ready",
+      "domain": "screen",
+      "iosSceneId": "screen-host-status-ready",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:screen",
+      "composable": "ScreenHostStatusSheet",
+      "entryFile": "native-android/feature/screen/src/main/kotlin/net/potafree/shinphony/feature/screen/ui/ScreenHostStatusSheet.kt",
+      "roborazziTest": "ScreenRoborazziRenderTest",
+      "currentPngPrefix": "screen-setup-ready",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "widthIn(max = 520.dp); verify Book hinge clearance."
+    },
+    {
+      "id": "android-screen-setup-windows",
+      "domain": "screen",
+      "iosSceneId": "screen-host-status-setup-gap",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:screen",
+      "composable": "ScreenHostStatusSheet",
+      "entryFile": "native-android/feature/screen/src/main/kotlin/net/potafree/shinphony/feature/screen/ui/ScreenHostStatusSheet.kt",
+      "roborazziTest": "ScreenRoborazziRenderTest",
+      "currentPngPrefix": "screen-setup-windows",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "widthIn(max = 520.dp); verify Book hinge clearance."
+    },
+    {
+      "id": "android-screen-viewer-toolbar",
+      "domain": "screen",
+      "iosSceneId": "screen-live-toolbar",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:screen",
+      "composable": "ScreenViewerOverlay",
+      "entryFile": "native-android/feature/screen/src/main/kotlin/net/potafree/shinphony/feature/screen/ui/ScreenViewerOverlay.kt",
+      "roborazziTest": "ScreenRoborazziRenderTest",
+      "currentPngPrefix": "screen-viewer-toolbar",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book",
+        "foldable-tabletop"
+      ],
+      "notes": "Baseline scene retained; Wave 9 adaptive captures are registered separately by exact PNG prefix and profile."
+    },
+    {
+      "id": "android-screen-viewer-keystrip",
+      "domain": "screen",
+      "iosSceneId": "screen-live-keystrip-keyboard",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:screen",
+      "composable": "ScreenKeyStrip",
+      "entryFile": "native-android/feature/screen/src/main/kotlin/net/potafree/shinphony/feature/screen/ui/ScreenKeyStrip.kt",
+      "roborazziTest": "ScreenRoborazziRenderTest",
+      "currentPngPrefix": "screen-viewer-keystrip",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book",
+        "foldable-tabletop"
+      ],
+      "notes": "Gap: add tablet centered max-width and Tabletop lower-deck placement."
+    },
+    {
+      "id": "android-screen-quality-sheet",
+      "domain": "screen",
+      "iosSceneId": "screen-live-toolbar",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:screen",
+      "composable": "ScreenQualitySheet",
+      "entryFile": "native-android/feature/screen/src/main/kotlin/net/potafree/shinphony/feature/screen/ui/ScreenQualitySheet.kt",
+      "roborazziTest": "ScreenRoborazziRenderTest",
+      "currentPngPrefix": "screen-quality-sheet",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "widthIn(max = 520.dp); verify Book hinge clearance."
+    },
+    {
+      "id": "android-settings-main",
+      "domain": "settings",
+      "iosSceneId": "settings-root",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:settings",
+      "composable": "SettingsScreen",
+      "entryFile": "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SettingsScreen.kt",
+      "roborazziTest": "SettingsRoborazziRenderTest",
+      "currentPngPrefix": "settings-main",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Baseline scene retained; Wave 9 adaptive captures are registered separately by exact PNG prefix and profile."
+    },
+    {
+      "id": "android-settings-security",
+      "domain": "settings",
+      "iosSceneId": "settings-security",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:settings",
+      "composable": "SettingsScreen",
+      "entryFile": "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SettingsScreen.kt",
+      "roborazziTest": "SettingsRoborazziRenderTest",
+      "currentPngPrefix": "settings-security-subpage",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Should render in right detail pane on >=840dp and Book foldable."
+    },
+    {
+      "id": "android-settings-notifications",
+      "domain": "settings",
+      "iosSceneId": "settings-notifications",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:settings",
+      "composable": "SettingsScreen",
+      "entryFile": "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SettingsScreen.kt",
+      "roborazziTest": "SettingsRoborazziRenderTest",
+      "currentPngPrefix": "settings-notifications-subpage",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Should render in right detail pane on >=840dp and Book foldable."
+    },
+    {
+      "id": "android-settings-language",
+      "domain": "settings",
+      "iosSceneId": "settings-language",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:settings",
+      "composable": "LanguagePickerSheet",
+      "entryFile": "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/LanguagePickerSheet.kt",
+      "roborazziTest": "SettingsRoborazziRenderTest",
+      "currentPngPrefix": "settings-language-picker",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Should render in right detail pane on >=840dp and Book foldable."
+    },
+    {
+      "id": "android-settings-ssh-keys",
+      "domain": "settings",
+      "iosSceneId": "server-device-keys",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:settings",
+      "composable": "SshKeysSheet",
+      "entryFile": "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SshKeysSheet.kt",
+      "roborazziTest": "SettingsRoborazziRenderTest",
+      "currentPngPrefix": "settings-ssh-keys",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Should render in right detail pane on >=840dp and Book foldable."
+    },
+    {
+      "id": "android-settings-push-setup",
+      "domain": "settings",
+      "iosSceneId": "settings-hook-host",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:settings",
+      "composable": "PushSetupSheet",
+      "entryFile": "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/PushSetupSheet.kt",
+      "roborazziTest": "SettingsRoborazziRenderTest",
+      "currentPngPrefix": "settings-push-setup",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Should render in right detail pane on >=840dp and Book foldable."
+    },
+    {
+      "id": "android-settings-known-hosts",
+      "domain": "settings",
+      "iosSceneId": "server-known-hosts",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:settings",
+      "composable": "KnownHostsSheet",
+      "entryFile": "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/KnownHostsSheet.kt",
+      "roborazziTest": "SettingsRoborazziRenderTest",
+      "currentPngPrefix": "settings-known-hosts",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Should render in right detail pane on >=840dp and Book foldable."
+    },
+    {
+      "id": "android-settings-voice-cloud",
+      "domain": "settings",
+      "iosSceneId": "settings-voice",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:settings",
+      "composable": "VoiceSettingsSheet",
+      "entryFile": "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/VoiceSettingsSheet.kt",
+      "roborazziTest": "SettingsRoborazziRenderTest",
+      "currentPngPrefix": "settings-voice-cloud",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Should render in right detail pane on >=840dp and Book foldable."
+    },
+    {
+      "id": "android-settings-diagnostics",
+      "domain": "settings",
+      "iosSceneId": "settings-support-diagnostics",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:settings",
+      "composable": "SupportDiagnosticsSheet",
+      "entryFile": "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SupportDiagnosticsSheet.kt",
+      "roborazziTest": "SettingsRoborazziRenderTest",
+      "currentPngPrefix": "settings-diagnostics",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Should render in right detail pane on >=840dp and Book foldable."
+    },
+    {
+      "id": "android-settings-licenses",
+      "domain": "settings",
+      "iosSceneId": "settings-licences",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:settings",
+      "composable": "LicensesSheet",
+      "entryFile": "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/LicensesSheet.kt",
+      "roborazziTest": null,
+      "currentPngPrefix": null,
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Needs dedicated Roborazzi capture."
+    },
+    {
+      "id": "android-server-editor",
+      "domain": "server",
+      "iosSceneId": "server-editor",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:onboarding",
+      "composable": "ServerFormScreen",
+      "entryFile": "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/ServerFormScreen.kt",
+      "roborazziTest": "OnboardingRoborazziRenderTest",
+      "currentPngPrefix": "server-editor",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Baseline scene retained; Wave 9 adaptive captures are registered separately by exact PNG prefix and profile."
+    },
+    {
+      "id": "android-onboarding-pairing",
+      "domain": "onboarding",
+      "iosSceneId": "onboarding-pairing-install",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:onboarding",
+      "composable": "QrScannerScreen",
+      "entryFile": "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/QrScannerScreen.kt",
+      "roborazziTest": "OnboardingRoborazziRenderTest",
+      "currentPngPrefix": "onboarding-pairing",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Gap: add centered scan-frame cap & Book hinge clearance."
+    },
+    {
+      "id": "android-onboarding-sas-verify",
+      "domain": "onboarding",
+      "iosSceneId": "onboarding-pairing-sas",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:onboarding",
+      "composable": "PairingVerificationSheet",
+      "entryFile": "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/PairingVerificationSheet.kt",
+      "roborazziTest": "OnboardingRoborazziRenderTest",
+      "currentPngPrefix": "onboarding-sas-verify",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "widthIn(max = 520.dp); verify Book hinge clearance."
+    },
+    {
+      "id": "android-server-connection-failure",
+      "domain": "server",
+      "iosSceneId": "server-connection-failure",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:onboarding",
+      "composable": "ConnectionFailureOverlay",
+      "entryFile": "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/ConnectionFailureOverlay.kt",
+      "roborazziTest": "OnboardingRoborazziRenderTest",
+      "currentPngPrefix": "server-connection-failure",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Baseline scene retained; Wave 9 adaptive captures are registered separately by exact PNG prefix and profile."
+    },
+    {
+      "id": "android-server-delete",
+      "domain": "server",
+      "iosSceneId": "server-delete",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:onboarding",
+      "composable": "DeleteComputerOverlay",
+      "entryFile": "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/DeleteComputerOverlay.kt",
+      "roborazziTest": "OnboardingRoborazziRenderTest",
+      "currentPngPrefix": "server-delete",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "widthIn(max = 420.dp); verify Book hinge clearance."
+    },
+    {
+      "id": "android-server-tofu-host-key",
+      "domain": "server",
+      "iosSceneId": "server-host-key-confirm",
+      "iosSource": "page-map.json",
+      "androidModule": ":app",
+      "composable": "TofuHostKeyOverlay",
+      "entryFile": "native-android/app/src/main/kotlin/net/potafree/shinphony/app/TofuHostKeyOverlay.kt",
+      "roborazziTest": null,
+      "currentPngPrefix": null,
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "Needs dedicated Roborazzi capture (unit tested in TofuHostKeyOverlayTest)."
+    },
+    {
+      "id": "android-notify-permission-prompt",
+      "domain": "notify",
+      "iosSceneId": "notify-permission-prompt",
+      "iosSource": "page-map.json",
+      "androidModule": ":app",
+      "composable": "NotificationPermissionPromptOverlay",
+      "entryFile": "native-android/app/src/main/kotlin/net/potafree/shinphony/app/NotificationPermissionPromptOverlay.kt",
+      "roborazziTest": null,
+      "currentPngPrefix": null,
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "widthIn(max = 440.dp); needs dedicated Roborazzi capture."
+    },
+    {
+      "id": "android-notify-question-panel",
+      "domain": "notify",
+      "iosSceneId": "notify-question-panel",
+      "iosSource": "page-map.json",
+      "androidModule": ":app",
+      "composable": "QuestionPanelOverlay",
+      "entryFile": "native-android/app/src/main/kotlin/net/potafree/shinphony/app/QuestionPanelOverlay.kt",
+      "roborazziTest": null,
+      "currentPngPrefix": null,
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape",
+        "foldable-book"
+      ],
+      "notes": "widthIn(max = 460.dp); needs dedicated Roborazzi capture."
+    },
+    {
+      "id": "android-design-showcase",
+      "domain": "settings",
+      "iosSceneId": null,
+      "iosSource": null,
+      "androidModule": ":platform:design-compose",
+      "composable": "ShinTopBar",
+      "entryFile": "native-android/platform/design-compose/src/main/kotlin/net/potafree/shinphony/design/compose/ShinChrome.kt",
+      "roborazziTest": "ShinDesignShowcaseRoborazziTest",
+      "currentPngPrefix": "design-showcase",
+      "requiredFormFactors": [
+        "phone-portrait",
+        "tablet-portrait",
+        "tablet-landscape"
+      ],
+      "notes": "Internal design token & component showcase (light/dark)."
+    },
+    {
+      "id": "android-shell-render",
+      "domain": "home",
+      "iosSceneId": null,
+      "iosSource": null,
+      "androidModule": ":app",
+      "composable": "HomeScreen",
+      "entryFile": "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/HomeScreen.kt",
+      "roborazziTest": "ShellRenderTest",
+      "currentPngPrefix": "shell",
+      "requiredFormFactors": [
+        "phone-portrait"
+      ],
+      "notes": "Minimal app-shell smoke render."
+    },
+    {
+      "id": "android-home-tablet-portrait",
+      "domain": "home",
+      "iosSceneId": "home-dashboard",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:home",
+      "composable": "HomeScreen",
+      "entryFile": "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/HomeScreen.kt",
+      "roborazziTest": "HomeRoborazziRenderTest",
+      "currentPngPrefix": "home-tablet-portrait",
+      "requiredFormFactors": [
+        "tablet-portrait"
+      ],
+      "notes": "Adaptive sidebar and dashboard. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-home-tablet-landscape",
+      "domain": "home",
+      "iosSceneId": "home-dashboard",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:home",
+      "composable": "HomeScreen",
+      "entryFile": "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/HomeScreen.kt",
+      "roborazziTest": "HomeRoborazziRenderTest",
+      "currentPngPrefix": "home-tablet-landscape",
+      "requiredFormFactors": [
+        "tablet-landscape"
+      ],
+      "notes": "Adaptive sidebar and dashboard. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-home-book-hinge",
+      "domain": "home",
+      "iosSceneId": "home-dashboard",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:home",
+      "composable": "HomeScreen",
+      "entryFile": "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/HomeScreen.kt",
+      "roborazziTest": "HomeRoborazziRenderTest",
+      "currentPngPrefix": "home-book-hinge",
+      "requiredFormFactors": [
+        "foldable-book"
+      ],
+      "notes": "Adaptive sidebar and dashboard. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-server-editor-tablet-landscape",
+      "domain": "server",
+      "iosSceneId": "server-editor",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:onboarding",
+      "composable": "ServerFormScreen",
+      "entryFile": "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/ServerFormScreen.kt",
+      "roborazziTest": "OnboardingRoborazziRenderTest",
+      "currentPngPrefix": "server-editor-tablet-landscape",
+      "requiredFormFactors": [
+        "tablet-landscape"
+      ],
+      "notes": "Readable server form. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-onboarding-failure-tablet",
+      "domain": "server",
+      "iosSceneId": "server-connection-failure",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:onboarding",
+      "composable": "ConnectionFailureOverlay",
+      "entryFile": "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/ConnectionFailureOverlay.kt",
+      "roborazziTest": "OnboardingRoborazziRenderTest",
+      "currentPngPrefix": "onboarding-failure-tablet",
+      "requiredFormFactors": [
+        "tablet-landscape"
+      ],
+      "notes": "Centered recovery card. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-terminal-tablet-landscape",
+      "domain": "terminal",
+      "iosSceneId": "terminal-active",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "TerminalWorkspaceOverlay",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/TerminalWorkspaceOverlay.kt",
+      "roborazziTest": "TerminalWave9BAdaptiveRoborazziTest",
+      "currentPngPrefix": "terminal-tablet-landscape",
+      "requiredFormFactors": [
+        "tablet-landscape"
+      ],
+      "notes": "Adaptive terminal chrome and controls. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-terminal-tablet-hw-keyboard",
+      "domain": "terminal",
+      "iosSceneId": "terminal-active",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "TerminalWorkspaceOverlay",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/TerminalWorkspaceOverlay.kt",
+      "roborazziTest": "TerminalWave9BAdaptiveRoborazziTest",
+      "currentPngPrefix": "terminal-tablet-hw-keyboard",
+      "requiredFormFactors": [
+        "tablet-landscape"
+      ],
+      "notes": "Adaptive terminal chrome and controls. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-terminal-tabletop-deck",
+      "domain": "terminal",
+      "iosSceneId": "terminal-active",
+      "iosSource": "page-map.json",
+      "androidModule": ":app",
+      "composable": "FoldableTabletopTerminalFrame",
+      "entryFile": "native-android/app/src/main/kotlin/net/potafree/shinphony/m4b/FoldablePosture.kt",
+      "roborazziTest": "TerminalWave9BAdaptiveRoborazziTest",
+      "currentPngPrefix": "terminal-tabletop-deck",
+      "requiredFormFactors": [
+        "foldable-tabletop"
+      ],
+      "notes": "Adaptive terminal chrome and controls. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-terminal-appearance-tablet",
+      "domain": "terminal",
+      "iosSceneId": "settings-terminal",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "TerminalAppearanceSheet",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/TerminalAppearanceSheet.kt",
+      "roborazziTest": "TerminalWave9BAdaptiveRoborazziTest",
+      "currentPngPrefix": "terminal-appearance-tablet",
+      "requiredFormFactors": [
+        "tablet-landscape"
+      ],
+      "notes": "Adaptive terminal chrome and controls. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-files-2pane-tablet-landscape",
+      "domain": "files",
+      "iosSceneId": "files-browser-rich",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "FilesBrowserSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/FilesBrowserSheet.kt",
+      "roborazziTest": "Wave9FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "files-2pane-tablet-landscape",
+      "requiredFormFactors": [
+        "tablet-landscape"
+      ],
+      "notes": "Persistent master/detail or Bento layout. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-git-2pane-tablet-landscape",
+      "domain": "git",
+      "iosSceneId": "git-workspace-diff-rich",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "GitWorkspaceSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/GitWorkspaceSheet.kt",
+      "roborazziTest": "Wave9FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "git-2pane-tablet-landscape",
+      "requiredFormFactors": [
+        "tablet-landscape"
+      ],
+      "notes": "Persistent master/detail or Bento layout. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-host-monitor-4col-tablet",
+      "domain": "settings",
+      "iosSceneId": "settings-host-monitor",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "HostMonitorSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/HostMonitorSheet.kt",
+      "roborazziTest": "Wave9FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "host-monitor-4col-tablet",
+      "requiredFormFactors": [
+        "tablet-landscape"
+      ],
+      "notes": "Persistent master/detail or Bento layout. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-files-book-hinge",
+      "domain": "files",
+      "iosSceneId": "files-browser-rich",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "FilesBrowserSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/FilesBrowserSheet.kt",
+      "roborazziTest": "Wave9FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "files-book-hinge",
+      "requiredFormFactors": [
+        "foldable-book"
+      ],
+      "notes": "Measured Book hinge clearance. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-git-book-hinge",
+      "domain": "git",
+      "iosSceneId": "git-workspace-diff-rich",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "GitWorkspaceSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/GitWorkspaceSheet.kt",
+      "roborazziTest": "Wave9FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "git-book-hinge",
+      "requiredFormFactors": [
+        "foldable-book"
+      ],
+      "notes": "Measured Book hinge clearance. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-host-monitor-book-hinge",
+      "domain": "settings",
+      "iosSceneId": "settings-host-monitor",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "HostMonitorSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/HostMonitorSheet.kt",
+      "roborazziTest": "Wave9FilesGitRoborazziRenderTest",
+      "currentPngPrefix": "host-monitor-book-hinge",
+      "requiredFormFactors": [
+        "foldable-book"
+      ],
+      "notes": "Measured Book hinge clearance. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-screen-tablet-landscape",
+      "domain": "screen",
+      "iosSceneId": "screen-live-toolbar",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:screen",
+      "composable": "ScreenViewerOverlay",
+      "entryFile": "native-android/feature/screen/src/main/kotlin/net/potafree/shinphony/feature/screen/ui/ScreenViewerOverlay.kt",
+      "roborazziTest": "ScreenRoborazziRenderTest",
+      "currentPngPrefix": "screen-tablet-landscape",
+      "requiredFormFactors": [
+        "tablet-landscape"
+      ],
+      "notes": "Adaptive screen controls. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-screen-book-hinge",
+      "domain": "screen",
+      "iosSceneId": "screen-live-toolbar",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:screen",
+      "composable": "ScreenViewerOverlay",
+      "entryFile": "native-android/feature/screen/src/main/kotlin/net/potafree/shinphony/feature/screen/ui/ScreenViewerOverlay.kt",
+      "roborazziTest": "ScreenRoborazziRenderTest",
+      "currentPngPrefix": "screen-book-hinge",
+      "requiredFormFactors": [
+        "foldable-book"
+      ],
+      "notes": "Adaptive screen controls. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-screen-tabletop",
+      "domain": "screen",
+      "iosSceneId": "screen-live-toolbar",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:screen",
+      "composable": "ScreenViewerOverlay",
+      "entryFile": "native-android/feature/screen/src/main/kotlin/net/potafree/shinphony/feature/screen/ui/ScreenViewerOverlay.kt",
+      "roborazziTest": "ScreenRoborazziRenderTest",
+      "currentPngPrefix": "screen-tabletop",
+      "requiredFormFactors": [
+        "foldable-tabletop"
+      ],
+      "notes": "Adaptive screen controls. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-settings-2pane-tablet-landscape",
+      "domain": "settings",
+      "iosSceneId": "settings-root",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:settings",
+      "composable": "SettingsScreen",
+      "entryFile": "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SettingsScreen.kt",
+      "roborazziTest": "SettingsRoborazziRenderTest",
+      "currentPngPrefix": "settings-2pane-tablet-landscape",
+      "requiredFormFactors": [
+        "tablet-landscape"
+      ],
+      "notes": "Persistent sidebar and detail. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-settings-book-hinge",
+      "domain": "settings",
+      "iosSceneId": "settings-root",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:settings",
+      "composable": "SettingsScreen",
+      "entryFile": "native-android/feature/settings/src/main/kotlin/net/potafree/shinphony/feature/settings/SettingsScreen.kt",
+      "roborazziTest": "SettingsRoborazziRenderTest",
+      "currentPngPrefix": "settings-book-hinge",
+      "requiredFormFactors": [
+        "foldable-book"
+      ],
+      "notes": "Persistent sidebar and detail. Both light and dark PNGs rendered in Wave 9 Tier A."
+    },
+    {
+      "id": "android-home-new-session-sheet",
+      "domain": "home",
+      "iosSceneId": "home-new-session",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:home",
+      "composable": "NewSessionSheet",
+      "entryFile": "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/NewSessionSheet.kt",
+      "roborazziTest": "NewSessionSheetRenderTest",
+      "currentPngPrefix": "new-session-sheet",
+      "requiredFormFactors": [
+        "phone-portrait"
+      ],
+      "notes": "Wave 11A Tier A light/dark phone capture for NewSessionSheet."
+    },
+    {
+      "id": "android-home-new-session-tablet",
+      "domain": "home",
+      "iosSceneId": "home-new-session",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:home",
+      "composable": "NewSessionSheet",
+      "entryFile": "native-android/feature/home/src/main/kotlin/net/potafree/shinphony/feature/home/NewSessionSheet.kt",
+      "roborazziTest": "NewSessionSheetRenderTest",
+      "currentPngPrefix": "new-session-tablet",
+      "requiredFormFactors": [
+        "tablet-landscape"
+      ],
+      "notes": "Wave 11A Tier A light/dark centered <=560dp tablet capture for NewSessionSheet."
+    },
+    {
+      "id": "android-onboarding-connected-summary-sheet",
+      "domain": "onboarding",
+      "iosSceneId": "onboarding-connected-sheet",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:onboarding",
+      "composable": "ConnectedSummarySheet",
+      "entryFile": "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/ConnectedSummarySheet.kt",
+      "roborazziTest": "ConnectedAndOpenSshImportRenderTest",
+      "currentPngPrefix": "connected-summary-sheet",
+      "requiredFormFactors": [
+        "phone-portrait"
+      ],
+      "notes": "Wave 11A Tier A light/dark phone capture for post-pair ConnectedSummarySheet."
+    },
+    {
+      "id": "android-onboarding-openssh-import-sheet",
+      "domain": "onboarding",
+      "iosSceneId": "onboarding-openssh-import",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:onboarding",
+      "composable": "OpenSshImportSheet",
+      "entryFile": "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/OpenSshImportSheet.kt",
+      "roborazziTest": "ConnectedAndOpenSshImportRenderTest",
+      "currentPngPrefix": "openssh-import-sheet",
+      "requiredFormFactors": [
+        "phone-portrait"
+      ],
+      "notes": "Wave 11A Tier A light/dark phone capture for OpenSshImportSheet."
+    },
+    {
+      "id": "android-onboarding-openssh-import-book",
+      "domain": "onboarding",
+      "iosSceneId": "onboarding-openssh-import",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:onboarding",
+      "composable": "OpenSshImportSheet",
+      "entryFile": "native-android/feature/onboarding/src/main/kotlin/net/potafree/shinphony/feature/onboarding/OpenSshImportSheet.kt",
+      "roborazziTest": "ConnectedAndOpenSshImportRenderTest",
+      "currentPngPrefix": "openssh-import-book",
+      "requiredFormFactors": [
+        "foldable-book"
+      ],
+      "notes": "Wave 11A Tier A light/dark Book hinge-clear capture for OpenSshImportSheet."
+    },
+    {
+      "id": "android-terminal-voice-preview-sheet",
+      "domain": "terminal",
+      "iosSceneId": "terminal-voice-preview",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "VoicePreviewSheet",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/VoicePreviewSheet.kt",
+      "roborazziTest": "Wave11TerminalProductivityRoborazziTest",
+      "currentPngPrefix": "voice-preview-sheet",
+      "requiredFormFactors": [
+        "phone-portrait"
+      ],
+      "notes": "Wave 11B Tier A light/dark phone capture for VoicePreviewSheet."
+    },
+    {
+      "id": "android-terminal-custom-action-editor",
+      "domain": "terminal",
+      "iosSceneId": "terminal-custom-action-editor",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "CustomActionEditorSheet",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/CustomActionEditorSheet.kt",
+      "roborazziTest": "Wave11TerminalProductivityRoborazziTest",
+      "currentPngPrefix": "custom-action-editor",
+      "requiredFormFactors": [
+        "phone-portrait"
+      ],
+      "notes": "Wave 11B Tier A light/dark phone capture for CustomActionEditorSheet."
+    },
+    {
+      "id": "android-terminal-image-annotator-quality",
+      "domain": "terminal",
+      "iosSceneId": "terminal-image-editor",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "ImageAnnotatorAndQualitySheet",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/ImageAnnotatorAndQualitySheet.kt",
+      "roborazziTest": "Wave11TerminalProductivityRoborazziTest",
+      "currentPngPrefix": "image-annotator-quality",
+      "requiredFormFactors": [
+        "phone-portrait"
+      ],
+      "notes": "Wave 11B Tier A light/dark phone capture for ImageAnnotatorAndQualitySheet."
+    },
+    {
+      "id": "android-terminal-image-annotator-tablet",
+      "domain": "terminal",
+      "iosSceneId": "terminal-image-editor",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "ImageAnnotatorAndQualitySheet",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/ImageAnnotatorAndQualitySheet.kt",
+      "roborazziTest": "Wave11TerminalProductivityRoborazziTest",
+      "currentPngPrefix": "image-annotator-tablet",
+      "requiredFormFactors": [
+        "tablet-landscape"
+      ],
+      "notes": "Wave 11B Tier A light/dark centered <=560dp tablet capture for ImageAnnotatorAndQualitySheet."
+    },
+    {
+      "id": "android-terminal-needs-you-capsule-book",
+      "domain": "terminal",
+      "iosSceneId": "terminal-active",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:terminal",
+      "composable": "NeedsYouCapsuleOverlay",
+      "entryFile": "native-android/feature/terminal/src/main/kotlin/net/potafree/shinphony/feature/terminal/ui/NeedsYouCapsuleOverlay.kt",
+      "roborazziTest": "Wave11TerminalProductivityRoborazziTest",
+      "currentPngPrefix": "needs-you-capsule-book",
+      "requiredFormFactors": [
+        "foldable-book"
+      ],
+      "notes": "Wave 11B Tier A light/dark Book hinge-clear capture for NeedsYouCapsuleOverlay."
+    },
+    {
+      "id": "android-terminal-herdr-helpers-sheet",
+      "domain": "terminal",
+      "iosSceneId": "terminal-herdr-helpers",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "HerdrHelpersSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/HerdrHelpersSheet.kt",
+      "roborazziTest": "Wave11HelpersAndHistoryRenderTest",
+      "currentPngPrefix": "herdr-helpers-sheet",
+      "requiredFormFactors": [
+        "phone-portrait"
+      ],
+      "notes": "Wave 11C Tier A light/dark phone capture for HerdrHelpersSheet."
+    },
+    {
+      "id": "android-terminal-herdr-helpers-2pane-tablet",
+      "domain": "terminal",
+      "iosSceneId": "terminal-herdr-helpers",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "HerdrHelpersSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/HerdrHelpersSheet.kt",
+      "roborazziTest": "Wave11HelpersAndHistoryRenderTest",
+      "currentPngPrefix": "herdr-helpers-2pane-tablet",
+      "requiredFormFactors": [
+        "tablet-landscape"
+      ],
+      "notes": "Wave 11C Tier A light/dark 2-pane tablet capture for HerdrHelpersSheet."
+    },
+    {
+      "id": "android-terminal-herdr-helpers-book",
+      "domain": "terminal",
+      "iosSceneId": "terminal-herdr-helpers",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "HerdrHelpersSheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/HerdrHelpersSheet.kt",
+      "roborazziTest": "Wave11HelpersAndHistoryRenderTest",
+      "currentPngPrefix": "herdr-helpers-book",
+      "requiredFormFactors": [
+        "foldable-book"
+      ],
+      "notes": "Wave 11C Tier A light/dark Book hinge-split capture for HerdrHelpersSheet."
+    },
+    {
+      "id": "android-terminal-hc-history-sheet",
+      "domain": "terminal",
+      "iosSceneId": "terminal-hc-history",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "HcHistorySheet",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/HcHistorySheet.kt",
+      "roborazziTest": "Wave11HelpersAndHistoryRenderTest",
+      "currentPngPrefix": "hc-history-sheet",
+      "requiredFormFactors": [
+        "phone-portrait"
+      ],
+      "notes": "Wave 11C Tier A light/dark phone capture for HcHistorySheet."
+    },
+    {
+      "id": "android-files-upload-capsule-book",
+      "domain": "files",
+      "iosSceneId": "terminal-attach-states",
+      "iosSource": "page-map.json",
+      "androidModule": ":feature:files-git",
+      "composable": "UploadCapsuleView",
+      "entryFile": "native-android/feature/files-git/src/main/kotlin/net/potafree/shinphony/feature/filesgit/UploadCapsuleView.kt",
+      "roborazziTest": "Wave11HelpersAndHistoryRenderTest",
+      "currentPngPrefix": "upload-capsule-book",
+      "requiredFormFactors": [
+        "foldable-book"
+      ],
+      "notes": "Wave 11C Tier A light/dark Book hinge-clear capture for UploadCapsuleView."
+    }
+  ]
+}

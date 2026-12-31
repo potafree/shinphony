@@ -1,0 +1,19 @@
+[2m• [0mI've finished the review. Summary of where things stand:
+
+[38;2;245;194;231m  > Everything is merged except the cloud bench, all in #1235 (3 checkboxes). Whenever you have a moment, please look at
+  > the trace and tell me if the numbers match what you saw on the phone.
+
+[39m  Next steps:
+
+  [38;2;148;226;213m• [39mRerun the native host tests on the PR head with a clean tree and record the counts in acceptance.md.
+  [38;2;148;226;213m• [39mCopy the evidence for the last two iterations into the main checkout before removing the worktree.
+
+  [38;5;12m1. [39mMerge PR #750 after the review passes and pull main again.
+  [38;5;12m2. [39mBuild TF 230 with tool/tf_next.py and upload it to TestFlight for the testers.
+
+  [38;2;203;166;247mlet[38;2;205;214;244m message [38;2;148;226;213m=[38;2;205;214;244m [38;2;166;227;161m"keep this line exactly as written, including   three spaces"
+[39m  [38;2;203;166;247mif[38;2;205;214;244m ok { [38;2;203;166;247mreturn[38;2;205;214;244m }
+
+[39m  See [4m[38;2;137;180;250m]8;;https://github.com/example/sample-proj01/pull/750/files#diff-0123456789abcdef0123456789abcdef\https://github.com/example/sample-proj01/pull/750/files#diff-0123456789abcdef0123456789abcdef[0m]8;;\ for the diff.
+
+  中文段落：复制终端里代理的回答时，引用块的竖线和缩进不应该进入剪贴板，长段落应当合并成一行。

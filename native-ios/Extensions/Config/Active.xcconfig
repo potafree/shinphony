@@ -1,0 +1,5 @@
+// The identifier set the extension targets build with. NR-80 switches this to Formal.xcconfig together with
+// the app's bundle id; checks.d/66-extension-ids.sh compares both sets with the Flutter project.
+#include "Formal.xcconfig"
+// Optional local signing override (git-ignored; see native-ios/Config/Local.xcconfig.example).
+#include? "../../Config/Local.xcconfig"

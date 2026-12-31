@@ -1,0 +1,19 @@
+[38;5;231m⏺[39m I've finished the review. Summary of where things stand:
+
+  [2m▎[0m [3mEverything is merged except the cloud bench, all in #1235 (3 checkboxes). Whenever you have a moment, please look at
+[0m  [2m▎[0m [3mthe trace and tell me if the numbers match what you saw on the phone.[0m                                               
+
+  Next steps:                                                                                                           
+                                                                                                                      
+  - Rerun the native host tests on the PR head with a clean tree and record the counts in acceptance.md.
+  - Copy the evidence for the last two iterations into the main checkout before removing the worktree.
+
+  1. Merge PR #750 after the review passes and pull main again.
+  2. Build TF 230 with tool/tf_next.py and upload it to TestFlight for the testers.
+
+  [94mlet[39m message = [31m"keep[39m [31mthis[39m [31mline[39m [31mexactly[39m [31mas[39m [31mwritten,[39m [31mincluding[39m   [31mthree[39m [31mspaces"
+[39m  [94mif[39m ok { [94mreturn[39m }
+
+  See [94m]8;id=xb3vu3;https://github.com/example/sample-proj01/pull/750/files#diff-0123456789abcdef0123456789abcdef\https://github.com/example/sample-proj01/pull/750/files#diff-0123456789abcdef0123456789abcdef[39m]8;;\ for the diff.
+
+  中文段落：复制终端里代理的回答时，引用块的竖线和缩进不应该进入剪贴板，长段落应当合并成一行。

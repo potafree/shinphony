@@ -1,0 +1,1027 @@
+{
+  "version": 1,
+  "devices": {
+    "iphone": {
+      "label": "iPhone (comparison)",
+      "udid": "00000000-0000-0000-0000-000000000000",
+      "orientations": ["portrait"]
+    },
+    "ipad": {
+      "label": "iPad (comparison)",
+      "udid": "00000000-0000-0000-0000-000000000000",
+      "orientations": ["portrait", "landscape"]
+    },
+    "duo": {
+      "label": "iPhone Duo",
+      "udid": "00000000-0000-0000-0000-000000000000",
+      "orientations": ["portrait"]
+    }
+  },
+  "domains": [
+    "home",
+    "terminal",
+    "files",
+    "git",
+    "settings",
+    "server",
+    "onboarding",
+    "notify",
+    "migration",
+    "screen"
+  ],
+  "scenes": [
+    {
+      "id": "home-dashboard",
+      "domain": "home",
+      "title": "Home Dashboard",
+      "presentation": "page",
+      "viewControllers": ["HomeUI.HomeListViewController"],
+      "devices": ["iphone", "ipad", "duo"],
+      "demoAlias": "iphone-home"
+    },
+    {
+      "id": "home-dashboard-hc-stale",
+      "domain": "home",
+      "title": "Home Dashboard · <hc> Needs You + Failed + Stale Host",
+      "presentation": "page",
+      "viewControllers": ["HomeUI.HomeListViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "home-empty",
+      "domain": "home",
+      "title": "Empty Home Hero",
+      "presentation": "page",
+      "viewControllers": ["HomeUI.HomeListViewController"],
+      "devices": ["iphone", "ipad", "duo"],
+      "demoAlias": "onboard-empty-home"
+    },
+    {
+      "id": "home-new-session",
+      "domain": "home",
+      "title": "New Session Sheet",
+      "presentation": "sheet",
+      "viewControllers": ["HomeUI.NewSessionViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "home-session-switcher",
+      "domain": "home",
+      "title": "Session Switcher",
+      "presentation": "sheet",
+      "viewControllers": ["HomeUI.SessionSwitcherViewController"],
+      "devices": ["iphone", "ipad", "duo"],
+      "demoAlias": "iphone-sessions"
+    },
+    {
+      "id": "home-session-switcher-nested",
+      "domain": "home",
+      "title": "Session Switcher · Nested Leaf Helpers & Disambiguation",
+      "presentation": "sheet",
+      "viewControllers": ["HomeUI.SessionSwitcherViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "home-connection-details",
+      "domain": "home",
+      "title": "Connection Details · ProxyJump & Secure Enclave",
+      "presentation": "sheet",
+      "viewControllers": ["App.ConnectionDetailsViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "home-herdr-history",
+      "domain": "home",
+      "title": "Herdr Session History Transcript",
+      "presentation": "sheet",
+      "viewControllers": ["App.HerdrHistoryViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-active",
+      "domain": "terminal",
+      "title": "Terminal (Active Session)",
+      "presentation": "page",
+      "viewControllers": ["TerminalScreen.TerminalPageViewController"],
+      "devices": ["iphone", "ipad", "duo"],
+      "demoAlias": "iphone-terminal"
+    },
+    {
+      "id": "terminal-capsule",
+      "domain": "terminal",
+      "title": "Terminal + Needs You Capsule",
+      "presentation": "overlay",
+      "viewControllers": [
+        "TerminalScreen.TerminalPageViewController",
+        "HomeUI.NeedsYouCapsuleViewController"
+      ],
+      "devices": ["iphone", "ipad", "duo"],
+      "demoAlias": "iphone-capsule"
+    },
+    {
+      "id": "terminal-attach",
+      "domain": "terminal",
+      "title": "Terminal Composer + Staged Attachment",
+      "presentation": "page",
+      "viewControllers": ["TerminalScreen.TerminalPageViewController"],
+      "devices": ["iphone", "ipad", "duo"],
+      "demoAlias": "iphone-attach"
+    },
+    {
+      "id": "terminal-voice-preview",
+      "domain": "terminal",
+      "title": "Voice Preview Sheet",
+      "presentation": "sheet",
+      "viewControllers": ["TerminalScreen.VoicePreviewSheetViewController"],
+      "devices": ["iphone", "ipad", "duo"],
+      "demoAlias": "iphone-voice"
+    },
+    {
+      "id": "terminal-attach-picker",
+      "domain": "terminal",
+      "title": "Attachment Picker Sheet",
+      "presentation": "sheet",
+      "viewControllers": ["TerminalScreen.AttachmentPickerSheetViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-attach-quality",
+      "domain": "terminal",
+      "title": "Attachment Quality Sheet",
+      "presentation": "sheet",
+      "viewControllers": ["TerminalScreen.AttachmentQualitySheetViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-attach-preview",
+      "domain": "terminal",
+      "title": "Composer Attachment Preview",
+      "presentation": "modal",
+      "viewControllers": ["TerminalScreen.ComposerAttachmentPreviewViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-image-editor",
+      "domain": "terminal",
+      "title": "Image Annotation Editor",
+      "presentation": "modal",
+      "viewControllers": ["TerminalScreen.ImageEditorViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-command-output-setup",
+      "domain": "terminal",
+      "title": "Command Output Setup",
+      "presentation": "sheet",
+      "viewControllers": ["TerminalScreen.CommandOutputSetupViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-keybar-settings",
+      "domain": "terminal",
+      "title": "Key Bar Settings",
+      "presentation": "page",
+      "viewControllers": ["TerminalScreen.KeyBarSettingsViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-custom-action-editor",
+      "domain": "terminal",
+      "title": "Custom Key Bar Action Editor",
+      "presentation": "sheet",
+      "viewControllers": ["TerminalScreen.CustomActionEditorViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-cleanup-copy",
+      "domain": "terminal",
+      "title": "Clean Up & Copy Panel",
+      "presentation": "sheet",
+      "viewControllers": ["TerminalUI.CleanUpCopyPanelViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-herdr-helpers",
+      "domain": "terminal",
+      "title": "Herdr Helpers Peek",
+      "presentation": "sheet",
+      "viewControllers": ["TerminalScreen.HerdrHelpersViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-hc-history",
+      "domain": "terminal",
+      "title": "hc Lazy History Overlay",
+      "presentation": "page",
+      "viewControllers": ["TerminalScreen.HcHistoryViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-switcher-card",
+      "domain": "terminal",
+      "title": "Quick Switcher Card (S1+ Button Origin)",
+      "presentation": "overlay",
+      "viewControllers": ["HomeUI.QuickSwitcherRailOverlayController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-switcher-card-single",
+      "domain": "terminal",
+      "title": "Quick Switcher Card · Single Session (D5)",
+      "presentation": "overlay",
+      "viewControllers": ["HomeUI.QuickSwitcherRailOverlayController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-hc-inspect-sheet",
+      "domain": "terminal",
+      "title": "Read <hc> Message Sheet",
+      "presentation": "sheet",
+      "viewControllers": ["TerminalScreen.HcMessageInspectSheet"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-herdr-orientation",
+      "domain": "terminal",
+      "title": "Helper Context & Mini-Tree",
+      "presentation": "sheet",
+      "viewControllers": ["TerminalScreen.HerdrOrientationPopoverController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-tool-host-banner",
+      "domain": "terminal",
+      "title": "Tool Host · Federated Peer Banner (#958)",
+      "presentation": "page",
+      "viewControllers": ["App.AppM5ToolHostViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-leaf-lineage",
+      "domain": "terminal",
+      "title": "Terminal · Leaf-Helper Lineage & Blocked Dot",
+      "presentation": "page",
+      "viewControllers": ["TerminalScreen.TerminalPageViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-voice-preview-rewritten",
+      "domain": "terminal",
+      "title": "Voice Preview · Rewritten Diff & Note",
+      "presentation": "sheet",
+      "viewControllers": ["TerminalScreen.VoicePreviewSheetViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-attach-states",
+      "domain": "terminal",
+      "title": "Terminal Composer · Uploading / Ready / Failed Chips",
+      "presentation": "page",
+      "viewControllers": ["TerminalScreen.TerminalPageViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-herdr-helpers-hc-scrolled",
+      "domain": "terminal",
+      "title": "Herdr Helpers · <hc> Header & Scrolled-Up Latest Pill",
+      "presentation": "sheet",
+      "viewControllers": ["TerminalScreen.HerdrHelpersViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "terminal-keybar-settings-pinned-full",
+      "domain": "terminal",
+      "title": "Key Bar Settings · 3 Pinned Cap & Custom Actions",
+      "presentation": "page",
+      "viewControllers": ["TerminalScreen.KeyBarSettingsViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "files-browser",
+      "domain": "files",
+      "title": "Files Browser",
+      "presentation": "page",
+      "viewControllers": ["FilesUI.FileBrowserViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "files-rename",
+      "domain": "files",
+      "title": "Rename File Sheet",
+      "presentation": "sheet",
+      "viewControllers": ["FilesUI.FileBrowserRenameViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "files-create",
+      "domain": "files",
+      "title": "Create File / Folder Sheet",
+      "presentation": "sheet",
+      "viewControllers": ["FilesUI.FileBrowserCreateViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "files-directory-picker",
+      "domain": "files",
+      "title": "Remote Directory Picker",
+      "presentation": "sheet",
+      "viewControllers": ["FilesUI.DirectoryPickerViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "files-preview",
+      "domain": "files",
+      "title": "File Preview",
+      "presentation": "page",
+      "viewControllers": ["FilesUI.FilePreviewViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "files-editor",
+      "domain": "files",
+      "title": "File Editor",
+      "presentation": "page",
+      "viewControllers": ["FilesUI.FilePreviewEditorViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "files-mermaid-fullscreen",
+      "domain": "files",
+      "title": "Mermaid Fullscreen Viewer",
+      "presentation": "modal",
+      "viewControllers": ["FilesUI.MermaidFullscreenViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "files-preview-markdown-rich",
+      "domain": "files",
+      "title": "File Preview · Kitchen-Sink Markdown + Tables + Callouts + 2 Mermaid",
+      "presentation": "page",
+      "viewControllers": ["FilesUI.FilePreviewViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "files-preview-markdown-mermaid-err",
+      "domain": "files",
+      "title": "File Preview · Malformed Mermaid Fallback",
+      "presentation": "page",
+      "viewControllers": ["FilesUI.FilePreviewViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "files-preview-image",
+      "domain": "files",
+      "title": "File Preview · Synthetic PNG Image",
+      "presentation": "page",
+      "viewControllers": ["FilesUI.FilePreviewViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "files-preview-pdf-placeholder",
+      "domain": "files",
+      "title": "File Preview · PDF Open Locally Card",
+      "presentation": "page",
+      "viewControllers": ["FilesUI.FilePreviewViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "files-preview-error-notfound",
+      "domain": "files",
+      "title": "File Preview · Missing File Error State",
+      "presentation": "page",
+      "viewControllers": ["FilesUI.FilePreviewViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "files-preview-code-line-highlight",
+      "domain": "files",
+      "title": "File Preview · Highlighted Target Line (#958)",
+      "presentation": "page",
+      "viewControllers": ["FilesUI.FilePreviewViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "files-browser-rich",
+      "domain": "files",
+      "title": "Files Browser · Mixed Types, Dotfiles & Long Name",
+      "presentation": "page",
+      "viewControllers": ["FilesUI.FileBrowserViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "git-workspace",
+      "domain": "git",
+      "title": "Git Workspace & Diff",
+      "presentation": "page",
+      "viewControllers": ["GitUI.GitWorkspaceViewController"],
+      "devices": ["iphone", "ipad", "duo"],
+      "demoAlias": "ipad-git"
+    },
+    {
+      "id": "git-workspace-diff-rich",
+      "domain": "git",
+      "title": "Git Workspace · Multi-Status Changes & Multi-Hunk Diff",
+      "presentation": "page",
+      "viewControllers": ["GitUI.GitWorkspaceViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "git-workspace-history",
+      "domain": "git",
+      "title": "Git Workspace · Commit History & Commit Detail",
+      "presentation": "page",
+      "viewControllers": ["GitUI.GitWorkspaceViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "git-workspace-clean",
+      "domain": "git",
+      "title": "Git Workspace · Clean Working Tree",
+      "presentation": "page",
+      "viewControllers": ["GitUI.GitWorkspaceViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-root",
+      "domain": "settings",
+      "title": "Settings Root",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.SettingsRootViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-appearance",
+      "domain": "settings",
+      "title": "Appearance Settings",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.AppearanceViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-language",
+      "domain": "settings",
+      "title": "Language Settings",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.LanguageSettingsViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-home-layout",
+      "domain": "settings",
+      "title": "Home Layout Settings",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.HomeLayoutViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-terminal",
+      "domain": "settings",
+      "title": "Terminal Settings",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.TerminalSettingsViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-terminal-font",
+      "domain": "settings",
+      "title": "Terminal Font Picker",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.TerminalFontPickerViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-terminal-palette",
+      "domain": "settings",
+      "title": "Terminal Palette Picker",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.TerminalPalettePickerViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-terminal-framerate",
+      "domain": "settings",
+      "title": "Terminal Frame Rate Picker",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.TerminalFrameRatePickerViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-voice",
+      "domain": "settings",
+      "title": "Voice Settings",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.VoiceSettingsViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-notifications",
+      "domain": "settings",
+      "title": "Notifications Settings",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.NotificationsViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-notification-host",
+      "domain": "settings",
+      "title": "Notification Host Detail",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.NotificationHostViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-notification-preview",
+      "domain": "settings",
+      "title": "Notification Preview Picker",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.NotificationPreviewPickerViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-keepalive",
+      "domain": "settings",
+      "title": "Background Keep-Alive",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.BackgroundKeepAliveViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-security",
+      "domain": "settings",
+      "title": "Security Settings",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.SecurityViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-biometric-policy",
+      "domain": "settings",
+      "title": "Biometric Policy",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.BiometricPolicyViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-security-choice",
+      "domain": "settings",
+      "title": "Security Choice Picker",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.SecurityChoiceViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-preview-preference",
+      "domain": "settings",
+      "title": "Lock Screen Preview Preference",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.PreviewPreferenceViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-hook-host",
+      "domain": "settings",
+      "title": "Hook Host Status",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.HookHostViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-paired-devices",
+      "domain": "settings",
+      "title": "Paired Devices",
+      "presentation": "sheet",
+      "viewControllers": ["SettingsUI.PairedDevicesViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-phone-settings",
+      "domain": "settings",
+      "title": "Phone Settings",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.PhoneSettingsViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-server-info",
+      "domain": "settings",
+      "title": "Server Info",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.ServerInfoViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-host-monitor",
+      "domain": "settings",
+      "title": "Host Monitor",
+      "presentation": "sheet",
+      "viewControllers": ["SettingsUI.HostMonitorViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-support-diagnostics",
+      "domain": "settings",
+      "title": "Support & Diagnostics",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.SupportDiagnosticsViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-help-privacy",
+      "domain": "settings",
+      "title": "Help & Privacy",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.HelpAndPrivacyViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-licences",
+      "domain": "settings",
+      "title": "Open-Source Licences",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.LicencesViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "settings-licence-detail",
+      "domain": "settings",
+      "title": "Licence Detail",
+      "presentation": "page",
+      "viewControllers": ["SettingsUI.LicenceDetailViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-editor",
+      "domain": "server",
+      "title": "Server Editor",
+      "presentation": "sheet",
+      "viewControllers": ["ServerUI.ServerEditorViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-jump-host",
+      "domain": "server",
+      "title": "Jump Host Editor",
+      "presentation": "page",
+      "viewControllers": ["ServerUI.JumpHostEditorViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-delete",
+      "domain": "server",
+      "title": "Delete Computer Confirmation",
+      "presentation": "sheet",
+      "viewControllers": ["ServerUI.DeleteComputerViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-connection-failure",
+      "domain": "server",
+      "title": "Connection Failure Sheet",
+      "presentation": "sheet",
+      "viewControllers": ["ServerUI.ConnectionFailureViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-diagnostics-summary",
+      "domain": "server",
+      "title": "Connection Diagnostics Summary",
+      "presentation": "sheet",
+      "viewControllers": ["ServerUI.DiagnosticsSummaryViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-browser-fallback",
+      "domain": "server",
+      "title": "Browser Fallback Sheet",
+      "presentation": "sheet",
+      "viewControllers": ["ServerUI.BrowserFallbackViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-device-keys",
+      "domain": "server",
+      "title": "Device SSH Keys List",
+      "presentation": "page",
+      "viewControllers": ["ServerUI.DeviceKeyListViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-device-key-detail",
+      "domain": "server",
+      "title": "Device SSH Key Detail",
+      "presentation": "page",
+      "viewControllers": ["ServerUI.DeviceKeyDetailViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-host-key-setup",
+      "domain": "server",
+      "title": "Host Key Setup",
+      "presentation": "page",
+      "viewControllers": ["ServerUI.HostKeySetupViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-key-import",
+      "domain": "server",
+      "title": "Import SSH Key",
+      "presentation": "sheet",
+      "viewControllers": ["ServerUI.KeyImportViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-public-key",
+      "domain": "server",
+      "title": "Public Key Export",
+      "presentation": "sheet",
+      "viewControllers": ["ServerUI.PublicKeyViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-host-key-confirm",
+      "domain": "server",
+      "title": "Host Key Confirmation",
+      "presentation": "sheet",
+      "viewControllers": ["ServerUI.HostKeyConfirmationViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-host-key-changed",
+      "domain": "server",
+      "title": "Host Key Changed · High-Severity Refusal",
+      "presentation": "sheet",
+      "viewControllers": ["ServerUI.HostKeyConfirmationViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-known-hosts",
+      "domain": "server",
+      "title": "Known Hosts",
+      "presentation": "page",
+      "viewControllers": ["ServerUI.KnownHostsViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-password-entry",
+      "domain": "server",
+      "title": "SSH Password Entry",
+      "presentation": "sheet",
+      "viewControllers": ["ServerUI.PasswordEntryViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "server-keyboard-interactive",
+      "domain": "server",
+      "title": "Keyboard-Interactive Auth",
+      "presentation": "sheet",
+      "viewControllers": ["ServerUI.KeyboardInteractiveViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "onboarding-start",
+      "domain": "onboarding",
+      "title": "Onboarding Start",
+      "presentation": "page",
+      "viewControllers": ["OnboardingUI.OnboardingStartViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "onboarding-pairing-install",
+      "domain": "onboarding",
+      "title": "Pairing Step 1: Install Hook",
+      "presentation": "sheet",
+      "viewControllers": ["OnboardingUI.PairingInstallViewController"],
+      "devices": ["iphone", "ipad", "duo"],
+      "demoAlias": "iphone-pairing"
+    },
+    {
+      "id": "onboarding-pairing-paste",
+      "domain": "onboarding",
+      "title": "Pairing Step 2: Paste / Pick Link",
+      "presentation": "sheet",
+      "viewControllers": ["OnboardingUI.PairingPastePickViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "onboarding-pairing-confirm",
+      "domain": "onboarding",
+      "title": "Pairing Step 3: Confirm Computer",
+      "presentation": "sheet",
+      "viewControllers": ["OnboardingUI.PairingConfirmViewController"],
+      "devices": ["iphone", "ipad", "duo"],
+      "demoAlias": "onboard-confirm"
+    },
+    {
+      "id": "onboarding-pairing-sas",
+      "domain": "onboarding",
+      "title": "Pairing Step 3b: Verify SAS Code",
+      "presentation": "sheet",
+      "viewControllers": ["OnboardingUI.PairingConfirmViewController"],
+      "devices": ["iphone", "ipad", "duo"],
+      "demoAlias": "onboard-pair-code"
+    },
+    {
+      "id": "onboarding-pairing-connected",
+      "domain": "onboarding",
+      "title": "Pairing Step 4: Computer Connected",
+      "presentation": "sheet",
+      "viewControllers": ["OnboardingUI.PairingConnectedViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "onboarding-pairing-notify-handoff",
+      "domain": "onboarding",
+      "title": "Pairing Notification Handoff",
+      "presentation": "sheet",
+      "viewControllers": ["OnboardingUI.PairingNotificationHandoffViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "onboarding-connected-sheet",
+      "domain": "onboarding",
+      "title": "Connected Sheet",
+      "presentation": "sheet",
+      "viewControllers": ["OnboardingUI.ConnectedSheetViewController"],
+      "devices": ["iphone", "ipad", "duo"],
+      "demoAlias": "onboard-connected"
+    },
+    {
+      "id": "onboarding-openssh-import",
+      "domain": "onboarding",
+      "title": "OpenSSH Config Import",
+      "presentation": "sheet",
+      "viewControllers": ["OnboardingUI.OpenSshImportViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "notify-permission-prompt",
+      "domain": "notify",
+      "title": "Notification Permission Prompt",
+      "presentation": "sheet",
+      "viewControllers": ["NotifyUI.NotificationPermissionPromptViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "notify-question-panel",
+      "domain": "notify",
+      "title": "Agent Question Panel",
+      "presentation": "sheet",
+      "viewControllers": ["NotifyUI.QuestionPanelViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "notify-question-panel-multiple-states",
+      "domain": "notify",
+      "title": "Agent Question Panel · Multiple Questions & Connecting",
+      "presentation": "sheet",
+      "viewControllers": ["NotifyUI.QuestionPanelViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "migration-recovery-list",
+      "domain": "migration",
+      "title": "Migration Recovery List",
+      "presentation": "page",
+      "viewControllers": ["MigrationUI.MigrationRecoveryListViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "migration-unreadable",
+      "domain": "migration",
+      "title": "Migration Unreadable Store",
+      "presentation": "page",
+      "viewControllers": ["MigrationUI.MigrationUnreadableViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "screen-live-toolbar",
+      "domain": "screen",
+      "title": "Remote Screen · Live + Toolbar",
+      "presentation": "page",
+      "viewControllers": ["ScreenUI.ScreenViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "screen-live-keystrip-keyboard",
+      "domain": "screen",
+      "title": "Remote Screen · Key Strip + Keyboard",
+      "presentation": "page",
+      "viewControllers": ["ScreenUI.ScreenViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "screen-zoom-region-magnifier",
+      "domain": "screen",
+      "title": "Remote Screen · Region HD Zoom + Magnifier",
+      "presentation": "page",
+      "viewControllers": ["ScreenUI.ScreenViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "screen-connecting-reconnecting",
+      "domain": "screen",
+      "title": "Remote Screen · Connecting",
+      "presentation": "page",
+      "viewControllers": ["ScreenUI.ScreenViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "screen-error-disconnected",
+      "domain": "screen",
+      "title": "Remote Screen · Error + Reconnect",
+      "presentation": "page",
+      "viewControllers": ["ScreenUI.ScreenViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "screen-desktop-locked-and-input-blocked",
+      "domain": "screen",
+      "title": "Remote Screen · Locked Desktop + Input Blocked",
+      "presentation": "page",
+      "viewControllers": ["ScreenUI.ScreenViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "screen-host-status-ready",
+      "domain": "screen",
+      "title": "Host Status · Ready (Linux Portal)",
+      "presentation": "sheet",
+      "viewControllers": ["ScreenUI.ScreenHostStatusViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    },
+    {
+      "id": "screen-host-status-setup-gap",
+      "domain": "screen",
+      "title": "Host Status · Setup Gap (Headless / Grants)",
+      "presentation": "sheet",
+      "viewControllers": ["ScreenUI.ScreenHostStatusViewController"],
+      "devices": ["iphone", "ipad", "duo"]
+    }
+  ],
+  "exemptions": [
+    {
+      "viewController": "AppShell.ShellRootViewController",
+      "reason": "Root container shell (UISplitViewController / UINavigationController wrapper); rendered as host chrome in split scenes."
+    },
+    {
+      "viewController": "AppShell.ShellListViewController",
+      "reason": "Legacy fallback entry list inside ShellRootViewController (internal init; superseded in production by HomeListViewController)."
+    },
+    {
+      "viewController": "AppShell.ShellTerminalPageViewController",
+      "reason": "Low-level AppShell terminal wrapper container superseded in production by TerminalPageViewController."
+    },
+    {
+      "viewController": "TerminalUI.TerminalViewController",
+      "reason": "Embedded Metal terminal view wrapper hosted inside TerminalPageViewController (covered by terminal-active, terminal-capsule, terminal-attach)."
+    },
+    {
+      "viewController": "TerminalScreen.AttachmentSheetViewController",
+      "reason": "Abstract attachment sheet superclass inherited by AttachmentPickerSheetViewController and AttachmentQualitySheetViewController."
+    },
+    {
+      "viewController": "TerminalScreen.TerminalToolPlaceholderViewController",
+      "reason": "Internal fallback placeholder for unconfigured terminal tools (PlaceholderToolProvider); not a shipping screen."
+    },
+    {
+      "viewController": "SettingsUI.SettingsListViewController",
+      "reason": "Abstract inset-grouped table base class inherited by SettingsUI pages; never presented directly."
+    },
+    {
+      "viewController": "SettingsUI.SettingsPlaceholderViewController",
+      "reason": "Development placeholder for unimplemented settings routes; never presented in production."
+    },
+    {
+      "viewController": "OnboardingUI.PairingFlowViewController",
+      "reason": "UINavigationController coordinator shell for pairing; each step view controller is mapped individually."
+    },
+    {
+      "viewController": "OnboardingUI.PairingScanViewController",
+      "reason": "Hardware camera / VisionKit DataScannerViewController system bridge; unavailable on iOS Simulator (paste/pick fallback is mapped)."
+    },
+    {
+      "viewController": "App.AppSheet",
+      "reason": "Internal UINavigationController modal helper wrapper in AppPrompts.swift; never a standalone screen."
+    },
+    {
+      "viewController": "AppShell.ShellNavigationController",
+      "reason": "Edge-swipe and iOS 26 content-pop UINavigationController wrapper; rendered as navigation chrome across pushed scenes."
+    },
+    {
+      "viewController": "AppShell.ShellBlankContentViewController",
+      "reason": "Empty split-view fallback placeholder inside AppShell; never presented as a user-facing screen."
+    },
+    {
+      "viewController": "HostRender.ControlsViewController",
+      "reason": "Internal HostRender reference fixture for host test verification; never shipped in the app."
+    },
+    {
+      "viewController": "HostRender.GroupedListViewController",
+      "reason": "Internal HostRender reference fixture for host test verification; never shipped in the app."
+    },
+    {
+      "viewController": "HostRender.TextRolesViewController",
+      "reason": "Internal HostRender reference fixture for host test verification; never shipped in the app."
+    }
+  ]
+}

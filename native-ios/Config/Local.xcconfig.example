@@ -1,0 +1,11 @@
+// Optional local signing override for physical device builds.
+// Copy this file to `native-ios/Config/Local.xcconfig` (git-ignored) and set
+// your own Apple Developer Team ID and custom bundle identifier.
+//
+// Per TRADEMARKS.md, do not distribute builds using `net.potafree.*` bundle
+// identifiers. Unsigned Simulator builds (`CODE_SIGNING_ALLOWED=NO`) do not
+// need this file.
+//
+// DEVELOPMENT_TEAM = YOUR_TEAM_ID
+// SHIN_APP_BUNDLE_ID = com.example.shinphony
+// SHIN_SHARED_KEYCHAIN_GROUP = $(SHIN_APP_BUNDLE_ID).shared

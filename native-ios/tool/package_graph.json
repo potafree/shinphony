@@ -1,0 +1,499 @@
+{
+  "schema": "shinphony.package-graph.v1",
+  "source": "docs/maps/FEATURE_MAP.md",
+  "binary_exempt_ui": [
+    "TerminalScreen",
+    "TerminalUI"
+  ],
+  "external": {
+    "RemoteScreen": "apple/RemoteScreen"
+  },
+  "packages": {
+    "ShinKit": {
+      "state": "exists",
+      "task": "NR-93",
+      "kind": "contract",
+      "purpose": "Shared protocols and small value types; `ShinKitTesting` holds the shared fakes",
+      "allowed": []
+    },
+    "ShinL10n": {
+      "state": "exists",
+      "task": "Issue-906",
+      "kind": "logic",
+      "purpose": "Centralized String Catalog (.xcstrings), typed L10n namespace, runtime language switching, and keyboard context identifiers",
+      "allowed": []
+    },
+    "GhosttyVT": {
+      "state": "exists",
+      "kind": "binary",
+      "purpose": "libghostty-vt XCFramework",
+      "allowed": []
+    },
+    "ShinSSH": {
+      "state": "exists",
+      "kind": "binary",
+      "purpose": "libssh2 + OpenSSL, sessions, channels, SFTP, forwarding",
+      "allowed": []
+    },
+    "RexSnapshot": {
+      "state": "exists",
+      "kind": "binary",
+      "purpose": "Rex snapshot decoder (XCFramework + C shim)",
+      "allowed": [
+        "GhosttyVT",
+        "Sessions"
+      ]
+    },
+    "TerminalCore": {
+      "state": "exists",
+      "kind": "logic",
+      "purpose": "Swift wrapper over libghostty-vt",
+      "allowed": [
+        "GhosttyVT"
+      ]
+    },
+    "TerminalRenderer": {
+      "state": "exists",
+      "kind": "logic",
+      "purpose": "Metal renderer, glyph atlas, fonts, themes",
+      "allowed": [
+        "ShinDesign",
+        "ShinModels",
+        "TerminalCore"
+      ]
+    },
+    "ShinModels": {
+      "state": "exists",
+      "kind": "logic",
+      "purpose": "Persisted and shared models, tolerant coding",
+      "allowed": [
+        "ShinKit",
+        "ShinL10n"
+      ]
+    },
+    "ShinStore": {
+      "state": "exists",
+      "kind": "logic",
+      "purpose": "UserDefaults and Keychain storage, migration reads",
+      "allowed": [
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels"
+      ]
+    },
+    "Inventory": {
+      "state": "exists",
+      "kind": "logic",
+      "purpose": "Inventory parsing, merge, order, tree, row lifecycle",
+      "allowed": [
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels"
+      ]
+    },
+    "Sessions": {
+      "state": "exists",
+      "kind": "logic",
+      "purpose": "Terminal sources: hc, Rex, tmux, sideband, replay",
+      "allowed": [
+        "ShinHcFormat",
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels",
+        "ShinMosh",
+        "ShinSSH",
+        "TerminalCore"
+      ]
+    },
+    "ShinTrace": {
+      "state": "exists",
+      "task": "NR-43",
+      "kind": "logic",
+      "purpose": "TapTrace recording, export, replay bundles",
+      "allowed": [
+        "ShinKit",
+        "ShinModels",
+        "ShinStore"
+      ]
+    },
+    "ShinAuth": {
+      "state": "exists",
+      "task": "NR-12",
+      "kind": "logic",
+      "purpose": "Device key, protected password, Face ID call and policy",
+      "allowed": [
+        "ShinKit",
+        "ShinModels",
+        "ShinStore"
+      ]
+    },
+    "ShinShared": {
+      "state": "exists",
+      "task": "NR-13",
+      "kind": "logic",
+      "purpose": "Notification crypto, Live Activity, compression, speech",
+      "allowed": [
+        "ShinKit"
+      ]
+    },
+    "ShinConnect": {
+      "state": "exists",
+      "task": "NR-26",
+      "kind": "logic",
+      "purpose": "Jump chain, failure classes, host key trust, ensure-connected",
+      "allowed": [
+        "ShinKit",
+        "ShinModels",
+        "ShinSSH",
+        "ShinStore",
+        "ShinTrace"
+      ]
+    },
+    "ShinPlatform": {
+      "state": "exists",
+      "task": "NR-29",
+      "kind": "logic",
+      "purpose": "Local network probe, background keep-alive",
+      "allowed": [
+        "ShinKit"
+      ]
+    },
+    "ShinRouting": {
+      "state": "exists",
+      "kind": "logic",
+      "purpose": "The one routing decision (notification, link, row)",
+      "allowed": [
+        "Inventory",
+        "ShinKit",
+        "ShinModels"
+      ]
+    },
+    "AppCore": {
+      "state": "exists",
+      "task": "NR-41",
+      "kind": "logic",
+      "purpose": "Session registry, lifecycle, home reads, migration read",
+      "allowed": [
+        "Inventory",
+        "Sessions",
+        "ShinConnect",
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels",
+        "ShinPlatform",
+        "ShinRouting",
+        "ShinStore",
+        "ShinTrace"
+      ]
+    },
+    "ShinFiles": {
+      "state": "exists",
+      "task": "NR-73a",
+      "kind": "logic",
+      "purpose": "Remote listing, paths, atomic write, transfers, attachments",
+      "allowed": [
+        "Sessions",
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels",
+        "ShinSSH",
+        "ShinShared"
+      ]
+    },
+    "ShinPairing": {
+      "state": "exists",
+      "task": "NR-57",
+      "kind": "logic",
+      "purpose": "Pairing protocol, key install and revoke, Hook checks",
+      "allowed": [
+        "ShinAuth",
+        "ShinConnect",
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels",
+        "ShinSSH",
+        "ShinStore",
+        "ShinTrace"
+      ]
+    },
+    "ShinNotify": {
+      "state": "exists",
+      "task": "NR-64",
+      "kind": "logic",
+      "purpose": "Push registration, relay client, presence",
+      "allowed": [
+        "Inventory",
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels",
+        "ShinShared",
+        "ShinStore",
+        "ShinTrace"
+      ]
+    },
+    "ShinVoice": {
+      "state": "exists",
+      "task": "NR-53a",
+      "kind": "logic",
+      "purpose": "Apple recognition, cloud client, post-processing",
+      "allowed": [
+        "ShinKit",
+        "ShinModels",
+        "ShinShared"
+      ]
+    },
+    "ShinGit": {
+      "state": "exists",
+      "task": "NR-75",
+      "kind": "logic",
+      "purpose": "Git models, parsers, quoting and commands over the NR-36 persistent channel",
+      "allowed": [
+        "Sessions",
+        "ShinKit",
+        "ShinModels"
+      ]
+    },
+    "ShinMosh": {
+      "state": "exists",
+      "task": "NR-85",
+      "kind": "logic",
+      "purpose": "Mosh wire format and session",
+      "allowed": [
+        "ShinKit"
+      ]
+    },
+    "ShinDesign": {
+      "state": "exists",
+      "kind": "ui",
+      "purpose": "Tokens, themes, own component layer",
+      "allowed": [
+        "HostRender",
+        "ShinL10n"
+      ]
+    },
+    "AppShell": {
+      "state": "exists",
+      "task": "NR-44",
+      "kind": "ui",
+      "purpose": "App shell: scene layout, split view, theme switch, scene restoration, fold geometry, lifecycle phase",
+      "allowed": [
+        "HostRender",
+        "ShinDesign",
+        "ShinKit",
+        "ShinL10n"
+      ]
+    },
+    "TerminalUI": {
+      "state": "exists",
+      "kind": "ui",
+      "purpose": "Terminal view: scroll, text input, selection, keys",
+      "allowed": [
+        "HostRender",
+        "ShinDesign",
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels",
+        "TerminalCore",
+        "TerminalRenderer"
+      ]
+    },
+    "TerminalScreen": {
+      "state": "exists",
+      "task": "NR-49",
+      "kind": "ui",
+      "purpose": "Terminal page, key bar, composer, attachments, voice entry",
+      "allowed": [
+        "AppCore",
+        "HostRender",
+        "Sessions",
+        "ShinDesign",
+        "ShinFiles",
+        "ShinHcFormat",
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels",
+        "ShinStore",
+        "ShinVoice",
+        "TerminalCore",
+        "TerminalRenderer",
+        "TerminalUI"
+      ]
+    },
+    "HomeUI": {
+      "state": "exists",
+      "task": "NR-45",
+      "kind": "ui",
+      "purpose": "One list, switcher, capsule, new-session panel",
+      "allowed": [
+        "AppCore",
+        "FilesUI",
+        "HostRender",
+        "Inventory",
+        "Sessions",
+        "ShinDesign",
+        "ShinHcFormat",
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels"
+      ]
+    },
+    "ServerUI": {
+      "state": "exists",
+      "task": "NR-54",
+      "kind": "ui",
+      "purpose": "Server editor, host key and password pages, keys, failure page",
+      "allowed": [
+        "HostRender",
+        "ShinAuth",
+        "ShinConnect",
+        "ShinDesign",
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels",
+        "ShinStore"
+      ]
+    },
+    "SettingsUI": {
+      "state": "exists",
+      "task": "NR-69a",
+      "kind": "ui",
+      "purpose": "Settings pages",
+      "allowed": [
+        "HostRender",
+        "ShinAuth",
+        "ShinDesign",
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels",
+        "ShinNotify",
+        "ShinPairing",
+        "ShinPlatform",
+        "ShinStore",
+        "ShinTrace",
+        "ShinVoice"
+      ]
+    },
+    "ShinMarkdown": {
+      "state": "exists",
+      "task": "967",
+      "kind": "logic",
+      "purpose": "Markdown to typed document model (vendored md4c, no UIKit or WebKit)",
+      "allowed": []
+    },
+    "FilesUI": {
+      "state": "exists",
+      "task": "NR-101",
+      "kind": "ui",
+      "purpose": "Directory picker, browser, preview, editor",
+      "allowed": [
+        "HostRender",
+        "ShinDesign",
+        "ShinFiles",
+        "ShinKit",
+        "ShinL10n",
+        "ShinMarkdown",
+        "ShinModels"
+      ]
+    },
+    "OnboardingUI": {
+      "state": "exists",
+      "task": "NR-62",
+      "kind": "ui",
+      "purpose": "Pairing pages, empty home, getting started",
+      "allowed": [
+        "HostRender",
+        "Inventory",
+        "ShinDesign",
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels",
+        "ShinPairing",
+        "ShinStore"
+      ]
+    },
+    "NotifyUI": {
+      "state": "exists",
+      "task": "NR-67",
+      "kind": "ui",
+      "purpose": "Notification tap execution, question panel",
+      "allowed": [
+        "AppCore",
+        "HostRender",
+        "Inventory",
+        "ShinDesign",
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels",
+        "ShinNotify",
+        "ShinRouting"
+      ]
+    },
+    "GitUI": {
+      "state": "exists",
+      "task": "NR-75",
+      "kind": "ui",
+      "purpose": "Git workspace: Changes/History rows, diff and commit detail, root switching",
+      "allowed": [
+        "HostRender",
+        "ShinDesign",
+        "ShinGit",
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels"
+      ]
+    },
+    "MigrationUI": {
+      "state": "exists",
+      "task": "NR-79",
+      "kind": "ui",
+      "purpose": "\"Could not read\" pages of the first launch",
+      "allowed": [
+        "AppCore",
+        "HostRender",
+        "ShinDesign",
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels",
+        "ShinStore"
+      ]
+    },
+    "ScreenUI": {
+      "state": "exists",
+      "task": "NR-87",
+      "kind": "ui",
+      "purpose": "Screen session and video view",
+      "allowed": [
+        "HostRender",
+        "RemoteScreen",
+        "ShinDesign",
+        "ShinKit",
+        "ShinL10n",
+        "ShinModels"
+      ]
+    },
+    "HostRender": {
+      "state": "exists",
+      "task": "NR-03",
+      "kind": "support",
+      "purpose": "UIKit host tests and PNG renders on Mac Catalyst",
+      "allowed": []
+    },
+    "Bench": {
+      "state": "exists",
+      "kind": "support",
+      "purpose": "Benchmark scenarios",
+      "allowed": [
+        "Sessions",
+        "TerminalCore",
+        "TerminalRenderer"
+      ]
+    },
+    "ShinHcFormat": {
+      "state": "exists",
+      "task": "996-1C",
+      "kind": "logic",
+      "purpose": "Portable bounded HC message display parser and formatter",
+      "allowed": []
+    }
+  }
+}

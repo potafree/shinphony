@@ -1,0 +1,5 @@
+// Extension-local Clang module: the C implementation is compiled into each appex.
+module CHcMessage {
+    header "../../../Packages/ShinHcFormat/Sources/CHcMessage/include/chc_message.h"
+    export *
+}

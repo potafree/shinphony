@@ -1,0 +1,20 @@
+{
+  "source": "ShinphonyHook server/live-activity.mjs privateActivityContent: a private event with a sealed route",
+  "attributes": {
+    "hostId": "devbox"
+  },
+  "contentState": {
+    "status": "attention",
+    "state": "attention",
+    "hostRef": "WBi3H4ssf9hb7_cJb6yMMn",
+    "startedAt": 1794000000,
+    "updatedAt": 1794000000,
+    "eventId": "sealed-route",
+    "route": {
+      "v": 1,
+      "epk": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+      "n": "AwMDAwMDAwMDAwMD",
+      "ct": "CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJ"
+    }
+  }
+}

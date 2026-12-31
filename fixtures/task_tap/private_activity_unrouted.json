@@ -1,0 +1,14 @@
+{
+  "source": "ShinphonyHook server/live-activity.mjs privateActivityContent: a private event with no route",
+  "attributes": {
+    "hostId": "devbox"
+  },
+  "contentState": {
+    "status": "completed",
+    "state": "completed",
+    "hostRef": "WBi3H4ssf9hb7_cJb6yMMn",
+    "startedAt": 1794000000,
+    "updatedAt": 1794000000,
+    "eventId": "sealed-plain"
+  }
+}

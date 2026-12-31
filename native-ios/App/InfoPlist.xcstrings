@@ -1,0 +1,324 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanne oder fotografiere einen Shinphony-Kopplungscode auf deinem Computer. Das Bild wird auf diesem Gerät ausgewertet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan or photograph a Shinphony pairing code on your computer. The image is decoded on this device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escanea o fotografía un código de vinculación de Shinphony en tu equipo. La imagen se descodifica en este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scannez ou photographiez un code d’association Shinphony sur votre ordinateur. L’image est décodée sur cet appareil."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コンピュータに表示された Shinphony のペアリングコードをスキャンまたは撮影します。画像はこのデバイス上でデコードされます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "컴퓨터에 표시된 Shinphony 페어링 코드를 스캔하거나 촬영합니다. 이미지는 이 기기에서 디코딩됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描或拍摄电脑上的 Shinphony 配对码。图像在本设备上解码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "掃描或拍攝電腦上的 Shinphony 配對碼。影像會在此裝置上解碼。"
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony verwendet Face ID, um gerätegebundene SSH-Schlüssel freizugeben und optional importierte private Schlüssel zu schützen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony uses Face ID to authorize device-bound SSH keys and optionally protect imported private keys."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony usa Face ID para autorizar claves SSH vinculadas al dispositivo y, opcionalmente, proteger las claves privadas importadas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony utilise Face ID pour autoriser les clés SSH liées à l’appareil et, en option, protéger les clés privées importées."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony は Face ID を使って、デバイスに紐づいた SSH 鍵を承認し、必要に応じて読み込んだ秘密鍵を保護します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony는 Face ID를 사용하여 기기에 연결된 SSH 키를 승인하고, 선택적으로 가져온 개인 키를 보호합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony 使用面容 ID 授权绑定设备的 SSH 密钥，并可选择保护导入的私钥。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony 使用 Face ID 授權綁定裝置的 SSH 金鑰，並可選擇保護匯入的私密金鑰。"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony verbindet sich im lokalen Netzwerk per SSH, SFTP, Git und Mosh mit deinen Servern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony connects to your servers over SSH, SFTP, Git, and Mosh on the local network."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony se conecta a tus servidores por SSH, SFTP, Git y Mosh en la red local."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony se connecte à vos serveurs via SSH, SFTP, Git et Mosh sur le réseau local."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony はローカルネットワーク上で SSH、SFTP、Git、Mosh を使ってサーバに接続します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony는 로컬 네트워크에서 SSH, SFTP, Git, Mosh로 서버에 연결합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony 通过本地网络使用 SSH、SFTP、Git 和 Mosh 连接你的服务器。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony 透過區域網路使用 SSH、SFTP、Git 與 Mosh 連線到你的伺服器。"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony nimmt deine Stimme nur auf, während du das Mikrofon hältst oder einschaltest, um sie in Text für dein Terminal umzuwandeln."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony records your voice only while you hold or toggle the microphone, to turn it into text for your terminal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony solo graba tu voz mientras mantienes pulsado o activas el micrófono, para convertirla en texto para tu terminal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony n’enregistre votre voix que lorsque vous maintenez ou activez le micro, pour la convertir en texte dans votre terminal."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony は、マイクを長押しまたはオンにしている間だけ音声を録音し、ターミナル用のテキストに変換します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony는 마이크를 길게 누르거나 켠 동안에만 음성을 녹음하여 터미널용 텍스트로 변환합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony 只在你按住或打开麦克风时录音，用于把语音转成终端里的文字。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony 只在你按住或開啟麥克風時錄音，用來把語音轉成終端機中的文字。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle Dateien und Bilder von Kopplungscodes für deine Server."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select files and pairing-code images to use with your servers."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona archivos e imágenes de códigos de vinculación para usarlos con tus servidores."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez des fichiers et des images de code d’association à utiliser avec vos serveurs."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバで使用するファイルとペアリングコードの画像を選択します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서버에서 사용할 파일과 페어링 코드 이미지를 선택합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择要用于服务器的文件和配对码图片。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇要用於伺服器的檔案與配對碼影像。"
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony verwendet die Apple-Spracherkennung, um deine Stimme in Text für dein Terminal umzuwandeln. Wenn unterstützt, läuft die Erkennung auf diesem Gerät."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony uses Apple speech recognition to turn your voice into text for your terminal. When supported, recognition runs on this device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony usa el reconocimiento de voz de Apple para convertir tu voz en texto para tu terminal. Cuando es posible, el reconocimiento se ejecuta en este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony utilise la reconnaissance vocale d’Apple pour convertir votre voix en texte dans votre terminal. Si possible, la reconnaissance s’exécute sur cet appareil."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony は Apple の音声認識を使って、音声をターミナル用のテキストに変換します。対応している場合、認識はこのデバイス上で行われます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony는 Apple 음성 인식을 사용하여 음성을 터미널용 텍스트로 변환합니다. 지원되는 경우 인식은 이 기기에서 실행됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony 使用 Apple 语音识别把你的语音转成终端里的文字。支持时，识别在本设备上进行。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony 使用 Apple 語音辨識把你的語音轉成終端機中的文字。支援時，辨識會在此裝置上進行。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

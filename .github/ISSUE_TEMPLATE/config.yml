@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security advisories
+    url: https://github.com/potafree/shinphony/security/advisories/new
+    about: Report potential vulnerabilities privately.
+  - name: Support
+    url: https://potafree.net/shinphony/support
+    about: Get help with Shinphony.

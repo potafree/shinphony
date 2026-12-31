@@ -1,0 +1,4 @@
+# NR-69b font-apply-to-next-frame budget (<=16ms, 120x40) is a gated Catalyst test
+# (AppearanceApplyTests/testPerfFontChangeAt120x40PresentsWithin16ms, SHINPHONY_PERF_BUDGET=1 or NR69B_APPLY=1):
+# a swift row cannot run it (UIKitTests match 0 tests under macOS swift test),
+# same gated pattern as NR-45/NR-46/NR-47/NR-48; tracked under #485.

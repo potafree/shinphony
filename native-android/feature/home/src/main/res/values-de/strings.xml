@@ -1,0 +1,11 @@
+<resources>
+    <string name="home_show_all">Alle anzeigen</string>
+    <string name="home_show_less">Weniger anzeigen</string>
+    <string name="home_just_now">Gerade eben</string>
+    <string name="home_age_now">jetzt</string>
+    <string name="home_open_session">Öffnen</string>
+    <string name="home_no_preview_yet">Noch keine Vorschau</string>
+    <string name="home_recent_section">Zuletzt</string>
+    <string name="home_search_sessions">Sitzungen suchen</string>
+    <string name="home_expand_computer">Sitzungen umschalten</string>
+</resources>

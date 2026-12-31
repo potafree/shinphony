@@ -1,0 +1,35 @@
+{
+  "repo": "https://github.com/potafree/cmermaid",
+  "license": "MPL-2.0",
+  "commit": "6467ece32b298e693acc4ffb9e95f35ead9dcf8b",
+  "files": {
+    "include/cmermaid.h": {
+      "upstream": "include/cmermaid.h",
+      "sha256": "a80e1b24dbdabad3f16c9504ec638daa7e3ba532d728b0fa7b1961155e0f2d79"
+    },
+    "mermaid_api.c": {
+      "upstream": "src/mermaid_api.c",
+      "sha256": "edb791bc478d14cc4ec953cc7cb014c1e8beba1dbfd630a7fd42bf1ed508bf15"
+    },
+    "mermaid_arena.h": {
+      "upstream": "src/mermaid_arena.h",
+      "sha256": "d1e5979633402c8175ec47dc0bc94bda04a5ee861af7b56b9cdb9f03e77fda28"
+    },
+    "mermaid_emit.c": {
+      "upstream": "src/mermaid_emit.c",
+      "sha256": "6fb4653f7363c8a96ad66c3135a831266cb7f46596770964b89f3a3297811718"
+    },
+    "mermaid_internal.h": {
+      "upstream": "src/mermaid_internal.h",
+      "sha256": "9e3e83c76a49a91c7c874a29fc70cb1de8b7b3e3813ba43afbd0690a15cde329"
+    },
+    "mermaid_layout.c": {
+      "upstream": "src/mermaid_layout.c",
+      "sha256": "302a5ef47775344fc243f3ccfb513baf4decc7d15b3720b87b1bf9a5cc7ec9a9"
+    },
+    "mermaid_parser.c": {
+      "upstream": "src/mermaid_parser.c",
+      "sha256": "c7dc4b9a5d12f542737dee34fc2e83fea9590ff8b4a734f79aee14b680a19b34"
+    }
+  }
+}

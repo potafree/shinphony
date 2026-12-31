@@ -1,0 +1,11 @@
+<resources>
+    <string name="home_show_all">모두 보기</string>
+    <string name="home_show_less">접기</string>
+    <string name="home_just_now">방금</string>
+    <string name="home_age_now">방금</string>
+    <string name="home_open_session">열기</string>
+    <string name="home_no_preview_yet">미리보기 없음</string>
+    <string name="home_recent_section">최근</string>
+    <string name="home_search_sessions">세션 검색</string>
+    <string name="home_expand_computer">세션 펼치기/접기</string>
+</resources>

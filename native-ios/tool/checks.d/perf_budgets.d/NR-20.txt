@@ -1,0 +1,1 @@
+swift terminalui-row-accessibility-120x40 TerminalUI release TerminalRowAccessibilityPerfTests/testBuildingRowElements120x40Within2msP95 1

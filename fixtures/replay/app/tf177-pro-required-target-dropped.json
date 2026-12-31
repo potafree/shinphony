@@ -1,0 +1,422 @@
+{
+ "v": 1,
+ "name": "tf177-pro-required-target-dropped",
+ "note": "TF 177 (2026-11-19, tap-trace-20261119-1443, pasted by the user; Astra kept one of four identical row.read records). R1: at 14:35:32Z the phone restarted (or returned) and connected the hc tab t205 before StoreKit had answered, so the free-tier gate dropped its target (connect.target_dropped cause=pro_required) and, on main, the drop also cancelled its own attempt: the tab ended a Not connected shell. world.app.entitlement (added by hand) says StoreKit had not answered at launch and answered Pro a second later; the exact time is not in the export. R4: both Live Activity taps (14:36:10, 14:36:21) carried event id \"activity\" (sha of the trace id), no hostRef and no route: the activity still showed the app's own \"Following\" content (status waiting, no event) that native reports as attention, so the app recorded a phantom approval row. Fixed in iter-20261119-1830 round 02 (R1, R4).",
+ "created": "2026-11-19T14:43:19.584059Z",
+ "window": {
+  "from": "2026-11-19T14:35:32.913966Z",
+  "to": "2026-11-19T14:43:18.144640Z"
+ },
+ "pairing": "private+lines",
+ "world": {
+  "pairings": [
+   {
+    "host": "a785dc1f2a7a",
+    "pairing": "private+lines",
+    "stale": false
+   }
+  ],
+  "app": {
+   "hosts": [
+    "a785dc1f2a7a"
+   ],
+   "entitlement": {
+    "launch": "unknown",
+    "pro": "2026-11-19T14:35:33.900000Z"
+   }
+  }
+ },
+ "hook": [],
+ "app": [
+  {
+   "v": 1,
+   "at": "2026-11-19T14:35:32.913966Z",
+   "layer": "app",
+   "event": "in-eb53a07ce0970880",
+   "step": "connect",
+   "outcome": "fail",
+   "reason": "connect.target_dropped",
+   "data": {
+    "cause": "pro_required",
+    "mux": "hc",
+    "address": "t205"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:10.139346Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "tap",
+   "outcome": "ok",
+   "reason": "tap.live_activity"
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:10.139361Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "push",
+   "outcome": "ok",
+   "data": {
+    "source": "liveActivity",
+    "host": "a785dc1f2a7a",
+    "status": "attention",
+    "private": false,
+    "route": "none"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:10.139366Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "plan",
+   "outcome": "skip",
+   "reason": "plan.no_route"
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:10.139433Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "decide",
+   "outcome": "ok",
+   "reason": "decide.front_live",
+   "data": {
+    "kind": "front"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:10.139442Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "row",
+   "outcome": "ok",
+   "reason": "row.recorded",
+   "data": {
+    "state": "approval"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:10.143267Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "execute",
+   "outcome": "ok",
+   "reason": "execute.front",
+   "data": {
+    "kind": "front",
+    "tab": {
+     "mux": "hc",
+     "name": "t20f"
+    }
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:10.144628Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "shown",
+   "outcome": "ok",
+   "reason": "shown.tab_focused",
+   "data": {
+    "tab": {
+     "mux": "hc",
+     "name": "t20f"
+    }
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:10.252645Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "connect",
+   "outcome": "ok",
+   "reason": "connect.alive"
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:12.627743Z",
+   "layer": "app",
+   "event": "in-bee3a5e734f57b00",
+   "step": "tap",
+   "outcome": "ok",
+   "reason": "tap.row",
+   "data": {
+    "state": "approval",
+    "opens": "list"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:12.633558Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "row",
+   "outcome": "ok",
+   "reason": "row.gone",
+   "data": {
+    "state": "approval"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:12.634982Z",
+   "layer": "app",
+   "event": "in-bee3a5e734f57b00",
+   "step": "shown",
+   "outcome": "ok",
+   "reason": "shown.list",
+   "data": {
+    "prefer": "shell"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:21.761305Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "tap",
+   "outcome": "ok",
+   "reason": "tap.live_activity"
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:21.761324Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "push",
+   "outcome": "ok",
+   "data": {
+    "source": "liveActivity",
+    "host": "a785dc1f2a7a",
+    "status": "attention",
+    "private": false,
+    "route": "none"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:21.761330Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "plan",
+   "outcome": "skip",
+   "reason": "plan.no_route"
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:21.761538Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "decide",
+   "outcome": "ok",
+   "reason": "decide.front_live",
+   "data": {
+    "kind": "front"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:21.761546Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "row",
+   "outcome": "ok",
+   "reason": "row.recorded",
+   "data": {
+    "state": "approval"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:21.761842Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "execute",
+   "outcome": "ok",
+   "reason": "execute.front",
+   "data": {
+    "kind": "front",
+    "tab": {
+     "mux": "hc",
+     "name": "t20f"
+    }
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:21.762045Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "shown",
+   "outcome": "ok",
+   "reason": "shown.tab_focused",
+   "data": {
+    "tab": {
+     "mux": "hc",
+     "name": "t20f"
+    }
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:36:21.798043Z",
+   "layer": "app",
+   "event": "in-ac3fd25aa8fdffe2",
+   "step": "connect",
+   "outcome": "ok",
+   "reason": "connect.alive"
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:42:50.544811Z",
+   "layer": "app",
+   "event": "in-883b4904a04bcd46",
+   "step": "connect",
+   "outcome": "fail",
+   "reason": "connect.failed",
+   "data": {
+    "via": "return"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-19T14:42:56.154286Z",
+   "layer": "app",
+   "event": "in-5479a28d70ee96ac",
+   "step": "row",
+   "outcome": "ok",
+   "reason": "row.read",
+   "data": {
+    "source": "live",
+    "generatedAt": "2026-11-19T14:42:56.000Z",
+    "rows": [
+     {
+      "session": "9cc4f8c06b17827de4d9af4bafd95ef2",
+      "agent": "claude",
+      "state": "done",
+      "pane": {
+       "mux": "hc",
+       "name": "t205"
+      }
+     },
+     {
+      "session": "f04d4624364f543634dfa7622b082e15",
+      "agent": "claude",
+      "state": "done",
+      "pane": {
+       "mux": "hc",
+       "name": "t1zq"
+      }
+     },
+     {
+      "session": "61909525f0e8573b5294d269a4a26ec5",
+      "agent": "claude",
+      "state": "done",
+      "pane": {
+       "mux": "hc",
+       "name": "t1zp"
+      }
+     },
+     {
+      "session": "a14314ecdcba03b847bf4006a72753c2",
+      "agent": "claude",
+      "state": "done",
+      "pane": {
+       "mux": "hc",
+       "name": "t20f"
+      }
+     },
+     {
+      "agent": "claude",
+      "state": "done",
+      "pane": {
+       "mux": "hc",
+       "name": "t21g"
+      }
+     },
+     {
+      "agent": "claude",
+      "state": "done",
+      "pane": {
+       "mux": "hc",
+       "name": "t21h"
+      }
+     },
+     {
+      "agent": "claude",
+      "state": "done",
+      "pane": {
+       "mux": "hc",
+       "name": "t21j"
+      }
+     },
+     {
+      "agent": "claude",
+      "state": "done",
+      "pane": {
+       "mux": "hc",
+       "name": "t21k"
+      }
+     },
+     {
+      "session": "50d0dff2dd7b7161da7095b6301dc84b",
+      "agent": "claude",
+      "state": "idle",
+      "pane": {
+       "mux": "hc",
+       "name": "t21m"
+      }
+     },
+     {
+      "session": "24de6936f52b3afdbaed777cbe7ce775",
+      "agent": "claude",
+      "state": "idle",
+      "pane": {
+       "mux": "hc",
+       "name": "t21q"
+      }
+     },
+     {
+      "session": "fda28613181eb62ce61651ee787dc405",
+      "agent": "claude",
+      "state": "done",
+      "pane": {
+       "mux": "hc",
+       "name": "t21r"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "expect": {
+  "fixed": "Shinphony TF after iter-20261119-1830 round 02 (R1, R4)",
+  "appTrace": "taps",
+  "never": [
+   "connect.target_dropped"
+  ],
+  "tabs": [
+   {
+    "pane": "hc:t205",
+    "connected": true
+   }
+  ],
+  "taps": [
+   {
+    "tap": 0,
+    "row": false
+   },
+   {
+    "tap": 1,
+    "row": false
+   }
+  ]
+ }
+}

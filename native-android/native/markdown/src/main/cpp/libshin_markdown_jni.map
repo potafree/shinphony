@@ -1,0 +1,8 @@
+{
+    global:
+        JNI_OnLoad;
+        JNI_OnUnload;
+        Java_net_potafree_shinphony_native_markdown_NativeMarkdownBridge_*;
+    local:
+        *;
+};

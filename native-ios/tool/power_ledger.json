@@ -1,0 +1,227 @@
+{
+  "schema": "shinphony.power-ledger.v1",
+  "rule": "NR15 / M128",
+  "note": "Every repeating Timer, repeating DispatchSourceTimer and while loop that sleeps in native-ios/**/Sources, native-ios/App and apple/RemoteScreen is listed here; count is the number of sites in the file for that kind. Add a row (owner, cadence, start/stop) in the PR that adds a site.",
+  "entries": [
+    {
+      "id": "PL-01",
+      "owner": "RemoteScreen/MacScreenHost",
+      "file": "apple/RemoteScreen/Sources/ShinphonyRemoteScreen/MacScreenHost.swift",
+      "kind": "timer",
+      "count": 1,
+      "cadence": "0.1 s",
+      "start_stop": "starts after init on the main queue; invalidated in deinit",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-02",
+      "owner": "RemoteScreen/ScreenHostClientSession",
+      "file": "apple/RemoteScreen/Sources/ShinphonyRemoteScreen/ScreenHostClientSession.swift",
+      "kind": "dispatch-timer",
+      "count": 1,
+      "cadence": "pingInterval, 10% leeway",
+      "start_stop": "starts when the client session runs; sleeps (distantFuture) while paused, re-armed by resume(); cancelled when the session closes",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-03",
+      "owner": "RemoteScreen/ScreenHostSession stats",
+      "file": "apple/RemoteScreen/Sources/ShinphonyRemoteScreen/ScreenHostSession.swift",
+      "kind": "dispatch-timer",
+      "count": 1,
+      "cadence": "1 s",
+      "start_stop": "starts with the host session when no stats timer exists; stop condition not yet audited",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-04",
+      "owner": "RemoteScreen/ScreenHostSession caret",
+      "file": "apple/RemoteScreen/Sources/ShinphonyRemoteScreen/ScreenHostSession.swift",
+      "kind": "dispatch-timer",
+      "count": 1,
+      "cadence": "0.1 s",
+      "start_stop": "starts only while caret polling is switched on; off when it is switched off",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-05",
+      "owner": "RemoteScreen/ScreenHostSession cursor",
+      "file": "apple/RemoteScreen/Sources/ShinphonyRemoteScreen/ScreenHostSession.swift",
+      "kind": "dispatch-timer",
+      "count": 1,
+      "cadence": "1/60 s",
+      "start_stop": "starts when a cursor source exists and no timer runs; stop condition not yet audited",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-09",
+      "owner": "AppWiring/M4PairingRelay hello",
+      "file": "native-ios/App/Wiring/Sources/AppWiring/M4PairingRelay.swift",
+      "kind": "sleep-loop",
+      "count": 1,
+      "cadence": "one relay poll per round",
+      "start_stop": "runs while pairing waits for the host hello; ends on hello, error or cancellation",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-10",
+      "owner": "AppWiring/M4PairingRelay receipt",
+      "file": "native-ios/App/Wiring/Sources/AppWiring/M4PairingRelay.swift",
+      "kind": "sleep-loop",
+      "count": 1,
+      "cadence": "one relay poll per round",
+      "start_stop": "runs while pairing waits for the receipt; ends on receipt, error or cancellation",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-11",
+      "owner": "AppCore/TerminalInputBuffer retry",
+      "file": "native-ios/Packages/AppCore/Sources/AppCore/Sessions/TerminalInputBuffer.swift",
+      "kind": "sleep-loop",
+      "count": 1,
+      "cadence": "retryDelay, at most maxRetries",
+      "start_stop": "runs only after a failed write; returns on success, close or the retry limit",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-12",
+      "owner": "ScreenUI/ScreenHostHandoffController port scan",
+      "file": "native-ios/Packages/ScreenUI/Sources/ScreenUI/Controls/ScreenHostHandoffController.swift",
+      "kind": "sleep-loop",
+      "count": 1,
+      "cadence": "portScanRetryInterval",
+      "start_stop": "runs during handoff only; ends at portScanWindow or on connect",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-13",
+      "owner": "ScreenUI/ScreenOnboardingCoordinator watch",
+      "file": "native-ios/Packages/ScreenUI/Sources/ScreenUI/Controls/ScreenOnboardingCoordinator.swift",
+      "kind": "sleep-loop",
+      "count": 1,
+      "cadence": "watchInterval",
+      "start_stop": "runs while onboarding waits for the host; counts foreground ticks up to watchWindow",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-16",
+      "owner": "SettingsUI/NotificationHostViewController poll",
+      "file": "native-ios/Packages/SettingsUI/Sources/SettingsUI/Notifications/NotificationHostViewController.swift",
+      "kind": "timer",
+      "count": 1,
+      "cadence": "5 s",
+      "start_stop": "starts only when needsPolling; stopPolling invalidates it",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-17",
+      "owner": "SettingsUI/NotificationsViewController poll",
+      "file": "native-ios/Packages/SettingsUI/Sources/SettingsUI/Notifications/NotificationsViewController.swift",
+      "kind": "timer",
+      "count": 1,
+      "cadence": "5 s",
+      "start_stop": "starts only when needsPolling; stopPolling invalidates it",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-18",
+      "owner": "SettingsUI/HostMonitorPoller",
+      "file": "native-ios/Packages/SettingsUI/Sources/SettingsUI/Support/HostMonitorPoller.swift",
+      "kind": "sleep-loop",
+      "count": 1,
+      "cadence": "delay returned by each tick",
+      "start_stop": "started by start(); loop ends on cancel or when a tick returns no delay",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-19",
+      "owner": "SettingsUI/ServerInfoViewController live poll",
+      "file": "native-ios/Packages/SettingsUI/Sources/SettingsUI/Support/ServerInfoViewController.swift",
+      "kind": "timer",
+      "count": 1,
+      "cadence": "2 s",
+      "start_stop": "starts while live information is shown; invalidated when the page goes away",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-20",
+      "owner": "ShinConnect/ConnectionPool dial rounds",
+      "file": "native-ios/Packages/ShinConnect/Sources/ShinConnect/Ensure/ConnectionPool.swift",
+      "kind": "sleep-loop",
+      "count": 1,
+      "cadence": "backoff between dial rounds",
+      "start_stop": "runs only while a connection is being ensured; ends on connect, failure or cancellation",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-21",
+      "owner": "ShinFiles/VideoTranscoder writer settle",
+      "file": "native-ios/Packages/ShinFiles/Sources/ShinVideoTranscoder/VideoTranscoder.swift",
+      "kind": "sleep-loop",
+      "count": 1,
+      "cadence": "5 ms, at most 0.5 s",
+      "start_stop": "runs once per transcode after the writer finishes; bounded by the deadline",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-23",
+      "owner": "ShinNotify/DeliveredSweep idle wait",
+      "file": "native-ios/Packages/ShinNotify/Sources/ShinNotify/Presence/DeliveredSweep.swift",
+      "kind": "sleep-loop",
+      "count": 1,
+      "cadence": "1 ms",
+      "start_stop": "runs only inside idle() while a sweep is queued; ends when no sweep remains",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-25",
+      "owner": "ShinSSH/SessionCore keepalive",
+      "file": "native-ios/Packages/ShinSSH/Sources/ShinSSH/SessionCore.swift",
+      "kind": "dispatch-timer",
+      "count": 1,
+      "cadence": "half the keepalive interval",
+      "start_stop": "starts when keepalive is configured on a connected session; stop condition not yet audited",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-26",
+      "owner": "ShinVoice/VoiceCloudClient chunk pacing",
+      "file": "native-ios/Packages/ShinVoice/Sources/ShinVoice/Cloud/VoiceCloudClient.swift",
+      "kind": "sleep-loop",
+      "count": 1,
+      "cadence": "chunkDelay per 8 KiB chunk",
+      "start_stop": "runs only while a recorded file is sent; ends when the audio is sent",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-27",
+      "owner": "ShinVoice/AppleSpeechRecorder test-file feed",
+      "file": "native-ios/Packages/ShinVoice/Sources/ShinVoice/Recorder/AppleSpeechRecorder.swift",
+      "kind": "timer",
+      "count": 1,
+      "cadence": "0.05 s",
+      "start_stop": "runs only when a test file feeds the recorder; invalidated at end of file",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-28",
+      "owner": "TerminalRenderer/RenderLoop",
+      "file": "native-ios/Packages/TerminalRenderer/Sources/TerminalRenderer/RenderLoop.swift",
+      "kind": "dispatch-timer",
+      "count": 1,
+      "cadence": "1/framesPerSecond (default 60 Hz)",
+      "start_stop": "created at init; ticks only while running; cancelled with the loop",
+      "status": "tracked-legacy"
+    },
+    {
+      "id": "PL-29",
+      "owner": "TerminalScreen/VoiceCapsuleView clock",
+      "file": "native-ios/Packages/TerminalScreen/Sources/TerminalScreen/Voice/VoiceCapsuleView.swift",
+      "kind": "timer",
+      "count": 1,
+      "cadence": "0.5 s",
+      "start_stop": "starts while the capsule shows a recording; invalidated when it stops",
+      "status": "tracked-legacy"
+    }
+  ]
+}

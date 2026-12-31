@@ -1,0 +1,42 @@
+# Perf budgets for 60-perf-budgets.sh, one per line, run serially in order.
+# swift rows:      swift <name> <package> <debug|release> <test-filter> <require-perf-line 0|1>
+# hostrender rows: hostrender <name> - - - -
+# catalyst rows:   catalyst <name> <package> catalyst <UIKitTests-target/Class/test> <require-perf-line 0|1>
+swift shintrace-10k-appends ShinTrace release TapTraceTests/testRecordingTenThousandEventsWithin50ms 1
+swift terminalrenderer-frame-120x40 TerminalRenderer release BudgetTests/testFrameBuildBudgetAt120x40 1
+swift shinssh-channels-concurrent ShinSSH debug SSHSessionTests/testTwoChannelsRunConcurrentlyOnOneSession 0
+swift shinssh-cancel-within-1s ShinSSH debug SSHSessionTests/testCancelDuringConnectReturnsWithinOneSecond 0
+swift shinssh-connect-timeout-classified ShinSSH debug SSHSessionTests/testConnectTimeoutIsClassified 0
+swift shinssh-slow-signer-queue ShinSSH debug SignerLoginTests/testSlowSignerDoesNotBlockSessionQueue 0
+swift shinssh-first-hop-death ShinSSH debug JumpTests/testFirstHopDyingFailsNestedSessionWithinTwoSeconds 0
+swift sessions-rex-call-timeout Sessions debug RexControlTests/testAnUnansweredCallTimesOut 0
+swift sessions-ws-handshake-timeout Sessions debug WebSocketConnectionTests/testSilentServerTimesOutTheHandshakeAndClosesTheStream 0
+hostrender hostrender-one-render-5s - - - -
+swift shinssh-sftp-upload-64mib-10s ShinSSH debug SFTPClientTests/testSixtyFourMiBUploadTakesAtMostTenSeconds 1
+swift shinssh-sftp-cancel-upload-1s ShinSSH debug SFTPClientTests/testCancelledUploadReturnsWithinOneSecond 1
+swift shinssh-sftp-cancel-download-1s ShinSSH debug SFTPClientTests/testCancelledDownloadReturnsWithinOneSecond 1
+swift terminalrenderer-replay-r1-r7 TerminalRenderer release ReplayBudgetTests/testReplayBuildFrameP95AcrossR1toR7 1
+swift terminalrenderer-theme-first-frame TerminalRenderer release ThemeBudgetTests/testFirstFrameAfterThemeChangeWithin2ms 1
+swift terminalrenderer-cell-read-100x40 TerminalRenderer release GhosttyTraceBudgetTests/testCellReadAndBuildCostAt100x40 1
+swift switcher-filter-1000 HomeUI debug SwitcherModelTests/testPerfFiltering1000SessionsWithin4ms 1
+swift tmux-parse-500-sessions Sessions release TmuxListParseTests/testParsing500SessionsP95Within5ms 1
+# NR-46 open-to-first-layout budget (<=16ms) is a gated Catalyst test
+# (SessionSwitcherUIKitTests/testPerfOpeningSwitcherFirstLayoutWithin16ms):
+# a swift row cannot run it (verified: swift test matches 0 tests for
+# UIKitTests on macOS), same gated pattern as NR-45's HomeUI budgets.
+# NR-47 capsule show-to-first-layout budget (<=8ms) is a gated Catalyst test
+# (NeedsYouCapsuleUIKitTests/testPerfShowingCapsuleFirstLayoutWithin8ms):
+# a swift row cannot run it (UIKitTests match 0 tests under macOS swift test),
+# same gated pattern as NR-45/NR-46 HomeUI budgets; tracked under #485.
+swift shinfiles-listing-5000 ShinFiles release PerfBudgetTests/testListing5000EntriesParsedAndSortedWithin20ms 1
+swift shinfiles-normalize-2us ShinFiles release PerfBudgetTests/testPathNormalizeWithin2MicrosPerCall 1
+# NR-48 new-session open-to-first-layout budget (<=16ms) is a gated Catalyst test
+# (NewSessionUIKitTests/testPerfOpeningPanelFirstLayoutWithin16ms):
+# a swift row cannot run it (UIKitTests match 0 tests under macOS swift test),
+# same gated pattern as NR-45/NR-46/NR-47; tracked under #485.
+# NR-101 listing-2000-first-layout budget (<=16ms) is a gated Catalyst test
+# (DirectoryPickerUIKitTests/testPerfListing2000EntriesFirstLayoutWithin16ms):
+# a swift row cannot run it (UIKitTests match 0 tests under macOS swift test),
+# same gated pattern as NR-45/NR-46/NR-47; tracked under #485.
+swift sideband-roundtrip Sessions release SidebandPerfBudgetTests/testRoundTripOnFakeChannelP95Within1ms 1
+swift sideband-parse-1mib Sessions release SidebandPerfBudgetTests/testParsing1MiBOutputWithin10ms 1

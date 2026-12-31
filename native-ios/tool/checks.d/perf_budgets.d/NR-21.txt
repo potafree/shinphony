@@ -1,0 +1,3 @@
+# NR-21: Kitty image textures <= 64 MiB with LRU eviction (52 x 1.96 MB images on screen); five images vs none p50 <= 1.5x.
+swift terminalrenderer-kitty-textures-64mib TerminalRenderer release KittyImageBudgetTests/testImageTexturesStayWithin64MiBWithMoreThan100MBOfImagesOnScreen 1
+swift terminalrenderer-kitty-five-images TerminalRenderer release KittyImageBudgetTests/testFiveImagesOnScreenCostLessThanOneAndAHalfTimesNone 1

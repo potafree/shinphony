@@ -1,0 +1,19 @@
+id,milestone,source,behavior,target,status
+A01,M1,DESIGN.md D2 #979,15-second idle cursor settle and power-save steady cursor,:native:terminal-gl,planned
+A02,M1,native-ios TerminalUI,Composing and direct IME input with physical keyboard and bracketed paste,:feature:terminal,planned
+A03,M1,native-ios TerminalRenderer,120Hz demand-driven terminal rendering and selection,:native:terminal-gl,planned
+A04,M1,DESIGN.md,Focus-preserving KeyBar and hold-and-scrub input,:feature:terminal,planned
+A05,M2,native-ios ShinConnect,SSH shell exec SFTP ProxyJump and TOFU,:native:ssh,planned
+A06,M2,native-ios ShinAuth,Single-flight interactive versus silent credentials and hardware keys,:core:auth,planned
+A07,M2,native-ios ShinPairing,QR pairing SAS and relay retry,:core:pairing,planned
+A08,M2,native-ios Sessions,Herdr tmux and Rex discovery and reattach,:core:sessions,planned
+A09,M2,DESIGN.md D4,Home snapshot honesty and adaptive workspace,:feature:home,planned
+A10,M2,PLAN section 1,Bounded event-driven background SSH grace,:platform:network,planned
+A11,M3,native-ios ScreenUI,Engine C remote screen setup and interaction,:feature:screen,planned
+A12,M3,native-ios RemoteScreen,Decoder lifecycle and TCP UDP handoff,:native:screen-codec,planned
+A13,M4a,native-ios ShinNotify,End-to-end encrypted push and event-driven live updates,:platform:push,planned
+A14,M4a,native-ios ShinFiles,Atomic SFTP transfers and upload capsule,:core:files,planned
+A15,M4a,native-ios ShinGit,POSIX and Windows Git and host monitoring,:core:git,planned
+A16,M4b,native-ios ShinMosh,UDP roaming and pure Kotlin protocol,:core:mosh,planned
+A17,M4b,DESIGN.md,Foldable posture and Predictive Back,:app,planned
+A18,M5,PLAN section 3,Device compatibility and baseline profiles,:baselineprofile,planned

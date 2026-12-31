@@ -1,0 +1,6 @@
+{
+  global:
+    Java_net_potafree_shinphony_native_ghostty_*;
+  local:
+    *;
+};

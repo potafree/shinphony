@@ -1,0 +1,789 @@
+{
+  "version": 1,
+  "exceptions": [
+    {
+      "path": "apple/RemoteScreen/Sources/ShinphonyRemoteScreen/ScreenUDPTransport.swift",
+      "sha256": "4dc7eaef8940bb82fe8174e61c911c2e68b8172f0e2f919a832830df504cba54",
+      "line": 7,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "hook/native/screen-host-core/tests/test_ticket.cpp",
+      "sha256": "2eebf33c80c7f630e28e3c12312f238ff5e4b0925333af2c6d4655b787a065af",
+      "line": 112,
+      "rule": "private-ipv6",
+      "reason": "IPv6 link-local zone-ID rejection unit test fixture"
+    },
+    {
+      "path": "hook/native/screen-host-core/tests/test_ticket.cpp",
+      "sha256": "2eebf33c80c7f630e28e3c12312f238ff5e4b0925333af2c6d4655b787a065af",
+      "line": 138,
+      "rule": "private-ipv6",
+      "reason": "IPv6 link-local zone-ID rejection unit test fixture"
+    },
+    {
+      "path": "hook/native/screen-host-mac/Tests/ShinphonyScreenHostTests/ScreenHostUdpTests.swift",
+      "sha256": "70c799f3a692a2a7f81e65ae164933e0b65eabd928985c7f72f098ccfaec5ff2",
+      "line": 68,
+      "rule": "private-ipv6",
+      "reason": "IPv6 link-local zone-ID rejection unit test fixture"
+    },
+    {
+      "path": "hook/ssh_pair_address.go",
+      "sha256": "b07c41b07487da61f0ef95b2e03ef5376fbe997acdee1002cf11bf849a510473",
+      "line": 61,
+      "rule": "private-ipv6",
+      "reason": "IPv6 link-local zone-ID parser comment example"
+    },
+    {
+      "path": "native-android/app/src/test/kotlin/net/potafree/shinphony/m6/M6AppWiringTest.kt",
+      "sha256": "e0ce3d003d0f2747995c4b567743e28cee946248cad53090f1e998c33b053904",
+      "line": 806,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-android/core/models/src/test/kotlin/net/potafree/shinphony/core/models/server/OpenSshConfigParserTest.kt",
+      "sha256": "d8a2af40f676405660b61caec311d334548d6da1b3722a8b3c055972c57a5024",
+      "line": 180,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-android/core/models/src/test/kotlin/net/potafree/shinphony/core/models/server/OpenSshConfigParserTest.kt",
+      "sha256": "d8a2af40f676405660b61caec311d334548d6da1b3722a8b3c055972c57a5024",
+      "line": 181,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-android/core/models/src/test/kotlin/net/potafree/shinphony/core/models/server/OpenSshConfigParserTest.kt",
+      "sha256": "d8a2af40f676405660b61caec311d334548d6da1b3722a8b3c055972c57a5024",
+      "line": 184,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-android/feature/onboarding/src/test/kotlin/net/potafree/shinphony/feature/onboarding/OnboardingRoborazziRenderTest.kt",
+      "sha256": "46be52c0b1aa3100e63f68a66dee8fa262b5759206f09c4e64cede2a2b11ef2c",
+      "line": 100,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-android/feature/onboarding/src/test/kotlin/net/potafree/shinphony/feature/onboarding/ServerFormStateTest.kt",
+      "sha256": "11587a27015d5d5ef1cffdcb597fe3caf603c8b86d1814064554cca3b54218b1",
+      "line": 113,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-android/feature/settings/src/main/assets/licenses/libssh2.txt",
+      "sha256": "f7f9633cf9ff2f1333f3d7ce46973a8716a4d2a2815ad56f30d437d5fea7bafe",
+      "line": 1,
+      "rule": "email",
+      "reason": "Third-party/vendored upstream author email in license or source header"
+    },
+    {
+      "path": "native-android/feature/settings/src/main/assets/licenses/libssh2.txt",
+      "sha256": "f7f9633cf9ff2f1333f3d7ce46973a8716a4d2a2815ad56f30d437d5fea7bafe",
+      "line": 2,
+      "rule": "email",
+      "reason": "Third-party/vendored upstream author email in license or source header"
+    },
+    {
+      "path": "native-android/feature/settings/src/main/assets/licenses/libssh2.txt",
+      "sha256": "f7f9633cf9ff2f1333f3d7ce46973a8716a4d2a2815ad56f30d437d5fea7bafe",
+      "line": 4,
+      "rule": "email",
+      "reason": "Third-party/vendored upstream author email in license or source header"
+    },
+    {
+      "path": "native-android/feature/settings/src/test/kotlin/net/potafree/shinphony/feature/settings/SshKeyImportValidatorTest.kt",
+      "sha256": "24c65e575391a6b50ced4ede09bcc1ead575dbcda3e0d27cd5032501c1bdfecb",
+      "line": 24,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-android/feature/settings/src/test/kotlin/net/potafree/shinphony/feature/settings/SshKeyImportValidatorTest.kt",
+      "sha256": "24c65e575391a6b50ced4ede09bcc1ead575dbcda3e0d27cd5032501c1bdfecb",
+      "line": 32,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-android/feature/settings/src/test/kotlin/net/potafree/shinphony/feature/settings/SshKeyImportValidatorTest.kt",
+      "sha256": "24c65e575391a6b50ced4ede09bcc1ead575dbcda3e0d27cd5032501c1bdfecb",
+      "line": 38,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-android/feature/settings/src/test/kotlin/net/potafree/shinphony/feature/settings/SshKeyImportValidatorTest.kt",
+      "sha256": "24c65e575391a6b50ced4ede09bcc1ead575dbcda3e0d27cd5032501c1bdfecb",
+      "line": 51,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-android/feature/settings/src/test/kotlin/net/potafree/shinphony/feature/settings/SshKeyImportValidatorTest.kt",
+      "sha256": "24c65e575391a6b50ced4ede09bcc1ead575dbcda3e0d27cd5032501c1bdfecb",
+      "line": 71,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-android/feature/settings/src/test/kotlin/net/potafree/shinphony/feature/settings/SshKeyImportValidatorTest.kt",
+      "sha256": "24c65e575391a6b50ced4ede09bcc1ead575dbcda3e0d27cd5032501c1bdfecb",
+      "line": 77,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-android/feature/settings/src/test/kotlin/net/potafree/shinphony/feature/settings/SshKeyImportValidatorTest.kt",
+      "sha256": "24c65e575391a6b50ced4ede09bcc1ead575dbcda3e0d27cd5032501c1bdfecb",
+      "line": 95,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-android/feature/settings/src/test/kotlin/net/potafree/shinphony/feature/settings/SshKeyImportValidatorTest.kt",
+      "sha256": "24c65e575391a6b50ced4ede09bcc1ead575dbcda3e0d27cd5032501c1bdfecb",
+      "line": 110,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-android/feature/settings/src/test/kotlin/net/potafree/shinphony/feature/settings/SupportDiagnosticsBuilderTest.kt",
+      "sha256": "bba4c0942d156ed0f2dbb9543ffa5a69b43f46a67554076f5250bd206431d6f9",
+      "line": 52,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/ComputerBookTests.swift",
+      "sha256": "ce2fccab1ec4a7d883e7b1af5f63b718ceaf56ccda086d9b6cd417b0c4259f1d",
+      "line": 67,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/ComputerBookTests.swift",
+      "sha256": "ce2fccab1ec4a7d883e7b1af5f63b718ceaf56ccda086d9b6cd417b0c4259f1d",
+      "line": 72,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/ComputerBookTests.swift",
+      "sha256": "ce2fccab1ec4a7d883e7b1af5f63b718ceaf56ccda086d9b6cd417b0c4259f1d",
+      "line": 77,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/DeviceKeyConnectTests.swift",
+      "sha256": "ef64ea896f087fb2f6f635e9e224e8937b2724114714583961c361d135f37056",
+      "line": 259,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/DeviceKeyLiveSeamTests.swift",
+      "sha256": "19e79c2a7a5571b2080ad6d3695ea8f7ea67df01c855878fbe26e4a31c12fc20",
+      "line": 153,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/DeviceKeyLiveSeamTests.swift",
+      "sha256": "19e79c2a7a5571b2080ad6d3695ea8f7ea67df01c855878fbe26e4a31c12fc20",
+      "line": 164,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/DeviceKeyLiveSeamTests.swift",
+      "sha256": "19e79c2a7a5571b2080ad6d3695ea8f7ea67df01c855878fbe26e4a31c12fc20",
+      "line": 194,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/DeviceKeyLiveSeamTests.swift",
+      "sha256": "19e79c2a7a5571b2080ad6d3695ea8f7ea67df01c855878fbe26e4a31c12fc20",
+      "line": 195,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/DeviceKeyLiveSeamTests.swift",
+      "sha256": "19e79c2a7a5571b2080ad6d3695ea8f7ea67df01c855878fbe26e4a31c12fc20",
+      "line": 206,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/DeviceKeyLiveSeamTests.swift",
+      "sha256": "19e79c2a7a5571b2080ad6d3695ea8f7ea67df01c855878fbe26e4a31c12fc20",
+      "line": 212,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/DeviceKeyLiveSeamTests.swift",
+      "sha256": "19e79c2a7a5571b2080ad6d3695ea8f7ea67df01c855878fbe26e4a31c12fc20",
+      "line": 236,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/HomeConnectStatesTests.swift",
+      "sha256": "a0ed506cee30e81918d2adce0c051305862af241b5149d9cbe1fff1d32002b21",
+      "line": 14,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/HomeConnectStatesTests.swift",
+      "sha256": "a0ed506cee30e81918d2adce0c051305862af241b5149d9cbe1fff1d32002b21",
+      "line": 91,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/HomeConnectStatesTests.swift",
+      "sha256": "a0ed506cee30e81918d2adce0c051305862af241b5149d9cbe1fff1d32002b21",
+      "line": 101,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/HomeConnectStatesTests.swift",
+      "sha256": "a0ed506cee30e81918d2adce0c051305862af241b5149d9cbe1fff1d32002b21",
+      "line": 104,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/M3WiringTests.swift",
+      "sha256": "94aba362f0543361220c820a7ba82a70b7064a6bd53f83aa600dce6a3aa1329c",
+      "line": 75,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/M3WiringTests.swift",
+      "sha256": "94aba362f0543361220c820a7ba82a70b7064a6bd53f83aa600dce6a3aa1329c",
+      "line": 78,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/M3WiringTests.swift",
+      "sha256": "94aba362f0543361220c820a7ba82a70b7064a6bd53f83aa600dce6a3aa1329c",
+      "line": 96,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/M3WiringTests.swift",
+      "sha256": "94aba362f0543361220c820a7ba82a70b7064a6bd53f83aa600dce6a3aa1329c",
+      "line": 97,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/M3WiringTests.swift",
+      "sha256": "94aba362f0543361220c820a7ba82a70b7064a6bd53f83aa600dce6a3aa1329c",
+      "line": 99,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/App/Wiring/Tests/AppWiringTests/StoredHopSecretsTests.swift",
+      "sha256": "b8e0530283d05f6227c844a0cd66a6f7a8d1bacb0571036713a8739c27364540",
+      "line": 31,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/AppCore/Tests/AppCoreTests/Migration/FirstLaunchMigrationTests.swift",
+      "sha256": "22f505891e8d95d0630e5372226958f4c6df1ae4fbf6d8f0919e73575cad9b4d",
+      "line": 368,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ServerUI/Sources/ServerUI/Keys/KeyImportViewController.swift",
+      "sha256": "58c2415151d5aea88460783eaa169ca7a53f1f0e3c12a39ffc888cfbe4f9b46e",
+      "line": 129,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ServerUI/Tests/ServerUIKitTests/Keys/KeyImportFixtures.swift",
+      "sha256": "2dba95f3b5062f9ba4dd24420bdc1ad0fc601345029f7790deb4a7b1a749b012",
+      "line": 5,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ServerUI/Tests/ServerUIKitTests/Keys/KeyImportFixtures.swift",
+      "sha256": "2dba95f3b5062f9ba4dd24420bdc1ad0fc601345029f7790deb4a7b1a749b012",
+      "line": 14,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ServerUI/Tests/ServerUIKitTests/Keys/KeyImportFixtures.swift",
+      "sha256": "2dba95f3b5062f9ba4dd24420bdc1ad0fc601345029f7790deb4a7b1a749b012",
+      "line": 24,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ServerUI/Tests/ServerUIKitTests/Keys/KeyImportFixtures.swift",
+      "sha256": "2dba95f3b5062f9ba4dd24420bdc1ad0fc601345029f7790deb4a7b1a749b012",
+      "line": 56,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ServerUI/Tests/ServerUIKitTests/Keys/KeyImportFixtures.swift",
+      "sha256": "2dba95f3b5062f9ba4dd24420bdc1ad0fc601345029f7790deb4a7b1a749b012",
+      "line": 68,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ServerUI/Tests/ServerUIKitTests/Keys/KeyImportKeyboardUIKitTests.swift",
+      "sha256": "bb0c2ea2a5facf2fb961e59c41241f85989c43fd9baa9d6abb3c2b754dcd8f7b",
+      "line": 27,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ServerUI/Tests/ServerUIKitTests/Keys/KeyImportUIKitTests.swift",
+      "sha256": "8399058867ca938e812696871a752db4585403cb7448c165a09948972379c75d",
+      "line": 123,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ServerUI/Tests/ServerUITests/Keys/KeyImportFixtures.swift",
+      "sha256": "2dba95f3b5062f9ba4dd24420bdc1ad0fc601345029f7790deb4a7b1a749b012",
+      "line": 5,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ServerUI/Tests/ServerUITests/Keys/KeyImportFixtures.swift",
+      "sha256": "2dba95f3b5062f9ba4dd24420bdc1ad0fc601345029f7790deb4a7b1a749b012",
+      "line": 14,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ServerUI/Tests/ServerUITests/Keys/KeyImportFixtures.swift",
+      "sha256": "2dba95f3b5062f9ba4dd24420bdc1ad0fc601345029f7790deb4a7b1a749b012",
+      "line": 24,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ServerUI/Tests/ServerUITests/Keys/KeyImportFixtures.swift",
+      "sha256": "2dba95f3b5062f9ba4dd24420bdc1ad0fc601345029f7790deb4a7b1a749b012",
+      "line": 56,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ServerUI/Tests/ServerUITests/Keys/KeyImportFixtures.swift",
+      "sha256": "2dba95f3b5062f9ba4dd24420bdc1ad0fc601345029f7790deb4a7b1a749b012",
+      "line": 68,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/SettingsUI/Sources/SettingsUI/General/Licences/licences.json",
+      "sha256": "6aaa4e90486fcb8bd4907efd8bba4a20fb46a6685509272f17b00d1272cf2920",
+      "line": 35,
+      "rule": "email",
+      "reason": "Third-party/vendored upstream author email in license or source header"
+    },
+    {
+      "path": "native-ios/Packages/SettingsUI/Sources/SettingsUI/Support/HostMonitorParser.swift",
+      "sha256": "03c6023bc57f6cfa1ad37a8a44e6271c48388becd0070b13abf32f61a3c331a5",
+      "line": 22,
+      "rule": "personal-path",
+      "reason": "macOS APFS Recovery volume filter"
+    },
+    {
+      "path": "native-ios/Packages/SettingsUI/Sources/SettingsUI/Support/HostMonitorParser.swift",
+      "sha256": "03c6023bc57f6cfa1ad37a8a44e6271c48388becd0070b13abf32f61a3c331a5",
+      "line": 165,
+      "rule": "personal-path",
+      "reason": "macOS APFS Recovery volume filter"
+    },
+    {
+      "path": "native-ios/Packages/SettingsUI/Tests/SettingsUITests/HostMonitorModelTests.swift",
+      "sha256": "8ab26005afc84516cf899bcde634b43c6d8b7767b76d7c82e6246b8fc57f9067",
+      "line": 106,
+      "rule": "personal-path",
+      "reason": "macOS APFS Recovery volume filter"
+    },
+    {
+      "path": "native-ios/Packages/ShinConnect/Tests/ShinConnectTests/Chain/JumpHostCommandsTests.swift",
+      "sha256": "9a37e781140f7b9d1ecac9b1454b30e5da1b8777cbbe3e3e429be0ef997d4b3e",
+      "line": 63,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinConnect/Tests/ShinConnectTests/Chain/JumpHostCommandsTests.swift",
+      "sha256": "9a37e781140f7b9d1ecac9b1454b30e5da1b8777cbbe3e3e429be0ef997d4b3e",
+      "line": 70,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinConnect/Tests/ShinConnectTests/Chain/JumpHostCommandsTests.swift",
+      "sha256": "9a37e781140f7b9d1ecac9b1454b30e5da1b8777cbbe3e3e429be0ef997d4b3e",
+      "line": 98,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinConnect/Tests/ShinConnectTests/Chain/JumpHostCommandsTests.swift",
+      "sha256": "9a37e781140f7b9d1ecac9b1454b30e5da1b8777cbbe3e3e429be0ef997d4b3e",
+      "line": 99,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinConnect/Tests/ShinConnectTests/Chain/JumpHostCommandsTests.swift",
+      "sha256": "9a37e781140f7b9d1ecac9b1454b30e5da1b8777cbbe3e3e429be0ef997d4b3e",
+      "line": 119,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinConnect/Tests/ShinConnectTests/Chain/JumpHostOptionInjectionTests.swift",
+      "sha256": "8a973450b6c32f68ebc6e1d107ae07462ad5106ca6f7ddd1d93963093642ae87",
+      "line": 55,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinModels/Tests/ShinModelsTests/Settings/OpenSshConfigParserTests.swift",
+      "sha256": "1952e2a37f7bed5dfc8eca91108ec940c3f65e44cf8da871e4697ba1ac0b39cb",
+      "line": 182,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinModels/Tests/ShinModelsTests/Settings/OpenSshConfigParserTests.swift",
+      "sha256": "1952e2a37f7bed5dfc8eca91108ec940c3f65e44cf8da871e4697ba1ac0b39cb",
+      "line": 183,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinModels/Tests/ShinModelsTests/Settings/OpenSshConfigParserTests.swift",
+      "sha256": "1952e2a37f7bed5dfc8eca91108ec940c3f65e44cf8da871e4697ba1ac0b39cb",
+      "line": 186,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinModels/Tests/ShinModelsTests/Settings/OpenSshConfigParserTests.swift",
+      "sha256": "1952e2a37f7bed5dfc8eca91108ec940c3f65e44cf8da871e4697ba1ac0b39cb",
+      "line": 187,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinPlatform/Tests/ShinPlatformTests/LocalNetworkHostTests.swift",
+      "sha256": "32277600c44d3754c7841769040c385a7919ad6ed262e64eba56592bc23dc435",
+      "line": 6,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinPlatform/Tests/ShinPlatformTests/LocalNetworkHostTests.swift",
+      "sha256": "32277600c44d3754c7841769040c385a7919ad6ed262e64eba56592bc23dc435",
+      "line": 12,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinPlatform/Tests/ShinPlatformTests/LocalNetworkHostTests.swift",
+      "sha256": "32277600c44d3754c7841769040c385a7919ad6ed262e64eba56592bc23dc435",
+      "line": 18,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinPlatform/Tests/ShinPlatformTests/LocalNetworkHostTests.swift",
+      "sha256": "32277600c44d3754c7841769040c385a7919ad6ed262e64eba56592bc23dc435",
+      "line": 24,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinPlatform/Tests/ShinPlatformTests/LocalNetworkHostTests.swift",
+      "sha256": "32277600c44d3754c7841769040c385a7919ad6ed262e64eba56592bc23dc435",
+      "line": 45,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinPlatform/Tests/ShinPlatformTests/LocalNetworkHostTests.swift",
+      "sha256": "32277600c44d3754c7841769040c385a7919ad6ed262e64eba56592bc23dc435",
+      "line": 54,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinPlatform/Tests/ShinPlatformTests/LocalNetworkHostTests.swift",
+      "sha256": "32277600c44d3754c7841769040c385a7919ad6ed262e64eba56592bc23dc435",
+      "line": 55,
+      "rule": "private-ipv6",
+      "reason": "Link-local / ULA IPv6 classifier or ProxyJump unit-test fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinPlatform/Tests/ShinPlatformTests/LocalNetworkHostTests.swift",
+      "sha256": "32277600c44d3754c7841769040c385a7919ad6ed262e64eba56592bc23dc435",
+      "line": 58,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinPlatform/Tests/ShinPlatformTests/LocalNetworkHostTests.swift",
+      "sha256": "32277600c44d3754c7841769040c385a7919ad6ed262e64eba56592bc23dc435",
+      "line": 60,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinPlatform/Tests/ShinPlatformTests/ProbeClassificationTests.swift",
+      "sha256": "492cf4769fe741fd4e79f5b9f822e2834753e6299735f9dd81379022f88c63c5",
+      "line": 165,
+      "rule": "private-ip",
+      "reason": "LAN / local-network classifier unit-test IP fixture"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Tests/ShinSSHTests/ECKeyFixtures.swift",
+      "sha256": "18da932a7282934801a6365377688ad7bcc1ed414f7d38dea6486181f3f9b45e",
+      "line": 10,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Tests/ShinSSHTests/ECKeyFixtures.swift",
+      "sha256": "18da932a7282934801a6365377688ad7bcc1ed414f7d38dea6486181f3f9b45e",
+      "line": 25,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Tests/ShinSSHTests/ECKeyFixtures.swift",
+      "sha256": "18da932a7282934801a6365377688ad7bcc1ed414f7d38dea6486181f3f9b45e",
+      "line": 40,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Tests/ShinSSHTests/ECKeyFixtures.swift",
+      "sha256": "18da932a7282934801a6365377688ad7bcc1ed414f7d38dea6486181f3f9b45e",
+      "line": 58,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Tests/ShinSSHTests/ECKeyFixtures.swift",
+      "sha256": "18da932a7282934801a6365377688ad7bcc1ed414f7d38dea6486181f3f9b45e",
+      "line": 76,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Tests/ShinSSHTests/ECKeyFixtures.swift",
+      "sha256": "18da932a7282934801a6365377688ad7bcc1ed414f7d38dea6486181f3f9b45e",
+      "line": 97,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Tests/ShinSSHTests/ECKeyFixtures.swift",
+      "sha256": "18da932a7282934801a6365377688ad7bcc1ed414f7d38dea6486181f3f9b45e",
+      "line": 119,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Vendor/CLibssh2.xcframework/ios-arm64/Headers/CLibssh2/libssh2.h",
+      "sha256": "86cc9fcfd0daa10ba25442e5ecea23db618027362bc85fdc591ec7f5d9d39a91",
+      "line": 1,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Vendor/CLibssh2.xcframework/ios-arm64/Headers/CLibssh2/libssh2.h",
+      "sha256": "86cc9fcfd0daa10ba25442e5ecea23db618027362bc85fdc591ec7f5d9d39a91",
+      "line": 3,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Vendor/CLibssh2.xcframework/ios-arm64/Headers/CLibssh2/libssh2_publickey.h",
+      "sha256": "f1cd086f3950e65635827ee3332c1c6ca62887c0f84369ec58e31974debb36e9",
+      "line": 1,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Vendor/CLibssh2.xcframework/ios-arm64/Headers/CLibssh2/libssh2_sftp.h",
+      "sha256": "b5d864f19af69521278ed953b20b76a32cfdc08014da81d38f59964e7e2e2575",
+      "line": 1,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Vendor/CLibssh2.xcframework/ios-arm64_x86_64-simulator/Headers/CLibssh2/libssh2.h",
+      "sha256": "86cc9fcfd0daa10ba25442e5ecea23db618027362bc85fdc591ec7f5d9d39a91",
+      "line": 1,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Vendor/CLibssh2.xcframework/ios-arm64_x86_64-simulator/Headers/CLibssh2/libssh2.h",
+      "sha256": "86cc9fcfd0daa10ba25442e5ecea23db618027362bc85fdc591ec7f5d9d39a91",
+      "line": 3,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Vendor/CLibssh2.xcframework/ios-arm64_x86_64-simulator/Headers/CLibssh2/libssh2_publickey.h",
+      "sha256": "f1cd086f3950e65635827ee3332c1c6ca62887c0f84369ec58e31974debb36e9",
+      "line": 1,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Vendor/CLibssh2.xcframework/ios-arm64_x86_64-simulator/Headers/CLibssh2/libssh2_sftp.h",
+      "sha256": "b5d864f19af69521278ed953b20b76a32cfdc08014da81d38f59964e7e2e2575",
+      "line": 1,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Vendor/CLibssh2.xcframework/macos-arm64_x86_64/Headers/CLibssh2/libssh2.h",
+      "sha256": "86cc9fcfd0daa10ba25442e5ecea23db618027362bc85fdc591ec7f5d9d39a91",
+      "line": 1,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Vendor/CLibssh2.xcframework/macos-arm64_x86_64/Headers/CLibssh2/libssh2.h",
+      "sha256": "86cc9fcfd0daa10ba25442e5ecea23db618027362bc85fdc591ec7f5d9d39a91",
+      "line": 3,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Vendor/CLibssh2.xcframework/macos-arm64_x86_64/Headers/CLibssh2/libssh2_publickey.h",
+      "sha256": "f1cd086f3950e65635827ee3332c1c6ca62887c0f84369ec58e31974debb36e9",
+      "line": 1,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Vendor/CLibssh2.xcframework/macos-arm64_x86_64/Headers/CLibssh2/libssh2_sftp.h",
+      "sha256": "b5d864f19af69521278ed953b20b76a32cfdc08014da81d38f59964e7e2e2575",
+      "line": 1,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Vendor/LICENSE.txt",
+      "sha256": "8cf16993609d5b465125d57a174caaaebdd4075f81888d14cd785ac70426ae09",
+      "line": 8,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Vendor/LICENSE.txt",
+      "sha256": "8cf16993609d5b465125d57a174caaaebdd4075f81888d14cd785ac70426ae09",
+      "line": 9,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native-ios/Packages/ShinSSH/Vendor/LICENSE.txt",
+      "sha256": "8cf16993609d5b465125d57a174caaaebdd4075f81888d14cd785ac70426ae09",
+      "line": 11,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native-ios/tool/l10n_allowlist.txt",
+      "sha256": "e78cc95105774eb5f3f0be59cba4406ca4b0a2c4e45217346504d1e8ffc108d7",
+      "line": 13,
+      "rule": "private-key",
+      "reason": "Synthetic PEM header/key fixture or UI placeholder (not a real key)"
+    },
+    {
+      "path": "native/ssh_android/include/libssh2.h",
+      "sha256": "86cc9fcfd0daa10ba25442e5ecea23db618027362bc85fdc591ec7f5d9d39a91",
+      "line": 1,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native/ssh_android/include/libssh2.h",
+      "sha256": "86cc9fcfd0daa10ba25442e5ecea23db618027362bc85fdc591ec7f5d9d39a91",
+      "line": 3,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native/ssh_android/include/libssh2_publickey.h",
+      "sha256": "f1cd086f3950e65635827ee3332c1c6ca62887c0f84369ec58e31974debb36e9",
+      "line": 1,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native/ssh_android/include/libssh2_sftp.h",
+      "sha256": "b5d864f19af69521278ed953b20b76a32cfdc08014da81d38f59964e7e2e2575",
+      "line": 1,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native/ssh_android/licenses/libssh2-COPYING",
+      "sha256": "f7f9633cf9ff2f1333f3d7ce46973a8716a4d2a2815ad56f30d437d5fea7bafe",
+      "line": 1,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native/ssh_android/licenses/libssh2-COPYING",
+      "sha256": "f7f9633cf9ff2f1333f3d7ce46973a8716a4d2a2815ad56f30d437d5fea7bafe",
+      "line": 2,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    },
+    {
+      "path": "native/ssh_android/licenses/libssh2-COPYING",
+      "sha256": "f7f9633cf9ff2f1333f3d7ce46973a8716a4d2a2815ad56f30d437d5fea7bafe",
+      "line": 4,
+      "rule": "email",
+      "reason": "Upstream libssh2 copyright attribution header/notice"
+    }
+  ]
+}

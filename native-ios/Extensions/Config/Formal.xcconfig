@@ -1,0 +1,6 @@
+// NR-66 identifier set for the production bundle (M6, NR-80): the Flutter build's identifiers, so the native
+// app is an ordinary update that keeps the extensions' shared Keychain items.
+SHIN_APP_BUNDLE_ID = net.potafree.shinphony
+SHIN_KEYCHAIN_GROUP_PREFIX =
+SHIN_SHARED_KEYCHAIN_GROUP = $(SHIN_KEYCHAIN_GROUP_PREFIX)net.potafree.shinphony.shared
+SHIN_APP_GROUP =

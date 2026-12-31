@@ -1,0 +1,73 @@
+# NR-66: the two app extensions, included from ../project.yml. Each compiles the native extension Swift sources
+# (Extensions/NotificationService, Extensions/TaskActivity) plus the shared Keychain code in Packages/ShinShared
+# (PrivateNotificationShared.swift). Bundle ids and the shared Keychain access group come from Config/Active.xcconfig.
+# Paths here are relative to this file.
+targets:
+  NotificationServiceExtension:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    configFiles:
+      Debug: Config/Active.xcconfig
+      Release: Config/Active.xcconfig
+    sources:
+      - path: NotificationService/NotificationService.swift
+      - path: ../Packages/ShinShared/Sources/ShinShared/Shared/PrivateNotificationShared.swift
+      # Compile the tiny C99 parser into the appex, with its local Swift adapter.
+      - path: ../Packages/ShinHcFormat/Sources/CHcMessage/chc_message.c
+      - path: Format/HcSurfaceFormatter.swift
+      - path: Localizable.xcstrings
+      - path: NotificationService/Info.plist
+        buildPhase: none
+    settings:
+      base:
+        PRODUCT_NAME: NotificationServiceExtension
+        PRODUCT_BUNDLE_IDENTIFIER: $(SHIN_APP_BUNDLE_ID).NotificationService
+        INFOPLIST_FILE: Extensions/NotificationService/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Extensions/NotificationService/NotificationService.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        MARKETING_VERSION: "1.3.6"
+        CURRENT_PROJECT_VERSION: "223"
+        SWIFT_VERSION: "5.0"
+        GCC_C_LANGUAGE_STANDARD: c99
+        HEADER_SEARCH_PATHS: "$(inherited) $(SRCROOT)/Packages/ShinHcFormat/Sources/CHcMessage/include"
+        SWIFT_INCLUDE_PATHS: "$(inherited) $(SRCROOT)/Extensions/Format/Clang"
+  TaskActivityExtension:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    configFiles:
+      Debug: Config/Active.xcconfig
+      Release: Config/Active.xcconfig
+    sources:
+      - path: TaskActivity/TaskActivityAttributes.swift
+      - path: TaskActivity/TaskActivityView.swift
+      - path: TaskActivity/TaskActivityWidget.swift
+      - path: TaskActivity/HostPulseWidget.swift
+      - path: ../Packages/ShinShared/Sources/ShinShared/Shared/WidgetPulseSnapshot.swift
+      - path: ../Packages/ShinShared/Sources/ShinShared/Shared/PrivateNotificationShared.swift
+      # Compile the tiny C99 parser into the appex, with its local Swift adapter.
+      - path: ../Packages/ShinHcFormat/Sources/CHcMessage/chc_message.c
+      - path: Format/HcSurfaceFormatter.swift
+      - path: Localizable.xcstrings
+      - path: TaskActivity/Info.plist
+        buildPhase: none
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) SHIN_HOST_PULSE_WIDGET
+        PRODUCT_NAME: TaskActivityExtension
+        PRODUCT_BUNDLE_IDENTIFIER: $(SHIN_APP_BUNDLE_ID).TaskActivity
+        INFOPLIST_FILE: Extensions/TaskActivity/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Extensions/TaskActivity/TaskActivity.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        MARKETING_VERSION: "1.3.6"
+        CURRENT_PROJECT_VERSION: "223"
+        SWIFT_VERSION: "5.0"
+        GCC_C_LANGUAGE_STANDARD: c99
+        HEADER_SEARCH_PATHS: "$(inherited) $(SRCROOT)/Packages/ShinHcFormat/Sources/CHcMessage/include"
+        SWIFT_INCLUDE_PATHS: "$(inherited) $(SRCROOT)/Extensions/Format/Clang"
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework

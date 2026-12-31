@@ -1,0 +1,5 @@
+{
+  "native/rex_snapshot/ShinphonyRexSnapshot.xcframework/ios-arm64/libShinphonyRexSnapshot.a": "37baa7bcfaf38d31edd774c4dccbee34f5153e6e71ff0ba13426d3c70a318b02",
+  "native/rex_snapshot/ShinphonyRexSnapshot.xcframework/ios-arm64_x86_64-simulator/libShinphonyRexSnapshot.a": "4abe596d9c733039cfc88b3fe8920d9a51032b8e850920965299a60712606696",
+  "native/rex_snapshot/ShinphonyRexSnapshot.xcframework/macos-arm64_x86_64/libShinphonyRexSnapshot.a": "cf9611e35e0a38e23afcec83a860c8284b38f53f09a8e4db996d664bd1bf5b24"
+}

@@ -1,0 +1,4 @@
+# NR-73b (#601): listing 2000 entries loads and lays out within 16 ms (gated Catalyst test,
+# FileBrowserRenderTests/testPerfListing2000EntriesFirstLayoutWithin16ms, SHINPHONY_PERF_BUDGET=1);
+# a swift row cannot run it (UIKitTests match 0 tests under macOS swift test); tracked under #485.
+catalyst filesui-listing-2000-first-layout FilesUI catalyst FilesUIKitTests/FileBrowserRenderTests/testPerfListing2000EntriesFirstLayoutWithin16ms 1

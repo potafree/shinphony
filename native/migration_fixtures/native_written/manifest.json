@@ -1,0 +1,260 @@
+{
+  "fixtures" : [
+    {
+      "file" : "U01-shinphony.serverProfiles.v1.json",
+      "group" : "U01",
+      "key" : "shinphony.serverProfiles.v1",
+      "kind" : "defaults.string",
+      "sha256" : "ccc83f467fe96d982fb34b3d75a7fd64b7ceeb78208d3943164a7cbd1c12d11b",
+      "status" : "valid"
+    },
+    {
+      "file" : "U02-shinphony.sshKeys.v1.json",
+      "group" : "U02",
+      "key" : "shinphony.sshKeys.v1",
+      "kind" : "defaults.string",
+      "sha256" : "42d42e03a3708f598f11beec23a17dea9c5e2d55c4d1f6f9f233107b1a3d9a7f",
+      "status" : "valid"
+    },
+    {
+      "file" : "U03-shinphony.knownHosts.v1.json",
+      "group" : "U03",
+      "key" : "shinphony.knownHosts.v1",
+      "kind" : "defaults.string",
+      "sha256" : "6c6aee7c0c9fdd756733268d78a5f5aef02bb51d99e23b8ebf06bc6b0bd74ac3",
+      "status" : "valid"
+    },
+    {
+      "file" : "U04-shinphony.terminalWorkspace.v1.json",
+      "group" : "U04",
+      "key" : "shinphony.terminalWorkspace.v1",
+      "kind" : "defaults.string",
+      "sha256" : "04a5a3087753cf87838189c24dfbbae12018fe4e888340c352ba4995608f8c07",
+      "status" : "valid"
+    },
+    {
+      "file" : "U05-security.biometricKeys.json",
+      "group" : "U05",
+      "key" : "security.biometricKeys",
+      "kind" : "defaults.bool",
+      "sha256" : "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "status" : "valid"
+    },
+    {
+      "file" : "U05-security.biometricKeys.policy.json",
+      "group" : "U05",
+      "key" : "security.biometricKeys.policy",
+      "kind" : "defaults.string",
+      "sha256" : "53462238648544862391588979e07fa954794c7147c477f04f080de2676dc0d2",
+      "status" : "valid"
+    },
+    {
+      "file" : "U05-security.biometricKeys.windowMinutes.json",
+      "group" : "U05",
+      "key" : "security.biometricKeys.windowMinutes",
+      "kind" : "defaults.int",
+      "sha256" : "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb",
+      "status" : "valid"
+    },
+    {
+      "file" : "U05-security.biometricKeys.alwaysAsk.json",
+      "group" : "U05",
+      "key" : "security.biometricKeys.alwaysAsk",
+      "kind" : "defaults.stringList",
+      "sha256" : "b8ac5966afe03e10684c13e03768cba52411c1a4a922bb92471a6ce0afcaf940",
+      "status" : "valid"
+    },
+    {
+      "file" : "U05-security.biometricKeys.keepOpenHours.json",
+      "group" : "U05",
+      "key" : "security.biometricKeys.keepOpenHours",
+      "kind" : "defaults.int",
+      "sha256" : "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "status" : "valid"
+    },
+    {
+      "file" : "U05-security.biometricKeys.changedNoteSeen.json",
+      "group" : "U05",
+      "key" : "security.biometricKeys.changedNoteSeen",
+      "kind" : "defaults.bool",
+      "sha256" : "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "status" : "valid"
+    },
+    {
+      "file" : "U06-security.deviceKeys.noFaceId.json",
+      "group" : "U06",
+      "key" : "security.deviceKeys.noFaceId",
+      "kind" : "defaults.stringList",
+      "sha256" : "3ef0bdc2a1dc564c1a8818c82d04e02e44095e1bdb168767e87f86fb06b018fe",
+      "status" : "valid"
+    },
+    {
+      "file" : "U07-ssh.hardwareMigration.v1.00000000-0000-4000-8000-000000000001.json",
+      "group" : "U07",
+      "key" : "ssh.hardwareMigration.v1.00000000-0000-4000-8000-000000000001",
+      "kind" : "defaults.string",
+      "sha256" : "640e9d340c8a23f53811e6551314343b1e2e5e165de4fbda66da03e4d0c18081",
+      "status" : "valid"
+    },
+    {
+      "file" : "U08-ssh.hardwareRouteSecrets.v1.00000000-0000-4000-8000-000000000001.json",
+      "group" : "U08",
+      "key" : "ssh.hardwareRouteSecrets.v1.00000000-0000-4000-8000-000000000001",
+      "kind" : "defaults.stringList",
+      "sha256" : "582d9a1d0d2e37446933dffa280fdf9f30b87a841a6ab79325214e66926670e4",
+      "status" : "valid"
+    },
+    {
+      "file" : "U09-ssh.protectedPasswordTransactions.v1.json",
+      "group" : "U09",
+      "key" : "ssh.protectedPasswordTransactions.v1",
+      "kind" : "defaults.string",
+      "sha256" : "5d43b67833c2e85205d371251a9a72531fcf84bdc857b68821638bf61e9e9daf",
+      "status" : "valid"
+    },
+    {
+      "file" : "U10-ssh.hardwareMigration.v1.00000000-0000-4000-8000-000000000010.json",
+      "group" : "U10",
+      "key" : "ssh.hardwareMigration.v1.00000000-0000-4000-8000-000000000010",
+      "kind" : "defaults.string",
+      "sha256" : "38ea2adacc9859ab698eea776fb0ed83c0a0fb6c3bd646749e5e73d4af403229",
+      "status" : "valid"
+    },
+    {
+      "file" : "U10-notification.revoke.pending.json",
+      "group" : "U10",
+      "key" : "notification.revoke.pending",
+      "kind" : "defaults.string",
+      "sha256" : "a67fcd0b6cc50920f0914946295526858028677ed9913f3c8fceed98884e66af",
+      "status" : "valid"
+    },
+    {
+      "file" : "U12-shinphony.systemWorkspaceThemes.v1.json",
+      "group" : "U12",
+      "key" : "shinphony.systemWorkspaceThemes.v1",
+      "kind" : "defaults.string",
+      "sha256" : "d03e6071f5840b2ec4323c448cba8f3770bd8520432f8f11f2ba29fd79763ea1",
+      "status" : "valid"
+    },
+    {
+      "file" : "U13-shinphony.terminalAppearanceSettings.v1.json",
+      "group" : "U13",
+      "key" : "shinphony.terminalAppearanceSettings.v1",
+      "kind" : "defaults.string",
+      "sha256" : "0feb353fe7daebf76e7bb0d73d3d97114a95080305b03ffa487292dd129e882f",
+      "status" : "valid"
+    },
+    {
+      "file" : "U15-shinphony.terminalCustomActions.v1.json",
+      "group" : "U15",
+      "key" : "shinphony.terminalCustomActions.v1",
+      "kind" : "defaults.string",
+      "sha256" : "91cd71c30ca0bafef1f7087f67a6b2873785f3975f2b84a2baed2a92de657c86",
+      "status" : "valid"
+    },
+    {
+      "file" : "U16-shinphony.backgroundKeepAliveSettings.v1.json",
+      "group" : "U16",
+      "key" : "shinphony.backgroundKeepAliveSettings.v1",
+      "kind" : "defaults.string",
+      "sha256" : "8a81372d6c3aa0de6bc9f483afe374e2e22093526af665f48f2e8713cbfcdd96",
+      "status" : "valid"
+    },
+    {
+      "file" : "U17-shinphony.filesRootHistory.v1.json",
+      "group" : "U17",
+      "key" : "shinphony.filesRootHistory.v1",
+      "kind" : "defaults.string",
+      "sha256" : "20b475732a97ab97630a62b5f36c646da7619214d5c1c668e8851e8873ea853c",
+      "status" : "valid"
+    },
+    {
+      "file" : "U19-voice_settings.v1.json",
+      "group" : "U19",
+      "key" : "voice_settings.v1",
+      "kind" : "defaults.string",
+      "sha256" : "dd52003011f4e1dc98ba107c1a39f2f989a573c94c6d22c20ab78ef0d2a9744c",
+      "status" : "valid"
+    },
+    {
+      "file" : "U21-liveActivity.followed.json",
+      "group" : "U21",
+      "key" : "liveActivity.followed",
+      "kind" : "defaults.string",
+      "sha256" : "4612bcbb587df97031f8efd3cedbc2a009095fb88a0a39fbc0f140fd2bae6e37",
+      "status" : "valid"
+    },
+    {
+      "file" : "U22-notification.daemon.00000000-0000-4000-8000-000000000001.json",
+      "group" : "U22",
+      "key" : "notification.daemon.00000000-0000-4000-8000-000000000001",
+      "kind" : "defaults.string",
+      "sha256" : "effcb9d8ce6aecd1f843874c2118f3f3ee22ec947dc94aeb3fbbb64525b475a6",
+      "status" : "valid"
+    },
+    {
+      "file" : "U23-shinphony.serverPlatforms.v1.json",
+      "group" : "U23",
+      "key" : "shinphony.serverPlatforms.v1",
+      "kind" : "defaults.string",
+      "sha256" : "b7b2254ff31cdb5b0a1674cfefb763807fed0fd8d767243f4293217fab4162fb",
+      "status" : "valid"
+    },
+    {
+      "file" : "U28-shinphony.agents.lastSeen.v1.json",
+      "group" : "U28",
+      "key" : "shinphony.agents.lastSeen.v1",
+      "kind" : "defaults.string",
+      "sha256" : "f29dce6c2f349af83dda7b19233ba9520f32b03dcece7be638df336de6465844",
+      "status" : "valid"
+    },
+    {
+      "file" : "U32-shinphony.createOperation.v1.__00000000-0000-4000-8000-000000000001___192.0.2.10__22__alex__.json",
+      "group" : "U32",
+      "key" : "shinphony.createOperation.v1.[\"00000000-0000-4000-8000-000000000001\",\"192.0.2.10\",22,\"alex\"]",
+      "kind" : "defaults.string",
+      "sha256" : "0226f3b83bdad27ce34e8e22a145a40f89094510fdcca5373afced89b5155651",
+      "status" : "valid"
+    },
+    {
+      "account" : "ssh.pairing.pending.v1",
+      "file" : "K06-ssh.pairing.pending.v1.json",
+      "group" : "K06",
+      "key" : "ssh.pairing.pending.v1",
+      "kind" : "keychain.string",
+      "service" : "flutter_secure_storage_service",
+      "sha256" : "6ca5238d4af42658754c09694d7f070729d7d8f8eb60514f242bf4d9b28a904f",
+      "status" : "valid"
+    },
+    {
+      "account" : "preview",
+      "file" : "K12-preview.json",
+      "group" : "K12",
+      "key" : "preview",
+      "kind" : "keychain.json",
+      "service" : "shinphony.notify.meta",
+      "sha256" : "c7886d40dc95fb2463f7ef8de4774f95c8133af8f638dda07628533371292637",
+      "status" : "valid"
+    },
+    {
+      "account" : "hostref.examplehostref000001",
+      "file" : "K12-hostref.examplehostref000001.json",
+      "group" : "K12",
+      "key" : "hostref.examplehostref000001",
+      "kind" : "keychain.json",
+      "service" : "shinphony.notify.meta",
+      "sha256" : "0ae6fa3163fb7c0313ca40afd59d49eb329f12cf4fa9acf84f1e7b810c0a08f9",
+      "status" : "valid"
+    },
+    {
+      "account" : "example-activity-0001",
+      "file" : "K13-example-activity-0001.json",
+      "group" : "K13",
+      "key" : "example-activity-0001",
+      "kind" : "keychain.json",
+      "service" : "net.potafree.shinphony.activity",
+      "sha256" : "4be03556b34b993cc33acddcea596ed2fda97a959f7ff344482823a36142e8e3",
+      "status" : "valid"
+    }
+  ]
+}

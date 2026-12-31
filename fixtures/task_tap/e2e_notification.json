@@ -1,0 +1,27 @@
+{
+  "source": "ShinphonyHook server/apns-core.mjs notificationRequest: a sealed notification (no readable text, no route)",
+  "payload": {
+    "aps": {
+      "alert": {
+        "title": "Shinphony",
+        "body": "Needs your attention"
+      },
+      "sound": "default",
+      "mutable-content": 1,
+      "thread-id": "WBi3H4ssf9hb7_cJb6yMMn"
+    },
+    "shinphony": {
+      "version": 1,
+      "eventId": "sealed-route",
+      "hostId": "devbox",
+      "status": "attention"
+    },
+    "e2e": {
+      "v": 1,
+      "epk": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+      "n": "AwMDAwMDAwMDAwMD",
+      "ct": "CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJ"
+    },
+    "hostRef": "WBi3H4ssf9hb7_cJb6yMMn"
+  }
+}

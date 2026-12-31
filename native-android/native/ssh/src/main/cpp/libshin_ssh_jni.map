@@ -1,0 +1,8 @@
+{
+  global:
+    Java_net_potafree_shinphony_native_ssh_*;
+    JNI_OnLoad;
+    JNI_OnUnload;
+  local:
+    *;
+};

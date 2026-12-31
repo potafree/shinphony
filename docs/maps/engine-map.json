@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "engines": [
+    {
+      "id": "ghostty-vt",
+      "name": "Ghostty VT",
+      "sharingMode": "shared-binary",
+      "iosPackage": "GhosttyVT",
+      "iosSources": [
+        "native/ghostty_vt/GhosttyVT.xcframework"
+      ],
+      "androidModule": ":native:ghostty-vt",
+      "androidCMake": "native-android/native/ghostty-vt/src/main/cpp/CMakeLists.txt",
+      "sharedSourceFiles": [],
+      "iosBenchmark": "native-ios/Packages/Bench/Sources/Bench/TermBench.swift",
+      "androidBenchmark": "native-android/app/src/androidTest/kotlin/net/potafree/shinphony/CoreEngineDeviceBenchmarkTest.kt",
+      "targetBudget": "4 MiB feed throughput (MiB/s), baseline on device"
+    },
+    {
+      "id": "rex-snapshot",
+      "name": "Rex snapshot",
+      "sharingMode": "shared-binary",
+      "iosPackage": "RexSnapshot",
+      "iosSources": [
+        "native-ios/Packages/RexSnapshot/Sources/CRexSnapshot",
+        "native/rex_snapshot"
+      ],
+      "androidModule": ":native:rex",
+      "androidCMake": "native-android/native/rex/src/main/cpp/CMakeLists.txt",
+      "sharedSourceFiles": [],
+      "iosBenchmark": "native-ios/Packages/RexSnapshot/Tests/RexSnapshotTests/RexSnapshotTests.swift",
+      "androidBenchmark": "native-android/app/src/androidTest/kotlin/net/potafree/shinphony/NativeSmokeInstrumentedTest.kt",
+      "targetBudget": "Snapshot fixture exact decode; throughput baseline pending"
+    },
+    {
+      "id": "libssh2-crypto",
+      "name": "libssh2 / OpenSSL",
+      "sharingMode": "shared-binary",
+      "iosPackage": "ShinSSH",
+      "iosSources": [
+        "native-ios/Packages/ShinSSH/Vendor/CLibssh2.xcframework"
+      ],
+      "androidModule": ":native:ssh",
+      "androidCMake": "native-android/native/ssh/src/main/cpp/CMakeLists.txt",
+      "sharedSourceFiles": [],
+      "iosBenchmark": "native-ios/Packages/ShinSSH/Tests/ShinSSHTests/ChannelFlowTests.swift",
+      "androidBenchmark": "native-android/app/src/androidTest/kotlin/net/potafree/shinphony/NativeSmokeInstrumentedTest.kt",
+      "targetBudget": "Pinned libssh2/OpenSSL versions; throughput baseline pending"
+    },
+    {
+      "id": "cmarkdown-md4c",
+      "name": "MD4C Markdown",
+      "sharingMode": "shared-source",
+      "iosPackage": "ShinMarkdown",
+      "iosSources": [
+        "native-ios/Packages/ShinMarkdown/Sources/CMarkdown"
+      ],
+      "androidModule": ":native:markdown",
+      "androidCMake": "native-android/native/markdown/src/main/cpp/CMakeLists.txt",
+      "sharedSourceFiles": [
+        "native-ios/Packages/ShinMarkdown/Sources/CMarkdown/md4c.c",
+        "native-ios/Packages/ShinMarkdown/Sources/CMarkdown/entity.c"
+      ],
+      "iosBenchmark": "native-ios/Packages/ShinMarkdown/Tests/ShinMarkdownTests/MarkdownParserSpeedTests.swift",
+      "androidBenchmark": [
+        "native-android/native/markdown/src/test/kotlin/net/potafree/shinphony/native/markdown/CoreEngineBenchmarkTest.kt",
+        "native-android/app/src/androidTest/kotlin/net/potafree/shinphony/CoreEngineDeviceBenchmarkTest.kt"
+      ],
+      "targetBudget": "150 KiB guide mean <= 4 ms; dense mean <= 8 ms"
+    },
+    {
+      "id": "cmermaid",
+      "name": "CMermaid flowchart (C99)",
+      "sharingMode": "shared-source",
+      "iosPackage": "ShinMarkdown",
+      "iosSources": [
+        "native-ios/Packages/ShinMarkdown/Sources/CMermaid"
+      ],
+      "androidModule": ":native:markdown",
+      "androidCMake": "native-android/native/markdown/src/main/cpp/CMakeLists.txt",
+      "sharedSourceFiles": [
+        "native-ios/Packages/ShinMarkdown/Sources/CMermaid/mermaid_api.c",
+        "native-ios/Packages/ShinMarkdown/Sources/CMermaid/mermaid_parser.c",
+        "native-ios/Packages/ShinMarkdown/Sources/CMermaid/mermaid_layout.c",
+        "native-ios/Packages/ShinMarkdown/Sources/CMermaid/mermaid_emit.c"
+      ],
+      "iosBenchmark": "native-ios/Packages/ShinMarkdown/Tests/ShinMarkdownTests/MermaidLayoutSpeedTests.swift",
+      "androidBenchmark": [
+        "native-android/native/markdown/src/test/kotlin/net/potafree/shinphony/native/markdown/CoreEngineBenchmarkTest.kt",
+        "native-android/app/src/androidTest/kotlin/net/potafree/shinphony/CoreEngineDeviceBenchmarkTest.kt"
+      ],
+      "targetBudget": "120 nodes median <= 3 ms; 600 nodes median <= 10 ms"
+    },
+    {
+      "id": "chc-message",
+      "name": "CHcMessage scanner",
+      "sharingMode": "shared-source",
+      "iosPackage": "ShinHcFormat",
+      "iosSources": [
+        "native-ios/Packages/ShinHcFormat/Sources/CHcMessage"
+      ],
+      "androidModule": ":native:markdown",
+      "androidCMake": "native-android/native/markdown/src/main/cpp/CMakeLists.txt",
+      "sharedSourceFiles": [
+        "native-ios/Packages/ShinHcFormat/Sources/CHcMessage/chc_message.c"
+      ],
+      "iosBenchmark": "native-ios/Packages/ShinHcFormat/Tests/CHcMessageTests/chc_message_tests.c",
+      "androidBenchmark": [
+        "native-android/native/markdown/src/test/kotlin/net/potafree/shinphony/native/markdown/CoreEngineBenchmarkTest.kt",
+        "native-android/app/src/androidTest/kotlin/net/potafree/shinphony/CoreEngineDeviceBenchmarkTest.kt"
+      ],
+      "targetBudget": "Malformed scan <= 4 work units per input byte"
+    },
+    {
+      "id": "terminal-gpu-renderer",
+      "name": "Terminal GPU renderer",
+      "sharingMode": "platform-native-equivalent",
+      "iosPackage": "TerminalRenderer",
+      "iosSources": [
+        "native-ios/Packages/TerminalRenderer/Sources/TerminalRenderer"
+      ],
+      "androidModule": ":native:terminal-gl",
+      "androidCMake": "native-android/native/terminal-gl/src/main/cpp/CMakeLists.txt",
+      "sharedSourceFiles": [],
+      "iosBenchmark": "native-ios/Packages/TerminalRenderer/Tests/TerminalRendererTests/SceneAndBudgetTests.swift",
+      "androidBenchmark": "native-android/app/src/androidTest/kotlin/net/potafree/shinphony/TerminalGlInstrumentedTest.kt",
+      "targetBudget": "Platform renderer frame budgets and idle behavior"
+    },
+    {
+      "id": "remote-screen-codec-udp",
+      "name": "Remote screen codec and UDP",
+      "sharingMode": "platform-native-equivalent",
+      "iosPackage": "ScreenUI",
+      "iosSources": [
+        "native-ios/Packages/ScreenUI/Sources/ScreenUI",
+        "apple/RemoteScreen/Sources/ShinphonyRemoteScreen"
+      ],
+      "androidModule": ":native:screen-codec",
+      "androidCMake": "native-android/native/screen-codec/src/main/cpp/CMakeLists.txt",
+      "sharedSourceFiles": [],
+      "iosBenchmark": [
+        "native-ios/Packages/ScreenUI/Tests/ScreenUITests/ScreenPerformanceBenchmarkTests.swift",
+        "apple/RemoteScreen/Tests/ShinphonyRemoteScreenTests/ScreenUDPCryptoReplayTests.swift"
+      ],
+      "androidBenchmark": [
+        "native-android/app/src/androidTest/kotlin/net/potafree/shinphony/CoreEngineDeviceBenchmarkTest.kt",
+        "native-android/core/screen-proto/src/test/kotlin/net/potafree/shinphony/core/screenproto/ScreenUDPCryptoReplayAndSharderTest.kt"
+      ],
+      "targetBudget": "Secure UDP + Reed-Solomon FEC throughput (MiB/s, us/frame)"
+    },
+    {
+      "id": "mosh-and-e2e-crypto",
+      "name": "Mosh and E2E crypto",
+      "sharingMode": "platform-native-equivalent",
+      "iosPackage": "ShinMosh",
+      "iosSources": [
+        "native-ios/Packages/ShinMosh/Sources/ShinMosh"
+      ],
+      "androidModule": ":core:mosh",
+      "androidCMake": null,
+      "sharedSourceFiles": [],
+      "iosBenchmark": "native-ios/Packages/ShinMosh/Tests/ShinMoshTests/MoshCryptoTests.swift",
+      "androidBenchmark": "native-android/app/src/androidTest/kotlin/net/potafree/shinphony/CoreEngineDeviceBenchmarkTest.kt",
+      "targetBudget": "10,000 AES-128-OCB3 round trips (packets/s, us/pkt)"
+    }
+  ]
+}

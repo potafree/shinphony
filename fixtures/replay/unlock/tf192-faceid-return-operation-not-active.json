@@ -1,0 +1,201 @@
+{
+ "v": 1,
+ "name": "tf192-faceid-return-operation-not-active",
+ "note": "TF 192 (1.2.7, 2026-11-29, tap-trace-20261129-0935; Astra's reading in docs/iterations/iter-20261129-faceid-return/plan.md \"Round 2\"; records rebuilt from that reading, ids and times re-made, sweep counts zeroed). After 30 min away with Keep unlocked 24 h and a device key on a jump host, the return reconnect started while the app was active (round 1's wait), but iOS went inactive again as the signature ended (the second resume sweep follows at +3.2 s): the end check failed with operation_not_active and the return surfaced as unlock_interrupted. The user's Retry reused the same unlock four times and connected. Fixed in round 2: an .inactive at the end of a key operation waits (bounded) for active with the same epoch.",
+ "created": "2026-11-29T09:35:37.234669Z",
+ "window": {
+  "from": "2026-11-29T09:35:10.100000Z",
+  "to": "2026-11-29T09:35:17.700000Z"
+ },
+ "hook": [],
+ "app": [
+  {
+   "v": 1,
+   "at": "2026-11-29T09:35:10.100000Z",
+   "layer": "app",
+   "event": "in-283f555ff1b1e932",
+   "step": "app",
+   "outcome": "ok",
+   "reason": "app.foreground",
+   "data": {
+    "away_s": 1800
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T09:35:10.140000Z",
+   "layer": "app",
+   "event": "in-b4fe9f21125cf653",
+   "step": "notify",
+   "outcome": "ok",
+   "reason": "notify.sweep",
+   "data": {
+    "trigger": "resume",
+    "delivered": 0,
+    "removed": 0,
+    "keptNewer": 0,
+    "keptStillAsks": 0,
+    "keptUnknown": 0,
+    "keptNoSession": 0,
+    "keptNotNeedsYou": 0
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T09:35:11.000000Z",
+   "layer": "app",
+   "event": "in-55894100df4d42d5",
+   "step": "unlock",
+   "outcome": "skip",
+   "reason": "unlock.refused",
+   "data": {
+    "flow": "connect",
+    "credential": "device_key",
+    "policy": "keep_while_open",
+    "background": true,
+    "why": "device_key",
+    "fail": "operation_not_active"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T09:35:11.000100Z",
+   "layer": "app",
+   "event": "in-a7dfd973eff70c5c",
+   "step": "connect",
+   "outcome": "fail",
+   "reason": "connect.ssh_failed",
+   "data": {
+    "flow": "terminal",
+    "stage": "jump",
+    "cause": "unlock_interrupted",
+    "attempt": 1
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T09:35:11.000200Z",
+   "layer": "app",
+   "event": "in-afe7875785577519",
+   "step": "connect",
+   "outcome": "fail",
+   "reason": "connect.ensure",
+   "data": {
+    "trigger": "return",
+    "cause": "unlock_interrupted"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T09:35:11.000300Z",
+   "layer": "app",
+   "event": "in-7c43b0b4c32f339b",
+   "step": "connect",
+   "outcome": "fail",
+   "reason": "connect.failed",
+   "data": {
+    "via": "return",
+    "cause": "unlock_interrupted"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T09:35:13.300000Z",
+   "layer": "app",
+   "event": "in-f9336926a15b9208",
+   "step": "notify",
+   "outcome": "ok",
+   "reason": "notify.sweep",
+   "data": {
+    "trigger": "resume",
+    "delivered": 0,
+    "removed": 0,
+    "keptNewer": 0,
+    "keptStillAsks": 0,
+    "keptUnknown": 0,
+    "keptNoSession": 0,
+    "keptNotNeedsYou": 0
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T09:35:16.200000Z",
+   "layer": "app",
+   "event": "in-0ef61fe469263455",
+   "step": "unlock",
+   "outcome": "ok",
+   "reason": "unlock.reused",
+   "data": {
+    "flow": "connect",
+    "credential": "device_key",
+    "policy": "keep_while_open",
+    "age_s": 1800,
+    "ms": 20,
+    "inactive": false
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T09:35:16.500000Z",
+   "layer": "app",
+   "event": "in-3c54edb0f7dc18fe",
+   "step": "unlock",
+   "outcome": "ok",
+   "reason": "unlock.reused",
+   "data": {
+    "flow": "connect",
+    "credential": "device_key",
+    "policy": "keep_while_open",
+    "age_s": 1800,
+    "ms": 9,
+    "inactive": false
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T09:35:16.800000Z",
+   "layer": "app",
+   "event": "in-9a116f36f3da6215",
+   "step": "unlock",
+   "outcome": "ok",
+   "reason": "unlock.reused",
+   "data": {
+    "flow": "connect",
+    "credential": "device_key",
+    "policy": "keep_while_open",
+    "age_s": 1800,
+    "ms": 12,
+    "inactive": false
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T09:35:17.100000Z",
+   "layer": "app",
+   "event": "in-fcd4c68c600c1fe9",
+   "step": "unlock",
+   "outcome": "ok",
+   "reason": "unlock.reused",
+   "data": {
+    "flow": "connect",
+    "credential": "device_key",
+    "policy": "keep_while_open",
+    "age_s": 1800,
+    "ms": 14,
+    "inactive": false
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T09:35:17.700000Z",
+   "layer": "app",
+   "event": "in-5c31701e7ce81221",
+   "step": "connect",
+   "outcome": "ok",
+   "reason": "connect.ensure",
+   "data": {
+    "trigger": "retry"
+   }
+  }
+ ]
+}

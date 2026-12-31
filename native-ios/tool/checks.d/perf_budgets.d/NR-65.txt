@@ -1,0 +1,2 @@
+# NR-65: pure delivered-clear sweep over 500 delivered notifications <= 5 ms.
+swift shinnotify-sweep-500-5ms ShinNotify release DeliveredSweepTests/testPerfSweep500Within5ms 1

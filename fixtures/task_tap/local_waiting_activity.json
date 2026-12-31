@@ -1,0 +1,13 @@
+{
+  "source": "ios/Runner/TaskActivityManager.swift \"start\": the locally started activity, status \"waiting\"",
+  "attributes": {
+    "hostId": "devbox",
+    "hostName": "Mac mini"
+  },
+  "contentState": {
+    "status": "waiting",
+    "state": "waiting",
+    "startedAt": 1794000000,
+    "updatedAt": 1794000000
+  }
+}

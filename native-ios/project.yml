@@ -1,0 +1,252 @@
+# XcodeGen spec for Shinphony.xcodeproj (SP-01). The generated project is
+# committed; regenerate with `xcodegen generate` in this directory after
+# structural changes. SP-01 scope: one app target + one UI-test target,
+# referencing only local packages (plan §3.1). This file is the hot-shared
+# project's source spec: one line of work edits it at a time.
+name: Shinphony
+# NR-66: the Notification Service and Live Activity extension targets.
+include:
+  - Extensions/targets.yml
+options:
+  bundleIdPrefix: net.potafree.shinphony
+  minimumVersion: "17.0"
+  # #906: English is the development language; the app ships Simplified and Traditional Chinese.
+  developmentLanguage: en
+  knownRegions:
+    - en
+    - Base
+    - zh-Hans
+    - zh-Hant
+    - ja
+    - ko
+    - de
+    - fr
+    - es
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    # Left empty so external contributors build unsigned Simulator targets with
+    # zero signing setup. Set your own team via native-ios/Config/Local.xcconfig
+    # or `DEVELOPMENT_TEAM=...` on the xcodebuild command line.
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+packages:
+  AppWiring:
+    path: App/Wiring
+  AppShell:
+    path: Packages/AppShell
+  AppCore:
+    path: Packages/AppCore
+  HomeUI:
+    path: Packages/HomeUI
+  Inventory:
+    path: Packages/Inventory
+  ServerUI:
+    path: Packages/ServerUI
+  ShinAuth:
+    path: Packages/ShinAuth
+  ShinConnect:
+    path: Packages/ShinConnect
+  ShinDesign:
+    path: Packages/ShinDesign
+  ShinKit:
+    path: Packages/ShinKit
+  ShinL10n:
+    path: Packages/ShinL10n
+  ShinModels:
+    path: Packages/ShinModels
+  ShinStore:
+    path: Packages/ShinStore
+  ShinTrace:
+    path: Packages/ShinTrace
+  TerminalCore:
+    path: Packages/TerminalCore
+  TerminalRenderer:
+    path: Packages/TerminalRenderer
+  TerminalScreen:
+    path: Packages/TerminalScreen
+  TerminalUI:
+    path: Packages/TerminalUI
+  Sessions:
+    path: Packages/Sessions
+  ShinSSH:
+    path: Packages/ShinSSH
+  RexSnapshot:
+    path: Packages/RexSnapshot
+  SettingsUI:
+    path: Packages/SettingsUI
+  MigrationUI:
+    path: Packages/MigrationUI
+  ShinRouting:
+    path: Packages/ShinRouting
+  ShinPlatform:
+    path: Packages/ShinPlatform
+  FilesUI:
+    path: Packages/FilesUI
+  ShinMarkdown:
+    path: Packages/ShinMarkdown
+  ShinFiles:
+    path: Packages/ShinFiles
+  GitUI:
+    path: Packages/GitUI
+  ShinGit:
+    path: Packages/ShinGit
+  ShinVoice:
+    path: Packages/ShinVoice
+  # NR-99 (M4): pairing, notifications, onboarding, Live Activity.
+  OnboardingUI:
+    path: Packages/OnboardingUI
+  NotifyUI:
+    path: Packages/NotifyUI
+  ShinNotify:
+    path: Packages/ShinNotify
+  ShinPairing:
+    path: Packages/ShinPairing
+  ShinShared:
+    path: Packages/ShinShared
+  ShinHcFormat:
+    path: Packages/ShinHcFormat
+  ShinExtensions:
+    path: Extensions/Kit
+  ShinMosh:
+    path: Packages/ShinMosh
+  ScreenUI:
+    path: Packages/ScreenUI
+  RemoteScreen:
+    path: ../apple/RemoteScreen
+targets:
+  Shinphony:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    configFiles:
+      Debug: Extensions/Config/Active.xcconfig
+      Release: Extensions/Config/Active.xcconfig
+    sources:
+      - path: App
+        excludes:
+          - Wiring/**
+          - Shinphony.entitlements
+      # NR-99: the widget's ActivityAttributes, shared with the extension (ActivityKit matches by type name).
+      - path: Extensions/TaskActivity/TaskActivityAttributes.swift
+      - path: Extensions/Format/HcSurfaceFormatter.swift
+    settings:
+      configs:
+        Debug:
+          SHIN_APS_ENVIRONMENT: development
+          SHIN_NOTIFICATION_LANE: sandbox
+        Release:
+          SHIN_APS_ENVIRONMENT: production
+          SHIN_NOTIFICATION_LANE: production
+      base:
+        CODE_SIGN_ENTITLEMENTS: App/Shinphony.entitlements
+        PRODUCT_NAME: Shinphony
+        PRODUCT_BUNDLE_IDENTIFIER: $(SHIN_APP_BUNDLE_ID)
+        INFOPLIST_FILE: App/Info.plist
+        MARKETING_VERSION: "1.3.6"
+        CURRENT_PROJECT_VERSION: "223"
+    dependencies:
+      - package: AppWiring
+      - package: AppShell
+      - package: AppCore
+      - package: HomeUI
+      - package: Inventory
+      - package: ServerUI
+      - package: ShinAuth
+      - product: ShinConnect
+        package: ShinConnect
+      - product: ShinConnectSSH
+        package: ShinConnect
+      - package: ShinDesign
+      - package: ShinKit
+      - package: ShinModels
+      - package: ShinStore
+      - package: ShinTrace
+      - package: TerminalCore
+      - package: TerminalRenderer
+      - package: TerminalScreen
+      - package: TerminalUI
+      - product: Sessions
+        package: Sessions
+      - package: ShinSSH
+      - package: RexSnapshot
+      - package: SettingsUI
+      - package: MigrationUI
+      - package: ShinRouting
+      - package: ShinPlatform
+      - package: FilesUI
+      - package: ShinMarkdown
+      - package: ShinFiles
+      - package: GitUI
+      - package: ShinGit
+      - package: ShinVoice
+      - package: OnboardingUI
+      - package: NotifyUI
+      - package: ShinNotify
+      - package: ShinPairing
+      - package: ShinShared
+      - package: ShinHcFormat
+      - package: ShinExtensions
+      - package: ShinMosh
+      - package: ScreenUI
+      - product: ShinphonyRemoteScreen
+        package: RemoteScreen
+      - package: ShinL10n
+      # NR-66: embedded app extensions (Extensions/targets.yml).
+      - target: NotificationServiceExtension
+      - target: TaskActivityExtension
+  ShinphonyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: ShinphonyUITests
+        excludes:
+          - "*.sh"
+    settings:
+      base:
+        PRODUCT_NAME: ShinphonyUITests
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(SHIN_APP_BUNDLE_ID).UITests
+    dependencies:
+      - target: Shinphony
+  # SP-12: external measurement harness. Launches any app by bundle id
+  # (BENCH_APP_BUNDLE_ID) and times cold start to the terminal-ready
+  # marker; it must install alongside whatever app is measured, so it
+  # depends on the spike app only as its test host.
+  BenchUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - BenchUITests
+    settings:
+      base:
+        PRODUCT_NAME: BenchUITests
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(SHIN_APP_BUNDLE_ID).BenchUITests
+    dependencies:
+      - target: Shinphony
+schemes:
+  Shinphony:
+    build:
+      targets:
+        Shinphony: all
+        ShinphonyUITests: [test]
+    test:
+      targets:
+        - ShinphonyUITests
+    run:
+      config: Debug
+  Bench:
+    build:
+      targets:
+        Shinphony: all
+        BenchUITests: [test]
+    test:
+      targets:
+        - BenchUITests
+    run:
+      config: Debug

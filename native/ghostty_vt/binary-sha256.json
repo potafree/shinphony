@@ -1,0 +1,6 @@
+{
+  "native/ghostty_vt/GhosttyVT.xcframework/ios-arm64/libShinphonyGhosttyVT.a": "deaecf89dd5463d4e85eea780f39b61f7cfad634245c6e011d7819fe1e387bea",
+  "native/ghostty_vt/GhosttyVT.xcframework/ios-arm64_x86_64-maccatalyst/libShinphonyGhosttyVT.a": "8b11986a86f49779a3d30cbf3eb11b0be1de94241f19fe6b0ea92c229bd369d0",
+  "native/ghostty_vt/GhosttyVT.xcframework/ios-arm64_x86_64-simulator/libShinphonyGhosttyVT.a": "2ba1e5607f8dbc61f0aa465acfc830b8c318007f3be6fa8d5ba95a6e4667ccee",
+  "native/ghostty_vt/GhosttyVT.xcframework/macos-arm64_x86_64/libShinphonyGhosttyVT.a": "294c1ff39568f94380ff2551463a9b3a9943e0e1ef85432293d9431eb15ea1ea"
+}

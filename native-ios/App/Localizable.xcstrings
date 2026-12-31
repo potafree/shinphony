@@ -1,0 +1,59 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "shinphony.localNetwork.deniedSettingsExplanation": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony kann diesen Computer nicht erreichen, weil der Zugriff auf das lokale Netzwerk für diese App abgelehnt wurde. Öffne Einstellungen > Datenschutz & Sicherheit > Lokales Netzwerk, erlaube Shinphony und verbinde dich erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony cannot reach this computer because Local Network access was denied for this app. Open Settings > Privacy & Security > Local Network and allow Shinphony, then try connecting again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony no puede conectar con este equipo porque se denegó el acceso a la red local para esta app. Abre Ajustes > Privacidad y seguridad > Red local, permite Shinphony y vuelve a conectar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shinphony ne peut pas joindre cet ordinateur car l’accès au réseau local a été refusé pour cette app. Ouvrez Réglages > Confidentialité et sécurité > Réseau local, autorisez Shinphony, puis reconnectez-vous."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリのローカルネットワークへのアクセスが拒否されているため、Shinphony はこのコンピュータに接続できません。「設定」>「プライバシーとセキュリティ」>「ローカルネットワーク」を開いて Shinphony を許可してから、もう一度接続してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 앱의 로컬 네트워크 접근이 거부되어 Shinphony가 이 컴퓨터에 연결할 수 없습니다. 설정 > 개인정보 보호 및 보안 > 로컬 네트워크를 열고 Shinphony를 허용한 후 다시 연결하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本应用的“本地网络”访问被拒绝，Shinphony 无法连接这台电脑。打开“设置”>“隐私与安全性”>“本地网络”，允许 Shinphony，然后再次连接。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 App 的「區域網路」取用權限遭拒，Shinphony 無法連線到這部電腦。請打開「設定」>「隱私權與安全性」>「區域網路」，允許 Shinphony，然後再次連線。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

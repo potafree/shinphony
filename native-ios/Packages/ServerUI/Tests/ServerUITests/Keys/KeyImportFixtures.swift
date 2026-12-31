@@ -1,0 +1,83 @@
+import Foundation
+
+enum KeyImportFixtures {
+    static let ed25519OpenSSH = """
+    -----BEGIN OPENSSH PRIVATE KEY-----
+    b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
+    QyNTUxOQAAACDd5Xb4x8t4iKx8wV0Z1ThD4UWcC248nFbB7hY5J9rtCQAAAJiR/pFckf6R
+    XAAAAAtzc2gtZWQyNTUxOQAAACDd5Xb4x8t4iKx8wV0Z1ThD4UWcC248nFbB7hY5J9rtCQ
+    AAAEAhWlrJ2Wic0vD3kNKpQ9GpEJIRwgeebwPQpYk375BHit3ldvjHy3iIrHzBXRnVOEPh
+    RZwLbjycVsHuFjkn2u0JAAAAEHRlc3RAZXhhbXBsZS5jb20BAgMEBQ==
+    -----END OPENSSH PRIVATE KEY-----
+    """
+    static let ed25519OpenSSHEncrypted = """
+    -----BEGIN OPENSSH PRIVATE KEY-----
+    b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABBFDg2nDB
+    RU5DnOeZJIt5EFAAAAGAAAAAEAAAAzAAAAC3NzaC1lZDI1NTE5AAAAIJhh8XsjpiHj9yXh
+    aX5DF0ECJjTiH9lRcplgvYhqaeOLAAAAoPIfKKPZJAMdvmL9NE3bRcuszhwr5Xy67br7fA
+    564qxe01RAuxlTfSowa0fcBH87b9Dcmuvz9jVpqgTevkKx44FRKKBntqK1XfX4DD0V9k00
+    nB+Dh1vl1t7KYFzy4N6Tp+EBJApjcmJEOr/ipAQxjkpzCGytX7Pz4LbkbyeB+6+I0S14rO
+    vK0RTakEgnaPcy2vZkTKuAT1V3AWXonuopDAk=
+    -----END OPENSSH PRIVATE KEY-----
+    """
+    static let rsaPEMEncrypted = """
+    -----BEGIN RSA PRIVATE KEY-----
+    Proc-Type: 4,ENCRYPTED
+    DEK-Info: AES-128-CBC,88A12D25C874E5C06D3310314A5BC02C
+    
+    ySDbb6OE8MpuHnSdKLygEaPbIdcAyPAe7niuDBxe7pjVasKujji73YLBwPd19q4S
+    NcQYsXJQy+LBLM12XMbgVoMYxdWaAmX3/rwUo8rcyaVeKrGrWClgBGOJxPK9PL8p
+    6NlxOodfPl0WLpmWeFmEU4kOLSgya+pS06Md0gCj5WeA2JPZ0fw/hXRpyVlQFh90
+    NJGXRJIJGpb0SHwTIzevpL7WLdMu/dzFEfF7AA++YFVbaFseb2R3gwvEK7YP4cxp
+    vOoaYo6JBbMaNQAhYSChvR2cSNidzKVmTS0xyZ8UNEATnj7KN7C8dsQ6BOw7qhXf
+    OoU6Mp01TDWuA9um9Fdh0pW/\u{2F}TQDq7AGVm27eYjT3SfwDJSv5iw3QiYH5awLN9gk
+    rqRih7pxUxU82gckpVU37tnW3iO7O5DQvGPip2MgKgkI1SboGIg2ti4YF3mJ3MqN
+    3FObGSandcFRZpN1gFXmCJbluknQLXtjZpHqMlnfMAHtyQvICLDKM5S4DQmClOsE
+    4+cirmk1fRSnCLuZ0EBm6obIJLQkiL7qzYSuIDOB/CyOdC2J6MnVWxWCA8/5hedJ
+    XRcL4VETgkcyuzLaVd4IkT8oNUjHy3l+vdhkgGT6f+ut5yjxQGIMIGAddVy0Z0az
+    c6jXAlODv/FnnUUNgOhLhL13hKmeT6SzE2dxTWqvVw9jO+SpDEPn7ZZLVRmwPUAh
+    c55aJCKzM5NXS2tYZaIprxJoTwkteRPb8kaM+X/U4Frm8HOtLvHnEV3z2V8JZ4Ec
+    b3OpaekxkUzlH9O4PneXizd3/CjK0HBKReE+w1ILQx5WLKk0bpiAOF43lfaQHcxP
+    xwz17j+TavTIdxFxpm/9HtTBx9xFUV1MakXZYTbHjXOj9TZXrVU8u5/o0QOe13e6
+    iXWSqWf2VNqgGHSXxo7LKkOa9A1vlUAxO52weifq6jWi9R0yEtbT+gCqGWI2ReZu
+    LpSYAA8wO6Z2R4qxwqTGUDSfxUaDpH8AfeofFHFRL9Lev/Pq+IsIwPnb1qyhZEXS
+    WfAzh7r491O9aJwXaJIM37JyJCjsQw/dnw+KmUSq61Z3LHq/mJQ6JqMAGpewsQFq
+    gZzDamVc7cp3U8aP6OnTLU4clqBsNH3o5YwL1Af5gdtgXkUhwbnj0fAZTB2XLYXt
+    ndp8zbZd0qmQUvl5bI0JIe7pE84NGf4oVFKuUj7jLue0O16d2dqffQEOSdhQx3eT
+    zVfU9CBYrNQdiyBjLgIA5lWNoT61dtQOZyFdHKDfMg5ivX3rYJJavmQesARq3NVJ
+    75w1+SM+3Jxcme8SdfxxnjcaLh7aSY72favOfl1bldw3wbrzWMJWnWJNV4QGRZIz
+    cPjO2cDNqMDx92YHaqYyyH7wZhsGICmzwekpd693wTxvSo+SHdMjBGl1DKWiEwd2
+    vNSL8dx4Gg/nxipasLCZP8EBSKc7q3mvXX96XRcsEVeNIINY6N74iPi+2tevfOnm
+    TYTAsr3/bcaqoLPg6z/ok8iVhtuWOJzdfp0iwKmimPRKR+W2iP1iKxfeeSuKNODH
+    BerGA/1isT5cwwJBdi/3DgVjRfs0BMNnN1G+XnqB7iHWed2UpvVdD612rKUKyhiE
+    -----END RSA PRIVATE KEY-----
+    """
+    static let ecPEMExplicitParameters = """
+    -----BEGIN EC PRIVATE KEY-----
+    MIIBaAIBAQQgvIHUepwJkFgAiy23UIy+cgQumneRa3pf7unja6dPjn+ggfowgfcC
+    AQEwLAYHKoZIzj0BAQIhAP/\u{2F}/\u{2F}8AAAABAAAAAAAAAAAAAAAA/\u{2F}/\u{2F}/\u{2F}/\u{2F}/\u{2F}/\u{2F}/\u{2F}/\u{2F}
+    MFsEIP/\u{2F}/\u{2F}8AAAABAAAAAAAAAAAAAAAA/\u{2F}/\u{2F}/\u{2F}/\u{2F}/\u{2F}/\u{2F}/\u{2F}/8BCBaxjXYqjqT57Pr
+    vVV2mIa8ZR0GsMxTsPY7zjw+J9JgSwMVAMSdNgiG5wSTamZ44ROdJreBn36QBEEE
+    axfR8uEsQkf4vOblY6RA8ncDfYEt6zOg9KE5RdiYwpZP40Li/hp/m47n60p8D54W
+    K84zV2sxXs7LtkBoN79R9QIhAP/\u{2F}/\u{2F}8AAAAA/\u{2F}/\u{2F}/\u{2F}/\u{2F}/\u{2F}+85vqtpxeehPO5ysL8
+    YyVRAgEBoUQDQgAEkk7dD3pW+9SZD7hzpOq71J2w3GEZKWkhSafjvG77r9MLw2kV
+    AA02h2S4QSQVJP/pYpH8sDC69FwPLXo7nlY5eQ==
+    -----END EC PRIVATE KEY-----
+    """
+    static let encryptedPKCS8 = """
+    -----BEGIN ENCRYPTED PRIVATE KEY-----
+    MIGjMF8GCSqGSIb3DQEFDTBSMDEGCSqGSIb3DQEFDDAkBBD/C2kF8HaNf4BbvJ/\u{2F}
+    fw0RAgIIADAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQBKgQQ/+UnZI8t62dj+uT0
+    a4QslQRA7c4S8QhMCbTXezm0nOfjBxGN3xb5Ooc40SIUyiJ59oSa4xjdaoDBE56A
+    w3HKwdbZZODuowuB6jrel2CErJkiMQ==
+    -----END ENCRYPTED PRIVATE KEY-----
+    """
+    static let ed25519PublicLineAlgorithm = "ssh-ed25519"
+    static let ed25519PublicLineBase64 = "AAAAC3NzaC1lZDI1NTE5AAAAIN3ldvjHy3iIrHzBXRnVOEPhRZwLbjycVsHuFjkn2u0J"
+    static let ed25519EncryptedPublicLineAlgorithm = "ssh-ed25519"
+    static let ed25519EncryptedPublicLineBase64 = "AAAAC3NzaC1lZDI1NTE5AAAAIJhh8XsjpiHj9yXhaX5DF0ECJjTiH9lRcplgvYhqaeOL"
+    static let ecPublicLineAlgorithm = "ecdsa-sha2-nistp256"
+    static let ecPublicLineBase64 = "AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBJJO3Q96VvvUmQ+4c6Tqu9SdsNxhGSlpIUmn47xu+6/TC8NpFQANNodkuEEkFST/6WKR/LAwuvRcDy16O55WOXk="
+    static let rsaPublicLineAlgorithm = "ssh-rsa"
+    static let rsaPublicLineBase64 = "AAAAB3NzaC1yc2EAAAADAQABAAABAQCvd3LODJDR3jOhWR8OC9wT3RSp/cRLHDhbwMn+WaAAnUqRc3XMnN1KPAlT1zJ/r3aEk2IdnGUk9VUKOBOdcRs9HbRk/bK2AJYBLofLDfvYCXI/lCHwozDW5/YMTYc+YNZ1YA04KUMuYeWRjp/bMvcXHVrUTPbUW9e94qJhy+Xn3QTYZWF+5mSjsJKcqb58XopeD7YM4hd840aKA7ZriXLW1PscPF5UKCSUZOBSJSFqOt/sOqidinBq1EsuzJxZG17DR/uFi6p21hMo5j5iPEf/nFdTtq5R8YJx11IwKACqh7EtPY9XEUallk4xmoBUVaOqRrVOeiZUL4+KoILWE5uv"
+}

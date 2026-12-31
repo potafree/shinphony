@@ -1,0 +1,1 @@
+swift shinfiles-attachment-preparing-lines ShinFiles release AttachmentPreparationTests/testPerfPreparingLinesWithin1ms 1

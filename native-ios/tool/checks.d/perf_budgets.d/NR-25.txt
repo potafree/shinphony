@@ -1,0 +1,2 @@
+swift shinssh-forward-throughput-50mibs ShinSSH debug LocalForwardTests/testThroughputAtLeastFiftyMiBPerSecond 1
+swift shinssh-forward-setup-p95-20ms ShinSSH debug LocalForwardTests/testConnectionSetupP95AtMostTwentyMilliseconds 1

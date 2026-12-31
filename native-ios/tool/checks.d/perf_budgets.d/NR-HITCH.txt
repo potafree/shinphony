@@ -1,0 +1,4 @@
+# NR-HITCH (#590): a fling through 2400 rows of scrollback at 120 Hz with a Claude-Code-like redraw every 120 ms:
+# hitches = 0, main-thread time per output chunk <= 4 ms, longest main-thread work <= 4 ms (Catalyst, Debug).
+catalyst terminalui-fling-live-output-cadence TerminalUI catalyst TerminalUIUIKitTests/LiveOutputScrollCadenceTests/testFlingThroughScrollbackWithLiveOutputKeepsCadence 1
+catalyst terminalui-fling-no-output-cadence TerminalUI catalyst TerminalUIUIKitTests/LiveOutputScrollCadenceTests/testFlingThroughScrollbackWithoutOutputKeepsCadence 1

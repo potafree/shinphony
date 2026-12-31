@@ -1,0 +1,1 @@
+swift tmux-history-sync-100000 Sessions release TmuxHistoryPerfTests/testParsingAndMerging100000LineHistoryWithin2s 1

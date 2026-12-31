@@ -1,0 +1,251 @@
+{
+  "generator": "generate_moshi_fixture.py",
+  "cases": [
+    {
+      "name": "fixture-dark",
+      "input": {
+        "v": 1,
+        "name": "fixture-dark",
+        "mode": "dark",
+        "colors": {
+          "background": "#101211",
+          "foreground": "#e4e8e5",
+          "cursor": "#80c69a",
+          "selectionBackground": "#80c69a",
+          "bold": "#e4e8e5",
+          "black": "#171b18",
+          "red": "#e78284",
+          "green": "#a6d189",
+          "yellow": "#e5c890",
+          "blue": "#8caaee",
+          "magenta": "#ca9ee6",
+          "cyan": "#81c8be",
+          "white": "#d8e2da",
+          "brightBlack": "#858d87",
+          "brightRed": "#ea999c",
+          "brightGreen": "#b5df9b",
+          "brightYellow": "#f1d99b",
+          "brightBlue": "#a4bdf5",
+          "brightMagenta": "#d7b5ef",
+          "brightCyan": "#99ded3",
+          "brightWhite": "#f4f7f4"
+        }
+      },
+      "expected": {
+        "frame": "#141615",
+        "raised": "#1a1c1b",
+        "hairline": [
+          228,
+          232,
+          229,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "fixture-dark-blue",
+      "input": {
+        "v": 1,
+        "name": "fixture-dark-blue",
+        "mode": "dark",
+        "colors": {
+          "background": "#0b1026",
+          "foreground": "#dbeafe",
+          "cursor": "#7dd3fc",
+          "selectionBackground": "#7dd3fc",
+          "bold": "#dbeafe",
+          "black": "#0f172a",
+          "red": "#f87171",
+          "green": "#4ade80",
+          "yellow": "#facc15",
+          "blue": "#60a5fa",
+          "magenta": "#c084fc",
+          "cyan": "#22d3ee",
+          "white": "#e2e8f0",
+          "brightBlack": "#475569",
+          "brightRed": "#fca5a5",
+          "brightGreen": "#86efac",
+          "brightYellow": "#fde047",
+          "brightBlue": "#93c5fd",
+          "brightMagenta": "#d8b4fe",
+          "brightCyan": "#67e8f9",
+          "brightWhite": "#f8fafc"
+        }
+      },
+      "expected": {
+        "frame": "#0f152b",
+        "raised": "#151a31",
+        "hairline": [
+          219,
+          234,
+          254,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "fixture-dark-warm",
+      "input": {
+        "v": 1,
+        "name": "fixture-dark-warm",
+        "mode": "dark",
+        "colors": {
+          "background": "#211a15",
+          "foreground": "#f5e9dc",
+          "cursor": "#fbbf24",
+          "selectionBackground": "#fbbf24",
+          "bold": "#f5e9dc",
+          "black": "#292524",
+          "red": "#fca5a5",
+          "green": "#fdba74",
+          "yellow": "#fcd34d",
+          "blue": "#fca5a5",
+          "magenta": "#f0abfc",
+          "cyan": "#5eead4",
+          "white": "#fef3c7",
+          "brightBlack": "#57534e",
+          "brightRed": "#fecaca",
+          "brightGreen": "#fed7aa",
+          "brightYellow": "#fde68a",
+          "brightBlue": "#fecaca",
+          "brightMagenta": "#f5d0fe",
+          "brightCyan": "#99f6e4",
+          "brightWhite": "#fffbeb"
+        }
+      },
+      "expected": {
+        "frame": "#261f1a",
+        "raised": "#2c251f",
+        "hairline": [
+          245,
+          233,
+          220,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "fixture-light",
+      "input": {
+        "v": 1,
+        "name": "fixture-light",
+        "mode": "light",
+        "colors": {
+          "background": "#fdf6e3",
+          "foreground": "#4c6168",
+          "cursor": "#206889",
+          "selectionBackground": "#206889",
+          "bold": "#4c6168",
+          "black": "#073642",
+          "red": "#dc322f",
+          "green": "#647500",
+          "yellow": "#916d00",
+          "blue": "#268bd2",
+          "magenta": "#d33682",
+          "cyan": "#16877e",
+          "white": "#657b83",
+          "brightBlack": "#586e75",
+          "brightRed": "#cb4b16",
+          "brightGreen": "#647500",
+          "brightYellow": "#916d00",
+          "brightBlue": "#267ca3",
+          "brightMagenta": "#6c71c4",
+          "brightCyan": "#16877e",
+          "brightWhite": "#073642"
+        }
+      },
+      "expected": {
+        "frame": "#f3ecd9",
+        "raised": "#fffbe8",
+        "hairline": [
+          76,
+          97,
+          104,
+          0.12
+        ]
+      }
+    },
+    {
+      "name": "fixture-light-white",
+      "input": {
+        "v": 1,
+        "name": "fixture-light-white",
+        "mode": "light",
+        "colors": {
+          "background": "#ffffff",
+          "foreground": "#24292f",
+          "cursor": "#0969da",
+          "selectionBackground": "#0969da",
+          "bold": "#24292f",
+          "black": "#24292f",
+          "red": "#cf222e",
+          "green": "#116329",
+          "yellow": "#4d2d00",
+          "blue": "#0969da",
+          "magenta": "#8250df",
+          "cyan": "#1b7c83",
+          "white": "#d0d7de",
+          "brightBlack": "#57606a",
+          "brightRed": "#a40e26",
+          "brightGreen": "#1a7f37",
+          "brightYellow": "#9a6700",
+          "brightBlue": "#218bff",
+          "brightMagenta": "#a475f9",
+          "brightCyan": "#3192aa",
+          "brightWhite": "#ffffff"
+        }
+      },
+      "expected": {
+        "frame": "#f5f5f5",
+        "raised": "#ffffff",
+        "hairline": [
+          36,
+          41,
+          47,
+          0.12
+        ]
+      }
+    },
+    {
+      "name": "fixture-light-sage",
+      "input": {
+        "v": 1,
+        "name": "fixture-light-sage",
+        "mode": "light",
+        "colors": {
+          "background": "#e8f0e4",
+          "foreground": "#2f3e2e",
+          "cursor": "#15803d",
+          "selectionBackground": "#15803d",
+          "bold": "#2f3e2e",
+          "black": "#14532d",
+          "red": "#b91c1c",
+          "green": "#15803d",
+          "yellow": "#a16207",
+          "blue": "#1d4ed8",
+          "magenta": "#a21caf",
+          "cyan": "#0f766e",
+          "white": "#365314",
+          "brightBlack": "#3f6212",
+          "brightRed": "#dc2626",
+          "brightGreen": "#16a34a",
+          "brightYellow": "#ca8a04",
+          "brightBlue": "#2563eb",
+          "brightMagenta": "#9333ea",
+          "brightCyan": "#14b8a6",
+          "brightWhite": "#ecfccb"
+        }
+      },
+      "expected": {
+        "frame": "#dee6da",
+        "raised": "#edf5e9",
+        "hairline": [
+          47,
+          62,
+          46,
+          0.12
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+ "v": 1,
+ "name": "tf193-faceid-return-end-wait-at-the-bound",
+ "note": "TF 193 (1.2.7, 2026-11-29, tap-trace-20261129-1235; Astra's reading in docs/iterations/iter-20261129-faceid-return/plan.md \"Round 3\"; records rebuilt from that reading, ids and times re-made, sweep counts zeroed). After 30 min away with Keep unlocked 24 h the return reconnect succeeded, but the first signature reported ms 3115 and inactive true and the C4 detector logged unlock.system_prompted: the signature itself took ~10 ms, the rest was the end-of-operation wait for active (second resume sweep at +3.3 s, right at the old 3 s bound). Fixed in round 3: the wait bound is 10 s and the native facts split the signature (ms, inactive) from the wait (wait_ms).",
+ "created": "2026-11-29T12:35:13.545257Z",
+ "window": {
+  "from": "2026-11-29T12:34:10.100000Z",
+  "to": "2026-11-29T12:34:13.400000Z"
+ },
+ "hook": [],
+ "app": [
+  {
+   "v": 1,
+   "at": "2026-11-29T12:34:10.100000Z",
+   "layer": "app",
+   "event": "in-5c1a7e03b92d4f18",
+   "step": "app",
+   "outcome": "ok",
+   "reason": "app.foreground",
+   "data": {
+    "away_s": 1800
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T12:34:10.140000Z",
+   "layer": "app",
+   "event": "in-9e04d1b7a6c25f33",
+   "step": "notify",
+   "outcome": "ok",
+   "reason": "notify.sweep",
+   "data": {
+    "trigger": "resume",
+    "delivered": 0,
+    "removed": 0,
+    "keptNewer": 0,
+    "keptStillAsks": 0,
+    "keptUnknown": 0,
+    "keptNoSession": 0,
+    "keptNotNeedsYou": 0
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T12:34:11.100000Z",
+   "layer": "app",
+   "event": "in-2b7f40c9d8e1a655",
+   "step": "unlock",
+   "outcome": "ok",
+   "reason": "unlock.reused",
+   "data": {
+    "flow": "connect",
+    "credential": "device_key",
+    "policy": "keep_while_open",
+    "background": true,
+    "age_s": 1800,
+    "ms": 3115,
+    "inactive": true
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T12:34:11.100000Z",
+   "layer": "app",
+   "event": "in-70d3a8e5f4b91c26",
+   "step": "unlock",
+   "outcome": "ok",
+   "reason": "unlock.system_prompted",
+   "data": {
+    "flow": "connect",
+    "credential": "device_key",
+    "policy": "keep_while_open",
+    "background": true,
+    "cached_age_s": 1800,
+    "inactive": true,
+    "slow": true
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T12:34:11.300000Z",
+   "layer": "app",
+   "event": "in-c4e81f2a05d7b963",
+   "step": "connect",
+   "outcome": "ok",
+   "reason": "connect.ensure",
+   "data": {
+    "trigger": "return"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T12:34:11.300000Z",
+   "layer": "app",
+   "event": "in-3a96d0b8e7f24c51",
+   "step": "connect",
+   "outcome": "ok",
+   "reason": "connect.reconnected",
+   "data": {
+    "via": "return"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T12:34:13.400000Z",
+   "layer": "app",
+   "event": "in-e18b5c7f3a0d9246",
+   "step": "notify",
+   "outcome": "ok",
+   "reason": "notify.sweep",
+   "data": {
+    "trigger": "resume",
+    "delivered": 0,
+    "removed": 0,
+    "keptNewer": 0,
+    "keptStillAsks": 0,
+    "keptUnknown": 0,
+    "keptNoSession": 0,
+    "keptNotNeedsYou": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "source": "ShinphonyHook server/live-activity.mjs maybeAutoStart → startActivityRequest: push-to-start, no route (random id normalised for a stable diff)",
+  "attributes": {
+    "hostId": "devbox",
+    "hostName": "Mac mini"
+  },
+  "contentState": {
+    "status": "attention",
+    "state": "attention",
+    "hostRef": "WBi3H4ssf9hb7_cJb6yMMn",
+    "startedAt": 1794000000,
+    "updatedAt": 1794000000,
+    "eventId": "start-000000000000"
+  }
+}

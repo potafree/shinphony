@@ -1,0 +1,24 @@
+{
+  "schema": "shinphony.android.power-ledger.v1",
+  "rule": "AR15",
+  "entries": [
+    {
+      "id": "PL-A01",
+      "owner": ":native:terminal-gl",
+      "file": "native/terminal-gl/src/main/cpp/render_thread.cpp",
+      "kind": "AChoreographer",
+      "count": 1,
+      "cadence": "Demand-driven VSYNC on terminal/viewport/selection/palette dirty and 530ms cursor blink within 15s activity settle window; 0 callbacks when idle/settled/power-save/paused",
+      "start_stop": "Scheduled only when dirty or blinking within 15s of activity on a live non-paused surface; stopped immediately upon 15s settle expiry, PowerManager power-save mode, pause, or surfaceDestroyed"
+    },
+    {
+      "id": "PL-A02",
+      "owner": ":core:git",
+      "file": "core/git/src/main/kotlin/net/potafree/shinphony/core/git/HostMonitorPoller.kt",
+      "kind": "while-delay",
+      "count": 1,
+      "cadence": "User-approved foreground-only live telemetry: Tick 0 immediately on start, Tick 1 at +1000ms for first delta, then +3000ms after previous probe returns (no overlap), auto-pause after 200 idle ticks (~10 min); 0 wakeups when hidden, backgrounded, or stopped",
+      "start_stop": "Started only while HostMonitorSheet is visible and lifecycle is ACTIVE; cancelled synchronously on stop(), onVisibilityChanged(false), onLifecycleChanged(PAUSED/BACKGROUND), or idle timeout"
+    }
+  ]
+}

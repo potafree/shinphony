@@ -1,0 +1,46 @@
+Shinphony Hook
+Copyright 2026 potafree LLC
+
+This product includes software developed by potafree LLC and Shinphony Hook
+contributors, licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The contents of this NOTICE file are for informational purposes only and do
+not modify the License.
+
+========================================================================
+Third-Party Notices (Apache License 2.0 dependencies)
+========================================================================
+
+------------------------------------------------------------------------
+github.com/theupdateframework/go-tuf/v2 v2.4.2
+License: Apache-2.0
+------------------------------------------------------------------------
+Copyright 2024 The Update Framework Authors
+
+Apache 2.0 License
+Copyright 2024 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (/).
+
+SPDX-License-Identifier: Apache-2.0
+
+------------------------------------------------------------------------
+Other Apache License 2.0 dependencies without a separate NOTICE file
+------------------------------------------------------------------------
+
+The following Apache License 2.0 modules are linked into the Go binaries
+(across the six release targets) and do not distribute a separate NOTICE
+file:
+
+- github.com/google/go-containerregistry v0.20.7
+- github.com/opencontainers/go-digest v1.0.0
+  (documentation files upstream carry CC-BY-SA-4.0 in LICENSE.docs)
+- github.com/sigstore/protobuf-specs v0.5.0
+- github.com/sigstore/sigstore v1.10.6
+- google.golang.org/genproto/googleapis/api v0.0.0-20250825161204-c5933d9347a5
+
+The following non-dev Apache License 2.0 package is listed in
+worker/package-lock.json and does not distribute a separate NOTICE file:
+
+- ecdsa-sig-formatter 1.0.11 (Copyright 2015 D2L Corporation)

@@ -1,0 +1,5 @@
+module GhosttyVT {
+    header "ghostty/vt.h"
+    export *
+    link "ShinphonyGhosttyVT"
+}

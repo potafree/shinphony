@@ -1,0 +1,91 @@
+# Shinphony Android ART Baseline Profile (Human-Readable Format / HRF).
+# Compiled by AGP profgen into assets/dexopt/baseline.prof in release APK/AAB
+# and installed at app startup via androidx.profileinstaller.
+
+# ---------------------------------------------------------------------------
+# Cold start, Application, Activity, Coordinator, Storage, and Locale
+# ---------------------------------------------------------------------------
+Lnet/potafree/shinphony/ShinphonyApplication;
+HSPLnet/potafree/shinphony/ShinphonyApplication;->**(**)**
+Lnet/potafree/shinphony/MainActivity;
+HSPLnet/potafree/shinphony/MainActivity;->**(**)**
+Lnet/potafree/shinphony/app/ShinphonyAppCoordinator;
+HSPLnet/potafree/shinphony/app/ShinphonyAppCoordinator;->**(**)**
+HSPLnet/potafree/shinphony/m4b/AppLocaleManager;->**(**)**
+HSPLnet/potafree/shinphony/m4b/FoldablePostureCalculator;->**(**)**
+HSPLnet/potafree/shinphony/platform/storage/DataStoreKeyValueStore;->**(**)**
+HSPLnet/potafree/shinphony/platform/storage/TinkSecretVault;->**(**)**
+HSPLnet/potafree/shinphony/platform/storage/AndroidKeystoreDeviceKeyProvider;->**(**)**
+
+# ---------------------------------------------------------------------------
+# Home, Settings, and Compose Design System
+# ---------------------------------------------------------------------------
+HSPLnet/potafree/shinphony/design/compose/**;->**(**)**
+HSPLnet/potafree/shinphony/feature/home/HomeController;->**(**)**
+HSPLnet/potafree/shinphony/feature/home/HomeScreenKt;->**(**)**
+HSPLnet/potafree/shinphony/feature/home/HomeSnapshotCardKt;->**(**)**
+HSPLnet/potafree/shinphony/feature/home/QuickSwitcherOverlayKt;->**(**)**
+HSPLnet/potafree/shinphony/feature/settings/SettingsController;->**(**)**
+HSPLnet/potafree/shinphony/feature/settings/AppSettingsStore;->**(**)**
+HSPLnet/potafree/shinphony/feature/settings/SettingsScreenKt;->**(**)**
+
+# ---------------------------------------------------------------------------
+# Terminal GLES, Ghostty VT, Input, and KeyBar
+# ---------------------------------------------------------------------------
+Lnet/potafree/shinphony/native/terminalgl/TerminalSurfaceHost;
+HSPLnet/potafree/shinphony/native/terminalgl/TerminalSurfaceHost;->**(**)**
+Lnet/potafree/shinphony/native/terminalgl/TerminalGlNative;
+HSPLnet/potafree/shinphony/native/terminalgl/TerminalGlNative;->**(**)**
+Lnet/potafree/shinphony/native/terminalgl/GlyphRasterizer;
+HSPLnet/potafree/shinphony/native/terminalgl/GlyphRasterizer;->**(**)**
+Lnet/potafree/shinphony/native/ghostty/GhosttyTerminalSession;
+HSPLnet/potafree/shinphony/native/ghostty/GhosttyTerminalSession;->**(**)**
+Lnet/potafree/shinphony/native/ghostty/GhosttyVtNative;
+HSPLnet/potafree/shinphony/native/ghostty/GhosttyVtNative;->**(**)**
+HSPLnet/potafree/shinphony/terminal/NativeTerminalHostBridge;->**(**)**
+HSPLnet/potafree/shinphony/feature/terminal/input/TerminalInputView;->**(**)**
+HSPLnet/potafree/shinphony/feature/terminal/input/TerminalInputConnection;->**(**)**
+HSPLnet/potafree/shinphony/feature/terminal/input/TerminalImeInsetsController;->**(**)**
+HSPLnet/potafree/shinphony/feature/terminal/input/TerminalGestureController;->**(**)**
+HSPLnet/potafree/shinphony/feature/terminal/ui/TerminalWorkspaceController;->**(**)**
+HSPLnet/potafree/shinphony/feature/terminal/ui/TerminalKeyBarKt;->**(**)**
+
+# ---------------------------------------------------------------------------
+# SSH, Rex Snapshot, and Network Lifecycle
+# ---------------------------------------------------------------------------
+Lnet/potafree/shinphony/native/ssh/ShinSshNative;
+HSPLnet/potafree/shinphony/native/ssh/ShinSshNative;->**(**)**
+HSPLnet/potafree/shinphony/native/ssh/Libssh2SshClient;->**(**)**
+Lnet/potafree/shinphony/native/rex/RexSnapshotNative;
+HSPLnet/potafree/shinphony/native/rex/RexSnapshotNative;->**(**)**
+HSPLnet/potafree/shinphony/core/connect/ServiceLeasePool;->**(**)**
+HSPLnet/potafree/shinphony/platform/network/AndroidConnectivityMonitor;->**(**)**
+
+# ---------------------------------------------------------------------------
+# Mosh Transport & Session
+# ---------------------------------------------------------------------------
+HSPLnet/potafree/shinphony/core/mosh/MoshSession;->**(**)**
+HSPLnet/potafree/shinphony/core/mosh/MoshTransport;->**(**)**
+HSPLnet/potafree/shinphony/core/mosh/Aes128;->**(**)**
+HSPLnet/potafree/shinphony/core/mosh/OcbCipher;->**(**)**
+HSPLnet/potafree/shinphony/core/mosh/OcbNonce;->**(**)**
+HSPLnet/potafree/shinphony/core/mosh/MoshKey;->**(**)**
+HSPLnet/potafree/shinphony/core/mosh/MoshPacketCodec;->**(**)**
+HSPLnet/potafree/shinphony/core/mosh/MoshDatagramCodec;->**(**)**
+HSPLnet/potafree/shinphony/core/mosh/NioUdpMoshSocket;->**(**)**
+HSPLnet/potafree/shinphony/m4b/MoshTerminalBridge;->**(**)**
+
+# ---------------------------------------------------------------------------
+# Remote Screen (Engine C TCP + UDP Media v1 + MediaCodec/GLES)
+# ---------------------------------------------------------------------------
+HSPLnet/potafree/shinphony/feature/screen/ScreenSessionController;->**(**)**
+HSPLnet/potafree/shinphony/screen/NativeScreenRenderBridge;->**(**)**
+Lnet/potafree/shinphony/native/screencodec/ScreenSurfaceHost;
+HSPLnet/potafree/shinphony/native/screencodec/ScreenSurfaceHost;->**(**)**
+Lnet/potafree/shinphony/native/screencodec/ScreenCodecNative;
+HSPLnet/potafree/shinphony/native/screencodec/ScreenCodecNative;->**(**)**
+HSPLnet/potafree/shinphony/native/screencodec/ScreenVideoDecoder;->**(**)**
+HSPLnet/potafree/shinphony/native/screencodec/ScreenUdpSocketNative;->**(**)**
+HSPLnet/potafree/shinphony/core/screenproto/ScreenFrameDecoder;->**(**)**
+HSPLnet/potafree/shinphony/core/screenproto/ScreenUDPReassembler;->**(**)**
+HSPLnet/potafree/shinphony/core/screenproto/ScreenUDPSecureChannel;->**(**)**

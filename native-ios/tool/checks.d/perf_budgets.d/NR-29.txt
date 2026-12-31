@@ -1,0 +1,1 @@
+swift shinplatform-default-probe-timeout-3s ShinPlatform release ProbePerfBudgetTests/testDefaultProbeTimeoutFinishesWithin3SecondsPlus500ms 1

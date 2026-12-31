@@ -1,0 +1,18 @@
+{
+  "CLibssh2.xcframework/Info.plist": "b41bc27fcab8ce4d8009c34bc614fd2d3d3ab9f397547cfc929ce6012f5f4fd7",
+  "CLibssh2.xcframework/ios-arm64/Headers/CLibssh2/libssh2.h": "86cc9fcfd0daa10ba25442e5ecea23db618027362bc85fdc591ec7f5d9d39a91",
+  "CLibssh2.xcframework/ios-arm64/Headers/CLibssh2/libssh2_publickey.h": "f1cd086f3950e65635827ee3332c1c6ca62887c0f84369ec58e31974debb36e9",
+  "CLibssh2.xcframework/ios-arm64/Headers/CLibssh2/libssh2_sftp.h": "b5d864f19af69521278ed953b20b76a32cfdc08014da81d38f59964e7e2e2575",
+  "CLibssh2.xcframework/ios-arm64/Headers/CLibssh2/module.modulemap": "8ad7db7f535eb49e57fc744a45357645f3b1c4a1f246ed646aef35d9d7433c21",
+  "CLibssh2.xcframework/ios-arm64/libCLibssh2.a": "db4ea0b798f9bc954af9d6c4e54228391f4266e20f3306ed94c99417f1497a48",
+  "CLibssh2.xcframework/ios-arm64_x86_64-simulator/Headers/CLibssh2/libssh2.h": "86cc9fcfd0daa10ba25442e5ecea23db618027362bc85fdc591ec7f5d9d39a91",
+  "CLibssh2.xcframework/ios-arm64_x86_64-simulator/Headers/CLibssh2/libssh2_publickey.h": "f1cd086f3950e65635827ee3332c1c6ca62887c0f84369ec58e31974debb36e9",
+  "CLibssh2.xcframework/ios-arm64_x86_64-simulator/Headers/CLibssh2/libssh2_sftp.h": "b5d864f19af69521278ed953b20b76a32cfdc08014da81d38f59964e7e2e2575",
+  "CLibssh2.xcframework/ios-arm64_x86_64-simulator/Headers/CLibssh2/module.modulemap": "8ad7db7f535eb49e57fc744a45357645f3b1c4a1f246ed646aef35d9d7433c21",
+  "CLibssh2.xcframework/ios-arm64_x86_64-simulator/libCLibssh2.a": "53503f9cd45c6a185c0224c7c9ad8a9743fe76e3a1042ecc56501a18d7485ed4",
+  "CLibssh2.xcframework/macos-arm64_x86_64/Headers/CLibssh2/libssh2.h": "86cc9fcfd0daa10ba25442e5ecea23db618027362bc85fdc591ec7f5d9d39a91",
+  "CLibssh2.xcframework/macos-arm64_x86_64/Headers/CLibssh2/libssh2_publickey.h": "f1cd086f3950e65635827ee3332c1c6ca62887c0f84369ec58e31974debb36e9",
+  "CLibssh2.xcframework/macos-arm64_x86_64/Headers/CLibssh2/libssh2_sftp.h": "b5d864f19af69521278ed953b20b76a32cfdc08014da81d38f59964e7e2e2575",
+  "CLibssh2.xcframework/macos-arm64_x86_64/Headers/CLibssh2/module.modulemap": "8ad7db7f535eb49e57fc744a45357645f3b1c4a1f246ed646aef35d9d7433c21",
+  "CLibssh2.xcframework/macos-arm64_x86_64/libCLibssh2.a": "64a18f13962d2331950a5b871ca6dbde3125994d441db57fa25970bb22dbc565"
+}

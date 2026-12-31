@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shinphony.term-bench.v1",
+  "title": "Shinphony terminal benchmark report",
+  "description": "One benchmark run of one app (Flutter baseline or native spike) on one device. Drafted by SP-10 (Flutter harness), reused unchanged by SP-09 (native runner and bench_table.py). spike_plan.md section 4.2 defines L1-L6; this schema only fixes the wire format.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "app", "device", "build", "generated_at", "scenarios"],
+  "properties": {
+    "schema": {"const": "shinphony.term-bench.v1"},
+    "app": {"enum": ["flutter", "native"]},
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "os", "os_version"],
+      "properties": {
+        "model": {"type": "string", "minLength": 1},
+        "os": {"type": "string", "minLength": 1},
+        "os_version": {"type": "string"},
+        "refresh_hz": {"type": ["number", "null"], "exclusiveMinimum": 0}
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version"],
+      "properties": {
+        "version": {"type": ["string", "null"]},
+        "profile": {"type": ["boolean", "null"]},
+        "source_commit": {"type": ["string", "null"]}
+      }
+    },
+    "generated_at": {"type": "string", "format": "date-time"},
+    "engine": {"type": ["string", "null"]},
+    "accessibility_ready_marker": {"type": ["string", "null"]},
+    "scenarios": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/scenario"}
+    },
+    "notes": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "$defs": {
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "unit", "sample_count", "metrics", "samples"],
+      "properties": {
+        "id": {"enum": ["L1", "L2", "L3", "L4", "L5", "L6"]},
+        "name": {"type": "string", "minLength": 1},
+        "unit": {"type": "string", "minLength": 1},
+        "sample_count": {"type": "integer", "minimum": 0},
+        "metrics": {
+          "type": "object",
+          "description": "Metric name to value. Values are numbers, or null when the metric could not be computed for this run (never a fake 0).",
+          "additionalProperties": {"type": ["number", "null"]}
+        },
+        "samples": {
+          "type": "array",
+          "description": "Raw per-sample values in scenario unit, in measurement order. Length must equal sample_count.",
+          "items": {"type": "number"}
+        },
+        "rounds": {"type": ["integer", "null"], "minimum": 0},
+        "notes": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

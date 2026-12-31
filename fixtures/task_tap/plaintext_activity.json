@@ -1,0 +1,18 @@
+{
+  "source": "ShinphonyHook server/live-activity.mjs activityContent: a plaintext Live Activity with a context",
+  "attributes": {
+    "hostId": "devbox"
+  },
+  "contentState": {
+    "status": "completed",
+    "category": "task_complete",
+    "agent": "codex",
+    "title": "Refactor the picker",
+    "summary": "",
+    "project": "Shinphony",
+    "conversation": "Refactor the picker",
+    "updatedAt": 1794000000,
+    "eventId": "plain-event",
+    "contextJSON": "{\"version\":1,\"agent\":\"codex\",\"thread\":\"thread\",\"title\":\"Refactor the picker\",\"multiplexer\":\"tmux\",\"session\":\"flare\",\"window\":\"0\",\"route\":\"plain-event\",\"binary\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\"}"
+  }
+}

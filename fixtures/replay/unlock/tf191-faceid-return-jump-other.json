@@ -1,0 +1,166 @@
+{
+ "v": 1,
+ "name": "tf191-faceid-return-jump-other",
+ "note": "TF 191 (1.2.7, 2026-11-29, tap-trace-20261129-0237; Astra's redacted reading in docs/iterations/iter-20261129-faceid-return/plan.md, only the records of the return, ids and times re-made). After 8 h away with Keep unlocked 24 h and a device key on a jump host, the return reconnect ran while iOS still reported the app inactive: the signer refused at once (foreground_required, no reason), the refusal surfaced as jump_other, the user's Retry was cancelled by the inactive credential check, and the next Retry reused the same unlock. Fixed in iter-20261129-faceid-return: key operations wait (bounded) for active, unlock causes are their own.",
+ "created": "2026-11-29T02:37:57.792963Z",
+ "window": {
+  "from": "2026-11-29T02:35:16.430000Z",
+  "to": "2026-11-29T02:35:21.970000Z"
+ },
+ "hook": [],
+ "app": [
+  {
+   "v": 1,
+   "at": "2026-11-29T02:35:16.430000Z",
+   "layer": "app",
+   "event": "in-b29da319b052efe1",
+   "step": "app",
+   "outcome": "ok",
+   "reason": "app.foreground",
+   "data": {
+    "away_s": 28800
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T02:35:17.880000Z",
+   "layer": "app",
+   "event": "in-8096f6f2e0f99a70",
+   "step": "unlock",
+   "outcome": "skip",
+   "reason": "unlock.refused",
+   "data": {
+    "flow": "connect",
+    "credential": "device_key",
+    "policy": "keep_while_open",
+    "background": true,
+    "why": "device_key"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T02:35:17.880100Z",
+   "layer": "app",
+   "event": "in-49489506a17417bf",
+   "step": "connect",
+   "outcome": "fail",
+   "reason": "connect.ssh_failed",
+   "data": {
+    "flow": "terminal",
+    "stage": "jump",
+    "cause": "jump_other",
+    "attempt": 1
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T02:35:17.880200Z",
+   "layer": "app",
+   "event": "in-b1ef3ee1cdbea41d",
+   "step": "connect",
+   "outcome": "fail",
+   "reason": "connect.ensure",
+   "data": {
+    "trigger": "return",
+    "cause": "other"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T02:35:17.880300Z",
+   "layer": "app",
+   "event": "in-880f1010b3f1b009",
+   "step": "connect",
+   "outcome": "fail",
+   "reason": "connect.failed",
+   "data": {
+    "via": "return",
+    "cause": "other"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T02:35:19.510000Z",
+   "layer": "app",
+   "event": "in-b1ef3ee1cdbea41d",
+   "step": "connect",
+   "outcome": "fail",
+   "reason": "connect.ensure",
+   "data": {
+    "trigger": "retry",
+    "cause": "cancelled"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T02:35:20.450000Z",
+   "layer": "app",
+   "event": "in-2035ab51726f9e96",
+   "step": "unlock",
+   "outcome": "ok",
+   "reason": "unlock.reused",
+   "data": {
+    "flow": "connect",
+    "credential": "device_key",
+    "policy": "keep_while_open"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T02:35:20.760000Z",
+   "layer": "app",
+   "event": "in-1e58352e4b7c177e",
+   "step": "unlock",
+   "outcome": "ok",
+   "reason": "unlock.reused",
+   "data": {
+    "flow": "connect",
+    "credential": "device_key",
+    "policy": "keep_while_open"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T02:35:21.060000Z",
+   "layer": "app",
+   "event": "in-2b51e13034d500c7",
+   "step": "unlock",
+   "outcome": "ok",
+   "reason": "unlock.reused",
+   "data": {
+    "flow": "connect",
+    "credential": "device_key",
+    "policy": "keep_while_open"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T02:35:21.370000Z",
+   "layer": "app",
+   "event": "in-5f898fc35c43bb92",
+   "step": "unlock",
+   "outcome": "ok",
+   "reason": "unlock.reused",
+   "data": {
+    "flow": "connect",
+    "credential": "device_key",
+    "policy": "keep_while_open"
+   }
+  },
+  {
+   "v": 1,
+   "at": "2026-11-29T02:35:21.970000Z",
+   "layer": "app",
+   "event": "in-b1ef3ee1cdbea41d",
+   "step": "connect",
+   "outcome": "ok",
+   "reason": "connect.ensure",
+   "data": {
+    "trigger": "retry"
+   }
+  }
+ ],
+ "expect": {
+  "fixed": "iter-20261129-faceid-return"
+ }
+}

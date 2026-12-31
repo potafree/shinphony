@@ -1,0 +1,342 @@
+{
+  "schema": "shinphony.android.module-graph.v1",
+  "note": "PLAN section 2. Core modules remain JVM-only. App wires native binary implementations to feature contracts. Planned nodes are allowlisted before their introduction.",
+  "modules": {
+    ":core:kit": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": []
+    },
+    ":core:kit-testing": {
+      "kind": "core",
+      "state": "planned",
+      "allowed": [
+        ":core:kit"
+      ]
+    },
+    ":core:models": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": [
+        ":core:kit"
+      ]
+    },
+    ":core:design": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": []
+    },
+    ":core:store": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": [
+        ":core:kit",
+        ":core:models"
+      ]
+    },
+    ":core:auth": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": [
+        ":core:kit",
+        ":core:models",
+        ":core:store"
+      ]
+    },
+    ":core:routing": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": [
+        ":core:kit",
+        ":core:models"
+      ]
+    },
+    ":core:connect": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": [
+        ":core:auth",
+        ":core:kit",
+        ":core:models"
+      ]
+    },
+    ":core:sessions": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": [
+        ":core:connect",
+        ":core:kit",
+        ":core:models"
+      ]
+    },
+    ":core:inventory": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": [
+        ":core:kit",
+        ":core:models",
+        ":core:sessions"
+      ]
+    },
+    ":core:pairing": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": [
+        ":core:auth",
+        ":core:connect",
+        ":core:kit",
+        ":core:models"
+      ]
+    },
+    ":core:files": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": [
+        ":core:kit",
+        ":core:models",
+        ":core:sessions"
+      ]
+    },
+    ":core:git": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": [
+        ":core:kit",
+        ":core:models",
+        ":core:sessions"
+      ]
+    },
+    ":core:hc-format": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": [
+        ":core:kit"
+      ]
+    },
+    ":core:markdown": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": [
+        ":core:kit"
+      ]
+    },
+    ":core:screen-proto": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": [
+        ":core:kit",
+        ":core:models"
+      ]
+    },
+    ":core:notify": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": [
+        ":core:kit",
+        ":core:models",
+        ":core:routing"
+      ]
+    },
+    ":core:mosh": {
+      "kind": "core",
+      "state": "exists",
+      "allowed": [
+        ":core:kit"
+      ]
+    },
+    ":native:ghostty-vt": {
+      "kind": "native",
+      "state": "exists",
+      "allowed": []
+    },
+    ":native:rex": {
+      "kind": "native",
+      "state": "exists",
+      "allowed": [
+        ":native:ghostty-vt"
+      ]
+    },
+    ":native:ssh": {
+      "kind": "native",
+      "state": "exists",
+      "allowed": [
+        ":core:connect"
+      ]
+    },
+    ":native:terminal-gl": {
+      "kind": "native",
+      "state": "exists",
+      "allowed": [
+        ":core:kit",
+        ":native:ghostty-vt"
+      ]
+    },
+    ":native:screen-codec": {
+      "kind": "native",
+      "state": "exists",
+      "allowed": [
+        ":core:screen-proto"
+      ]
+    },
+    ":platform:design-compose": {
+      "kind": "platform",
+      "state": "exists",
+      "allowed": [
+        ":core:design"
+      ]
+    },
+    ":platform:l10n": {
+      "kind": "platform",
+      "state": "exists",
+      "allowed": []
+    },
+    ":platform:storage": {
+      "kind": "platform",
+      "state": "exists",
+      "allowed": [
+        ":core:auth",
+        ":core:store"
+      ]
+    },
+    ":platform:network": {
+      "kind": "platform",
+      "state": "exists",
+      "allowed": [
+        ":core:connect",
+        ":core:sessions"
+      ]
+    },
+    ":platform:push": {
+      "kind": "platform",
+      "state": "exists",
+      "allowed": [
+        ":core:notify",
+        ":core:routing"
+      ]
+    },
+    ":feature:home": {
+      "kind": "feature",
+      "state": "exists",
+      "allowed": [
+        ":core:inventory",
+        ":core:models",
+        ":core:routing",
+        ":core:sessions",
+        ":platform:design-compose",
+        ":platform:l10n"
+      ]
+    },
+    ":feature:terminal": {
+      "kind": "feature",
+      "state": "exists",
+      "allowed": [
+        ":core:hc-format",
+        ":core:models",
+        ":core:sessions",
+        ":platform:design-compose",
+        ":platform:l10n"
+      ]
+    },
+    ":feature:screen": {
+      "kind": "feature",
+      "state": "exists",
+      "allowed": [
+        ":core:screen-proto",
+        ":core:sessions",
+        ":platform:design-compose",
+        ":platform:l10n"
+      ]
+    },
+    ":feature:onboarding": {
+      "kind": "feature",
+      "state": "exists",
+      "allowed": [
+        ":core:auth",
+        ":core:models",
+        ":core:pairing",
+        ":platform:design-compose",
+        ":platform:l10n"
+      ]
+    },
+    ":feature:files-git": {
+      "kind": "feature",
+      "state": "exists",
+      "allowed": [
+        ":core:files",
+        ":core:hc-format",
+        ":core:git",
+        ":core:markdown",
+        ":platform:design-compose",
+        ":platform:l10n"
+      ]
+    },
+    ":feature:settings": {
+      "kind": "feature",
+      "state": "exists",
+      "allowed": [
+        ":core:auth",
+        ":core:models",
+        ":core:store",
+        ":platform:design-compose",
+        ":platform:l10n"
+      ]
+    },
+    ":baselineprofile": {
+      "kind": "baselineprofile",
+      "state": "exists",
+      "allowed": [
+        ":app"
+      ]
+    },
+    ":app": {
+      "kind": "app",
+      "state": "exists",
+      "allowed": [
+        ":core:auth",
+        ":core:connect",
+        ":core:design",
+        ":core:files",
+        ":core:git",
+        ":core:hc-format",
+        ":core:inventory",
+        ":core:kit",
+        ":core:kit-testing",
+        ":core:markdown",
+        ":core:models",
+        ":core:mosh",
+        ":core:notify",
+        ":core:pairing",
+        ":core:routing",
+        ":core:screen-proto",
+        ":core:sessions",
+        ":core:store",
+        ":feature:files-git",
+        ":feature:home",
+        ":feature:onboarding",
+        ":feature:screen",
+        ":feature:settings",
+        ":feature:terminal",
+        ":native:ghostty-vt",
+        ":native:markdown",
+        ":native:rex",
+        ":native:screen-codec",
+        ":native:ssh",
+        ":native:terminal-gl",
+        ":platform:design-compose",
+        ":platform:l10n",
+        ":platform:network",
+        ":platform:push",
+        ":platform:storage"
+      ]
+    },
+    ":native:markdown": {
+      "kind": "native",
+      "state": "exists",
+      "allowed": [
+        ":core:kit",
+        ":core:markdown",
+        ":core:hc-format"
+      ]
+    }
+  }
+}

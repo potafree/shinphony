@@ -1,0 +1,11 @@
+<resources>
+    <string name="home_show_all">Tout afficher</string>
+    <string name="home_show_less">Afficher moins</string>
+    <string name="home_just_now">À l’instant</string>
+    <string name="home_age_now">à l’instant</string>
+    <string name="home_open_session">Ouvrir</string>
+    <string name="home_no_preview_yet">Aucun aperçu</string>
+    <string name="home_recent_section">Récents</string>
+    <string name="home_search_sessions">Rechercher des sessions</string>
+    <string name="home_expand_computer">Afficher ou masquer les sessions</string>
+</resources>

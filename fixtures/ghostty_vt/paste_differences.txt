@@ -1,0 +1,6 @@
+plain "a\x0d\x0ab": xterm "a\x0db" ghostty "a\x0d\x0db"
+plain "x\e[201~y": xterm "x\e[201~y" ghostty "x [201~y"
+plain "bell\x07nul\x00del\x7f": xterm "bell\x07nul\x00del\x7f" ghostty "bell\x07nul del "
+bracketed "x\e[201~y": xterm "\e[200~x[201~y\e[201~" ghostty "\e[200~x [201~y\e[201~"
+bracketed "bell\x07nul\x00del\x7f": xterm "\e[200~bell\x07nul\x00del\x7f\e[201~" ghostty "\e[200~bell\x07nul del \e[201~"
+bracketed "\xc2\x9b31m": xterm "\e[200~31m\e[201~" ghostty "\e[200~\xc2\x9b31m\e[201~"

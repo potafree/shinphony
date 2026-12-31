@@ -1,0 +1,414 @@
+{
+  "version": 1,
+  "renderer": "native-ios/tool/render_extensions_catalog.sh",
+  "surfaces": [
+    {
+      "id": "task-activity-lock-screen",
+      "title": "Live Activity — Lock Screen",
+      "kind": "swiftui-extension",
+      "symbol": "TaskActivityView",
+      "sources": [
+        "native-ios/Extensions/TaskActivity/TaskActivityAttributes.swift",
+        "native-ios/Extensions/TaskActivity/TaskActivityView.swift"
+      ],
+      "scale": 3,
+      "states": [
+        {
+          "id": "single-working",
+          "png": "task-activity-lock-screen/single-working.png",
+          "label": "Single working",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 393,
+          "height": 116
+        },
+        {
+          "id": "single-question-4opt",
+          "png": "task-activity-lock-screen/single-question-4opt.png",
+          "label": "Single question (4 quick-answer buttons)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 393,
+          "height": 220
+        },
+        {
+          "id": "single-question-readonly-ax3",
+          "png": "task-activity-lock-screen/single-question-readonly-ax3.png",
+          "label": "Single question (read-only, AX3)",
+          "theme": "dark",
+          "dynamicType": "accessibility3",
+          "width": 393,
+          "height": 340
+        },
+        {
+          "id": "board-3row-dark",
+          "png": "task-activity-lock-screen/board-3row-dark.png",
+          "label": "Concurrent board (3 rows + overflow, dark)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 393,
+          "height": 155
+        },
+        {
+          "id": "board-3row-light",
+          "png": "task-activity-lock-screen/board-3row-light.png",
+          "label": "Concurrent board (3 rows + overflow, light)",
+          "theme": "light",
+          "dynamicType": "large",
+          "width": 393,
+          "height": 155
+        },
+        {
+          "id": "board-3row-ax3",
+          "png": "task-activity-lock-screen/board-3row-ax3.png",
+          "label": "Concurrent board (AX3, 2 rows capped)",
+          "theme": "dark",
+          "dynamicType": "accessibility3",
+          "width": 393,
+          "height": 230
+        },
+        {
+          "id": "board-private-dark",
+          "png": "task-activity-lock-screen/board-private-dark.png",
+          "label": "Private board (counts only, dark)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 393,
+          "height": 148
+        },
+        {
+          "id": "board-private-aod",
+          "png": "task-activity-lock-screen/board-private-aod.png",
+          "label": "Private board (Always-On Display)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "aod": true,
+          "width": 393,
+          "height": 148
+        },
+        {
+          "id": "hc-cleaned-lines",
+          "png": "task-activity-lock-screen/hc-cleaned-lines.png",
+          "label": "Terminal lines with <hc> cleaned",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 393,
+          "height": 136
+        },
+        {
+          "id": "stale",
+          "png": "task-activity-lock-screen/stale.png",
+          "label": "Stale activity",
+          "theme": "dark",
+          "dynamicType": "large",
+          "stale": true,
+          "width": 393,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "id": "task-activity-dynamic-island",
+      "title": "Dynamic Island",
+      "kind": "swiftui-extension",
+      "symbol": "TaskActivityWidget",
+      "sources": [
+        "native-ios/Extensions/TaskActivity/TaskActivityWidget.swift",
+        "native-ios/Extensions/TaskActivity/TaskActivityView.swift",
+        "native-ios/Extensions/TaskActivity/TaskActivityAttributes.swift"
+      ],
+      "scale": 3,
+      "states": [
+        {
+          "id": "compact-urgent",
+          "png": "task-activity-dynamic-island/compact-urgent.png",
+          "label": "Compact pill (attention urgent)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 210,
+          "height": 48
+        },
+        {
+          "id": "compact-working",
+          "png": "task-activity-dynamic-island/compact-working.png",
+          "label": "Compact pill (working)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 210,
+          "height": 48
+        },
+        {
+          "id": "minimal-urgent",
+          "png": "task-activity-dynamic-island/minimal-urgent.png",
+          "label": "Minimal ring (attention urgent)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "expanded-single",
+          "png": "task-activity-dynamic-island/expanded-single.png",
+          "label": "Expanded island (single working)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 371,
+          "height": 146
+        },
+        {
+          "id": "expanded-board",
+          "png": "task-activity-dynamic-island/expanded-board.png",
+          "label": "Expanded island (concurrent 3-row board)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 371,
+          "height": 168
+        },
+        {
+          "id": "expanded-private",
+          "png": "task-activity-dynamic-island/expanded-private.png",
+          "label": "Expanded island (private counts only)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 371,
+          "height": 124
+        }
+      ]
+    },
+    {
+      "id": "task-activity-watch-small",
+      "title": "Watch Smart Stack (.small)",
+      "kind": "swiftui-extension",
+      "symbol": "TaskActivityWatchView",
+      "sources": [
+        "native-ios/Extensions/TaskActivity/TaskActivityView.swift",
+        "native-ios/Extensions/TaskActivity/TaskActivityAttributes.swift"
+      ],
+      "scale": 3,
+      "states": [
+        {
+          "id": "watch-board",
+          "png": "task-activity-watch-small/watch-board.png",
+          "label": "Watch board mode",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 172,
+          "height": 68
+        },
+        {
+          "id": "watch-private",
+          "png": "task-activity-watch-small/watch-private.png",
+          "label": "Watch private mode",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 172,
+          "height": 68
+        },
+        {
+          "id": "watch-aod",
+          "png": "task-activity-watch-small/watch-aod.png",
+          "label": "Watch Always-On Display",
+          "theme": "dark",
+          "dynamicType": "large",
+          "aod": true,
+          "width": 172,
+          "height": 68
+        }
+      ]
+    },
+    {
+      "id": "host-pulse-widget",
+      "title": "Host Pulse Widgets (5 families)",
+      "kind": "swiftui-extension",
+      "symbol": "HostPulseContent",
+      "sources": [
+        "native-ios/Extensions/TaskActivity/HostPulseWidget.swift",
+        "native-ios/Packages/ShinShared/Sources/ShinShared/Shared/WidgetPulseSnapshot.swift",
+        "native-ios/Packages/ShinShared/Sources/ShinShared/Shared/PrivateNotificationShared.swift"
+      ],
+      "scale": 3,
+      "states": [
+        {
+          "id": "medium-active-dark",
+          "png": "host-pulse-widget/medium-active-dark.png",
+          "label": "Medium active (dark)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 338,
+          "height": 158
+        },
+        {
+          "id": "medium-active-light",
+          "png": "host-pulse-widget/medium-active-light.png",
+          "label": "Medium active (light)",
+          "theme": "light",
+          "dynamicType": "large",
+          "width": 338,
+          "height": 158
+        },
+        {
+          "id": "medium-ax3",
+          "png": "host-pulse-widget/medium-ax3.png",
+          "label": "Medium active (AX3)",
+          "theme": "dark",
+          "dynamicType": "accessibility3",
+          "width": 338,
+          "height": 158
+        },
+        {
+          "id": "medium-private-dark",
+          "png": "host-pulse-widget/medium-private-dark.png",
+          "label": "Medium private (dark)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 338,
+          "height": 158
+        },
+        {
+          "id": "medium-empty-dark",
+          "png": "host-pulse-widget/medium-empty-dark.png",
+          "label": "Medium empty (dark)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 338,
+          "height": 158
+        },
+        {
+          "id": "small-urgent-dark",
+          "png": "host-pulse-widget/small-urgent-dark.png",
+          "label": "Small urgent (dark)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 158,
+          "height": 158
+        },
+        {
+          "id": "small-active-light",
+          "png": "host-pulse-widget/small-active-light.png",
+          "label": "Small active (light)",
+          "theme": "light",
+          "dynamicType": "large",
+          "width": 158,
+          "height": 158
+        },
+        {
+          "id": "small-ax3",
+          "png": "host-pulse-widget/small-ax3.png",
+          "label": "Small urgent (AX3)",
+          "theme": "dark",
+          "dynamicType": "accessibility3",
+          "width": 158,
+          "height": 158
+        },
+        {
+          "id": "small-empty-dark",
+          "png": "host-pulse-widget/small-empty-dark.png",
+          "label": "Small empty (dark)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 158,
+          "height": 158
+        },
+        {
+          "id": "rectangular-active",
+          "png": "host-pulse-widget/rectangular-active.png",
+          "label": "Accessory rectangular (active)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 160,
+          "height": 70
+        },
+        {
+          "id": "rectangular-private",
+          "png": "host-pulse-widget/rectangular-private.png",
+          "label": "Accessory rectangular (private)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 160,
+          "height": 70
+        },
+        {
+          "id": "circular-urgent",
+          "png": "host-pulse-widget/circular-urgent.png",
+          "label": "Accessory circular (urgent)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 58,
+          "height": 58
+        },
+        {
+          "id": "circular-quiet",
+          "png": "host-pulse-widget/circular-quiet.png",
+          "label": "Accessory circular (quiet)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 58,
+          "height": 58
+        },
+        {
+          "id": "inline-active",
+          "png": "host-pulse-widget/inline-active.png",
+          "label": "Accessory inline (active)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 300,
+          "height": 24
+        },
+        {
+          "id": "inline-private",
+          "png": "host-pulse-widget/inline-private.png",
+          "label": "Accessory inline (private)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 300,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "id": "notification-service-payload",
+      "title": "Notification Service Payload & Mock Banners",
+      "kind": "payload-contract",
+      "symbol": "NotificationService",
+      "sources": [
+        "native-ios/Extensions/NotificationService/NotificationService.swift",
+        "native-ios/Packages/ShinShared/Sources/ShinShared/Shared/PrivateNotificationShared.swift"
+      ],
+      "linkedTests": [
+        "native-ios/Extensions/Kit/Tests/NotificationServiceModelTests/NotificationServiceD3SlotsTests.swift",
+        "native-ios/Extensions/NotificationService/Tests/delivered_facts.swift",
+        "tool/test_delivered_facts.sh"
+      ],
+      "scale": 3,
+      "states": [
+        {
+          "id": "banner-full-hc",
+          "png": "notification-service-payload/banner-full-hc.png",
+          "label": "Mock banner — preview=full with <hc> cleaning",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 393,
+          "height": 134
+        },
+        {
+          "id": "banner-title-only",
+          "png": "notification-service-payload/banner-title-only.png",
+          "label": "Mock banner — preview=title (host subtitle only)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 393,
+          "height": 108
+        },
+        {
+          "id": "banner-private-none",
+          "png": "notification-service-payload/banner-private-none.png",
+          "label": "Mock banner — preview=none (zero plaintext)",
+          "theme": "dark",
+          "dynamicType": "large",
+          "width": 393,
+          "height": 108
+        }
+      ]
+    }
+  ]
+}
